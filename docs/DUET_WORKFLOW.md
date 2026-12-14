@@ -41,7 +41,7 @@ bash scripts/ci_wait.sh                 # 等 HEAD 这次提交的 CI；可传 <
 ```
 
 - 退出码 0 = 通过（会打印公理审计结果）；1 = 失败（打印 `文件:行:列` 的报错和未解目标）；2 = 超时或 API 出错。
-- 一次 CI 约 **1.5–2 分钟**（有 Actions 缓存时更快）。所以每推一次之前先把能改的都改好，别一行一推。
+- 一次 CI 约 **2–2.5 分钟**（大部分是在 GitHub 那边下载 Mathlib 缓存；试过 Actions 缓存，反而更慢，已去掉）。所以每推一次之前先把能改的都改好，别一行一推。
 - 实测（2026-12-14）：故意放一个 `sorry` 和一个错误定理，`ci_wait.sh` 准确报出了两处（`CiProbe.lean:5` 的 sorry，`CiProbe.lean:7:51 unsolved goals ⊢ False`）。
 
 **分支用法：**
