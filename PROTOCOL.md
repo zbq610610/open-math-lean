@@ -3,6 +3,8 @@
 本仓库由定时任务每小时启动一个全新的 Claude 云端会话来推进。每个会话都**从零开始**，
 只有仓库里的文件能把信息带给下一轮。因此：**进度只认仓库里写下来的东西。**
 
+**在这个云端环境里具体怎么做（本地不能 `lake build`、Lean 靠 CI 检查、文献靠 WebFetch）见 `docs/DUET_WORKFLOW.md`，开工前先读。**
+
 项目截止日期：**2027-01-08（含）**。
 
 ---
@@ -13,7 +15,7 @@
    不做任何研究工作：用 `list_triggers` 找到名为 "open-math-lean hourly" 的定时任务，
    用 `update_trigger` 把它设为 `enabled=false`，在 `PROGRESS.md` 记一句"项目已到期结束"，提交推送，退出。
 2. **挂上仓库。** 若工作目录里没有 `open-math-lean`，用 `add_repo`（owner `zbq610610`，repo `open-math-lean`，access `push`）挂接并克隆。
-3. **装环境。** 运行 `bash scripts/bootstrap.sh`（装 Lean 工具链、拉 Mathlib 缓存，已装则跳过）。
+3. **装环境。** 运行 `bash scripts/bootstrap.sh`（装 Lean 工具链、拉 Mathlib 源码，约 1 分钟）。Mathlib 编译缓存在这里被拦，本地不能 `lake build`；Lean 检查一律推送后用 `bash scripts/ci_wait.sh` 读 CI 结果（见 `docs/DUET_WORKFLOW.md`）。
 4. **抢锁。** 见第 9 节。没抢到锁 → 立即退出，什么都不改。
 5. **读状态。** 依次读 `PROGRESS.md`、`NEEDS_HUMAN.md`、当前问题目录下的所有笔记，再开始干活。
 
@@ -38,7 +40,7 @@
 | 步骤 | 要求 | 产出文件 |
 |---|---|---|
 | 1 选题 | 列候选，优先挑"已有部分结果、边界清楚、未完全解决"的。每个评估：现有工具能否推进、做出来有无价值、规模能否在 7 天内完成 | `problems/CANDIDATES.md`；选定后 `01-selection.md`：一句话问题陈述 + 已知结果 + 本次目标 + **开始日期** |
-| 2 文献核查 | 找原始出处、最新进展、综述，确认未被解决。**每条引用都要从 arXiv / Crossref / OpenAlex / zbMATH 实际查到**，核对作者、年份、标题、定理编号。查不到的标"未核实"，绝不凭记忆引用 | `02-literature.md`：谁证明了什么、还缺什么、哪些未核实；`refs.bib` |
+| 2 文献核查 | 找原始出处、最新进展、综述，确认未被解决。**每条引用都要从 arXiv / Crossref / OpenAlex / zbMATH 实际查到**（用 WebFetch 工具，地址模板见 `docs/DUET_WORKFLOW.md` 第 4 节，至少两个来源对上），核对作者、年份、标题、定理编号。查不到的标"未核实"，绝不凭记忆引用 | `02-literature.md`：谁证明了什么、还缺什么、哪些未核实；`refs.bib` |
 | 3 定方法 | 把问题化成可逐步推进的形式（分情形、先引理后主结论、等价转化）。先在最简单特例上试通 | `03-roadmap.md`：一页路线图，每步依赖什么、哪步最难 |
 | 4 推进验证 | 按路线图推进，可手推可计算。每个关键结论都要有可独立检查的依据。做不完的如实标"部分结果"或"猜想" | `04-results.md`：结论清单，每条标状态和依据；计算代码放 `code/` |
 | 5 独立复核 | 按第 3 节的严格标准复核 | `05-review.md`：复核清单 |
@@ -54,7 +56,7 @@
 一条结论只有满足下面**全部**适用条款，才能标为"已复核"：
 
 1. **Lean 验证（首选）。** 能形式化的结论必须形式化。
-   - `lake build` 通过；
+   - `lake build` 通过（在这里＝推送后 `scripts/ci_wait.sh` 报告 CI 通过）；
    - 全仓库不得出现 `sorry`、`admit`、自定义 `axiom`、`native_decide`（会引入额外公理）；
    - 主定理写进 `OpenMath/Audit.lean` 的 `#print axioms`，只允许 `propext`、`Classical.choice`、`Quot.sound`；
    - GitHub Actions 的检查通过。
@@ -135,7 +137,7 @@ Release 标签格式：`<短名>-v<版本>`。同一结果不要重复发。
 
 ## 10. 每轮收尾
 
-1. 确认 `lake build` 通过，所有改动已提交。
+1. 所有改动已提交并推送，`main` 最新提交的 CI 通过（`bash scripts/ci_wait.sh`）。工作分支上有没合进 `main` 的东西，要在 `PROGRESS.md` 写明分支名和状态。
 2. 更新 `PROGRESS.md` 最上面的状态摘要：现在在哪个问题、哪一步、本轮做了什么、下一步做什么、有没有卡点。
 3. 删除 `LOCK`，推送。
 4. 回复里用两三句话总结本轮（这段会作为完成通知推送给账号所有者）。如果有新的 `NEEDS_HUMAN` 条目，开头写"【需要你处理】"。
