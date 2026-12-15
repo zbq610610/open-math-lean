@@ -6,6 +6,7 @@
 
 - 2026-12-14 · 在 Zenodo 打开本仓库的开关（https://zenodo.org/account/settings/github/）· 只有账号所有者能做 · 解开第 7 步自动生成 DOI
 - 2026-12-15 · 如有图书馆或机构访问，取得 Grünbaum, Israel J. Math. 6 (1968) 398–411（DOI 10.1007/BF02771220）的 PDF，放进仓库或发给我 · 这里打不开 Springer，正文读不到 · 可核实一条可能直接推出题目 001 主结论的经典定理；不做也不挡路，主线已改为自己构造
+- 2026-12-15 · 001 论文投稿前需要人：(1) 核对并重写证明（E-JC 和 Elsevier 的 AI 政策都要求人类作者核实每一步），尤其插入引理；(2) 填作者名；(3) 同意发 GitHub Release 生成 DOI（对外公开）。详见 `problems/001-mp-spread/submission/CHECKLIST.md`。做完后可以投稿。
 
 ## 已处理
 

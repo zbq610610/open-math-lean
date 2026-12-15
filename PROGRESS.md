@@ -4,9 +4,9 @@
 
 - **更新时间：** 2026-12-15（001 第 5–7 步会话）
 - **当前问题：** `problems/001-mp-spread/`，开始日期 2026-12-14
-- **当前步骤：** 第 6 步论文三轮修改完成，第 7 步复现材料已整理（`problems/001-mp-spread/README.md`）；下一步第 8 步投稿准备
+- **当前步骤：** 第 6–8 步完成到 AI 能做的部分：论文改完 3 轮，复现材料已整理，`submission/CHECKLIST.md` 已写；剩下的都要人：核对证明、署名、同意发 Release
 - **上一轮做了什么：** 复核合进 main；Grünbaum–Motzkin 1963 补第二来源；写英文论文 `paper/main.tex`，三轮独立审稿修改（第 2 轮抓到一处改稿引入的不等号错误，已改），云端编译通过（"Paper build" 工作流）
-- **下一步：** 第 8 步 `submission/`：选目标期刊和备选、读作者指南、按模板排版、投稿信、CHECKLIST.md（不投稿）。Release/DOI 要等用户同意（对外公开）且 Zenodo 开关打开（NEEDS_HUMAN）
+- **下一步：** 等用户决定是否发 Release（对外公开）；期刊（E-JC、Elsevier）都要求人类作者核实 AI 得到的证明，见 `problems/001-mp-spread/submission/CHECKLIST.md`。在等的同时可以开始下一个题目或做 001 的扩展（δ=5、k≥1 的大 n）
 - **未合进 main 的分支：** 无
 - **卡点：** 无
 
@@ -18,6 +18,7 @@
 
 ## 工作日志（新的写在最上面）
 
+- 2026-12-15 001 第 8 步：`submission/CHECKLIST.md`（E-JC 首选，Discrete Math、Bull. ICA 备选；E-JC 与 Elsevier 的 AI 政策都要求人核实证明）、投稿信草稿。
 - 2026-12-15 001 第 6–7 步：英文论文初稿 + 三轮独立审稿修改（REVISIONS.md），加 LaTeX 编译工作流；整理 README 复现说明；补 GM1963、BE2016 的第二来源。
 
 - 2026-12-15 001 第 5 步复核：Lean 陈述一致性审查、两轮对抗审查、C 独立复算均通过，小问题已改；补 `target_step_iter`。
