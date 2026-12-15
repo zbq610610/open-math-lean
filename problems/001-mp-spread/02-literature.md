@@ -9,6 +9,8 @@
 3. **Caro, Lauri, Zarb. Notes on spreads of degrees in graphs. Bull. Inst. Combin. Appl. 85 (2019) 79–91.** 来源：期刊重印本 PDF（BICA 卷 85 页面）；OpenAlex（arXiv:1806.08303，卷 85 页 79–91）。内容：Problem 2 "Determine MP(n, δ, k) for δ = 3, 4, 5 and k ≥ 0."
 4. **Allen, Keevash, Sudakov, Verstraëte. Turán numbers of bipartite graphs plus an odd cycle. J. Combin. Theory Ser. B 106 (2014) 134–162.** 来源：Crossref（DOI 10.1016/j.jctb.2014.01.007）；arXiv:1210.3805。只在放弃 Erdős #614 的理由里用到。
 
+6. **Grünbaum, Motzkin. The number of hexagons and the simplicity of geodesics on certain polyhedra. Canad. J. Math. 15 (1963) 744–751, DOI 10.4153/CJM-1963-071-3.** 来源：zbMATH 0121.37605；OpenAlex W2329714975（书目对上，2026-12-15）。内容：富勒烯对每个偶数 n ≥ 20 存在，n = 22 除外。正文之前从 Cambridge PDF 读过；第二来源 Yang–Zhang–Lin, arXiv:1503.01900 引言逐字写"a fullerene graph on n vertices exists for every even n ≥ 20 except n = 22 [4]"，[4] 即本文。用途：n = 13 时度数必为 5¹²6¹，对偶是 22 个点的富勒烯，不存在。
+
 ## 只有一个来源（未核实）
 
 5. **Caro, Zarb. Spreads of degrees in maximal d-degenerate graphs. arXiv:2612.16300 (2026-12-10).** 只从 OpenAlex 查到（arXiv 摘要页被访问限速）。摘要不涉及极大平面图，说明原作者组 12 月的工作还没做 MP(n,5,0) 的精确值。下次会话再从 arXiv 核一次。
