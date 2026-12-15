@@ -8,3 +8,6 @@ Every main theorem of this repository must be listed here.
 -/
 
 #print axioms OpenMath.sanity
+#print axioms OpenMath.MPSpread.rep_lower_bound
+#print axioms OpenMath.MPSpread.rep_lower_bound_ceil
+#print axioms OpenMath.MPSpread.target_step
