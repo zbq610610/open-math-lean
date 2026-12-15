@@ -37,3 +37,10 @@
 ## AI 声明草稿（按最终情况修改）
 
 > The results, proofs, computer search, Lean formalization and first drafts of this paper were produced with an AI system (Claude, Anthropic). [Describe the human authors' verification and rewriting here.] All computational checks can be reproduced with the code and data in the accompanying repository.
+
+## 第二篇：k = 1 的论文（`../paper-k1/`，2026-12-15 加）
+
+- 论文三轮修改完成（`paper-k1/REVISIONS.md`），编译通过（"Paper build" 的 build-k1）。复现说明：`extension-k1/README.md`（已在干净副本上跑通）。
+- 目标期刊同上（E-JC 首选）。两篇内容独立（k = 0 和 k = 1），可以分开投，也可以合成一篇；这要由作者决定。
+- MSC 2020：05C10、05C07；另加 52B05（多面体的组合性质），因为推论讲的是只有五边形和七边形面的三正则多面体。关键词：maximal planar graph; spread of degrees; minimum degree five; pentagon-heptagon polyhedra; periodic tube.
+- 投稿前必须由人完成：核对全部证明（尤其插入引理和面集刻画引理）；署名；AI 声明按实际情况改写；`paper-k1/REVISIONS.md` 末尾列出的文献细节（DDS 定理编号版本、KFK 与 KM2019 正文、DGMS 前提条件、BM2005 期号）；建议用 plantri 从项目外部重算 n ≤ 26 的穷举。
