@@ -1,0 +1,5 @@
+30 84 56 2 Counter({5: 21, 7: 9}) aut 2 deg7-deg7 edges 8
+30 84 56 2 Counter({5: 21, 7: 9}) aut 2 deg7-deg7 edges 8
+30 84 56 2 Counter({5: 21, 7: 9}) aut 1 deg7-deg7 edges 7
+30 84 56 2 Counter({5: 21, 7: 9}) aut 2 deg7-deg7 edges 6
+30 84 56 2 Counter({5: 21, 7: 9}) aut 6 deg7-deg7 edges 6
