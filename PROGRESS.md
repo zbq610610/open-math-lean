@@ -33,6 +33,7 @@
 - 2026-12-15 001 扩展 k=1：英文论文初稿 problems/001-mp-spread/paper-k1/main.tex（任意环长的插入引理、见证图、穷举核对、主定理；推论：{5,7}-三角剖分存在当且仅当 p7∉{1,3,5,7}，文献里没找到完整答案，待查）。CI 编译加了 build-k1。还要改 3 轮。
 - 2026-12-15 001 扩展 k=1：论文 paper-k1 第 1 轮修改（第 4 次审稿：数学上没发现错误；改了两处说法过头、引用、面集刻画改为自证引理、插入引理细节、计算部分写清范围）。审稿程序在 extension-k1/referee4/。plantri 外部核对留给人。还要改 2 轮。
 - 2026-12-15 001 扩展 k=1：论文 paper-k1 第 2 轮修改（第 5 次审稿：数学上没发现错误，另枚举环长 3–5 的全部带模式验证插入引理；改正一处把 tri_seq/tri.c 当独立核对的说法，写准各项计算的出处，补 n=13 穷举记录，DDS 球面加"3 连通"）。审稿程序在 extension-k1/referee5/。还要改 1 轮。
+- 2026-12-15 001 扩展 k=1：论文 paper-k1 第 3 轮修改（第 6 次审稿：逐行查证明无数学错误；改正 DGMS 转述、n=17 见证图来源、AI 声明；新增 data/WITNESSES.md 和 independent/allseq_classes.txt）。三轮修改完成；投稿前留给人的事见 paper-k1/REVISIONS.md。审稿程序在 extension-k1/referee6/。
 
 - 2026-12-15 001 第 8 步：`submission/CHECKLIST.md`（E-JC 首选，Discrete Math、Bull. ICA 备选；E-JC 与 Elsevier 的 AI 政策都要求人核实证明）、投稿信草稿。
 - 2026-12-15 001 第 6–7 步：英文论文初稿 + 三轮独立审稿修改（REVISIONS.md），加 LaTeX 编译工作流；整理 README 复现说明；补 GM1963、BE2016 的第二来源。

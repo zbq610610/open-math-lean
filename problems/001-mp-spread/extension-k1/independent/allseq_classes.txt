@@ -1,0 +1,10 @@
+# python3 ../referee5/counts.py 12 20 with TRI_SEQ=compiled tri_seq.c: labelled solutions over all degree sequences, isomorphism classes by canon.py, min sp1 (2026-12-15)
+12 seqs 1 labelled 1 classes 1 min sp1 12
+13 seqs 1 labelled 0 classes 0 min sp1 None
+14 seqs 2 labelled 1 classes 1 min sp1 14
+15 seqs 3 labelled 3 classes 1 min sp1 15
+16 seqs 5 labelled 15 classes 3 min sp1 14
+17 seqs 7 labelled 40 classes 4 min sp1 16
+18 seqs 11 labelled 157 classes 12 min sp1 16
+19 seqs 15 labelled 408 classes 23 min sp1 16
+20 seqs 22 labelled 1423 classes 73 min sp1 16
