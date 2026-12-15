@@ -27,13 +27,13 @@
 For a graph $G$ let $\rep(G)$ be the largest number of vertices of $G$ that have the same degree,
 and let $\MP(n,5,0)$ be the minimum of $\rep(G)$ over all maximal planar graphs $G$ of order $n$
 with minimum degree $5$. Caro, \v{S}krekovski and Zarb proved
-$\MP(n,5,0)\ge\lceil (n+12)/3\rceil$, showed equality for $n\equiv 0\pmod 3$ with $24\le n\le 48$,
-and asked whether equality holds beyond $48$. We show that
+$\MP(n,5,0)\ge\lceil (n+12)/3\rceil$, reported computer-found graphs attaining this bound for
+$n\equiv 0\pmod 3$ with $24\le n\le 48$, and left the case $n>48$ open. We show that
 $\MP(n,5,0)=\max\{12,\lceil (n+12)/3\rceil\}$ for every $n\ge 12$ with $n\ne 13$.
-The upper bound comes from an explicit periodic family: a tube of triangular rings whose
-insertion adds six vertices, of degrees $5,5,6,6,7,7$, and leaves all other degrees unchanged.
+The upper bound comes from an explicit periodic family: a tube of triangular rings such that inserting one
+period adds six vertices, of degrees $5,5,6,6,7,7$, and leaves all other degrees unchanged.
 Six base graphs and the graphs of order at most $42$ were found by computer search and checked by two
-independently written programs; the counting lower bound is formally verified in Lean~4.
+independently written programs; the arithmetic of the lower bound is formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -41,8 +41,8 @@ independently written programs; the counting lower bound is formally verified in
 \section{Introduction}
 
 All graphs are finite and simple. A \emph{maximal planar graph} is a planar graph to which no edge can be
-added without losing planarity; for $n\ge 3$ these are exactly the graphs of triangulations of the
-sphere, and they satisfy $|E|=3n-6$, so that
+added without losing planarity; for $n\ge 4$ these are exactly the graphs of triangulations of the
+sphere, and they have $3n-6$ edges, so that
 \begin{equation}\label{eq:euler}
 \sum_{v\in V(G)}\deg v = 6n-12 .
 \end{equation}
@@ -55,11 +55,11 @@ in $G$.
 
 Caro, Lauri and Zarb \cite[Problem~2]{CLZ2019} asked to determine $\MP(n,\delta,k)$ for $\delta\in\{3,4,5\}$
 and $k\ge 0$. In a recent exposition, Caro, \v{S}krekovski and Zarb \cite{CSZ2026planar} determined the
-asymptotic behaviour of $\MP(n,\delta,k)$ for all $\delta$ and $k$ and obtained many exact values for
-$\delta\in\{3,4\}$. For $\delta=5$ and $k=0$ they proved the lower bound
-$\MP(n,5,0)\ge\lceil (n+12)/3\rceil$ \cite[Theorem~12(ii)]{CSZ2026planar}, reported that a computer search
-attains it for $n\equiv 0\pmod 3$ and $24\le n\le 48$, left open whether this continues for larger $n$
-\cite[Section~3.2]{CSZ2026planar}, and gave a general construction showing
+asymptotic behaviour of $\MP(n,\delta,k)$ for all $\delta$ and $k$ and studied the cases $\delta\in\{3,4\}$
+in more detail. For $\delta=5$ and $k=0$ they proved the lower bound
+$\MP(n,5,0)\ge\lceil (n+12)/3\rceil$ \cite[Theorem~12(ii)]{CSZ2026planar}, reported graphs found by
+computer search that attain it for $n\equiv 0\pmod 3$ and $24\le n\le 48$, left open whether this continues
+for $n>48$ \cite[Section~3.2]{CSZ2026planar}, and gave a general construction showing
 $\MP(n,5,0)\le n/3+O(\sqrt n)$ \cite[Theorem~17]{CSZ2026planar}.
 We settle the case $\delta=5$, $k=0$ completely.
 
@@ -72,28 +72,33 @@ For every integer $n\ge 12$ with $n\ne 13$,
 For $n\le 11$ and for $n=13$ there is no maximal planar graph of order $n$ with minimum degree $5$.
 \end{theorem}
 
-The non-existence statements are classical: by \eqref{eq:euler} a graph with minimum degree~$5$ needs
-$5n\le 6n-12$, and for $n=13$ the degrees would have to be $5^{12}6^{1}$ (see Lemma~\ref{lem:lower}), so the
-dual would be a fullerene with $22$ vertices; Gr\"unbaum and Motzkin \cite{GM1963} showed that fullerenes
-exist exactly for the even orders $\ge 20$ other than $22$ (see also \cite{YZL2015}).
-For $n\le 21$ the bound $\lceil (n+12)/3\rceil$ is smaller than $12$; the bound $12$ is again classical
-(Lemma~\ref{lem:lower}), and the new information for these $n$ is only that it is attained.
+For $n\le 24$ the theorem is classical. By \eqref{eq:euler} a graph with minimum degree $5$ needs
+$5n\le 6n-12$, so $n\ge 12$, and it has at least twelve vertices of degree $5$
+(Lemma~\ref{lem:lower}); for $n\le 24$ the value $12$ is attained by the duals of fullerenes, whose degrees
+are $5^{12}6^{n-12}$. Gr\"unbaum and Motzkin \cite{GM1963} showed that fullerenes exist exactly for the
+even orders $\ge 20$ other than $22$, which gives these graphs for $n\ge 12$, $n\ne 13$, and also shows that
+no graph exists for $n=13$, where the degrees would have to be $5^{12}6^{1}$ (Lemma~\ref{lem:lower}).
+The value $\MP(24,5,0)=12$ is also noted in \cite[Example~14]{CSZ2026planar}. Thus the new content of
+Theorem~\ref{thm:main} is the upper bound for $n\ge 25$ with $n\not\equiv 0\pmod 3$ and for all $n>48$.
 
-The lower bound is a short counting argument (Section~\ref{sec:lower}). The upper bound is the main
-content (Section~\ref{sec:construction}): we describe a \emph{tube} made of rings of three vertices, joined
-by two alternating types of bands of six triangles. Inserting one period of the tube adds two vertices of
-each of the degrees $5$, $6$ and $7$ and changes no other degree (Lemma~\ref{lem:insert}), and this raises
-$\lceil (n+12)/3\rceil$ by exactly $2$. Six base graphs, one for each residue of $n$ modulo $6$, therefore
-give all $n\ge 43$; the orders $12\le n\le 42$ are covered by explicit graphs.
+The proof of the upper bound (Section~\ref{sec:construction}) uses a \emph{tube} made of rings of three
+vertices, joined by two alternating types of bands of six triangles. Inserting one period of the tube adds
+two vertices of each of the degrees $5$, $6$ and $7$ and changes no other degree (Lemma~\ref{lem:insert}),
+and this raises $\lceil (n+12)/3\rceil$ by exactly $2$. Six base graphs, one for each residue of $n$ modulo
+$6$, therefore give all $n\ge 43$; the orders $25\le n\le 42$ are covered by explicit graphs.
 
 \begin{remark}[A possible alternative route]\label{rem:eberhard}
 Buchstaber and Erokhovets \cite[Theorem~2.17]{BE2016fullerenes} state, citing the literature on
-Eberhard-type theorems, that when $p_3=p_4=0$ every sequence $(p_k)$ satisfying Euler's relation with
-$p_6\ge 8$ is the face vector of a simple $3$-polytope; the source appears to be
-Gr\"unbaum~\cite{Grunbaum1968}. Dually, this would say that every degree sequence with all degrees
-$\ge 5$, satisfying \eqref{eq:euler} and having at least eight vertices of degree~$6$, is realized by a
-maximal planar graph, which would give Theorem~\ref{thm:main} for $n\ge 32$ at once. We were not able to
-consult the original paper and check the exact hypotheses, so our proof does not use this statement.
+Eberhard-type theorems, that when $p_3=p_4=0$ every sequence $(p_k)_{k\ge 3}$ satisfying Euler's relation
+$\sum_k(6-k)p_k=12$ with $p_6\ge 8$ is the face vector of a simple $3$-polytope; the source appears to be
+Gr\"unbaum~\cite{Grunbaum1968}. Dually, this would say that every sequence of degrees, all at least $5$,
+satisfying \eqref{eq:euler} and having at least eight entries equal to $6$, is the degree sequence of a
+maximal planar graph. Since for every $n\ge 20$ there is a degree sequence that attains the bound of
+Theorem~\ref{thm:main} and has at least eight entries equal to $6$ (for example those in
+Tables~\ref{tab:base} and~\ref{tab:small} for $n\le 48$, and $5^{r}6^{r}7^{2n-5r+12}8^{3r-12-n}$ with
+$r=\lceil (n+12)/3\rceil$ for $n\ge 32$), this would give the upper bound for $n\ge 20$ directly. We were
+not able to consult the original paper and check the exact hypotheses, so our proof does not use this
+statement.
 \end{remark}
 
 \section{The lower bound}\label{sec:lower}
@@ -108,31 +113,32 @@ $\rep(G)\ge\max\{12,\lceil (n+12)/3\rceil\}$. If $n=13$, then $n_5=12$ and $n_6=
 For every vertex $v$ we have $7\le\deg v+2[\deg v=5]+[\deg v=6]$, because $\deg v\ge 5$. Summing over
 $v$ and using \eqref{eq:euler} gives $7n\le 6n-12+2n_5+n_6$, that is, $2n_5+n_6\ge n+12$. Since
 $n_5+n_6\le n$, this gives $n_5\ge 12$. With $r=\rep(G)$ we have $n_5,n_6\le r$, so $3r\ge n+12$ and
-$r\ge n_5\ge 12$. For $n=13$: $n_5\ge 12$ and, by \eqref{eq:euler}, $\sum_v(\deg v-6)=-12$; the twelve
-or more vertices of degree~5 contribute at most $-12$, so every other vertex has degree~$6$ and
-$n_5=12$.
+$r\ge n_5\ge 12$. For $n=13$, \eqref{eq:euler} gives
+$-12=\sum_v(\deg v-6)=-n_5+\sum_{\deg v\ge 6}(\deg v-6)\ge -n_5$, so $n_5\le 12$. Hence $n_5=12$, the
+last sum is $0$, and the remaining vertex has degree $6$.
 \end{proof}
 
-The bound $\lceil (n+12)/3\rceil$ is \cite[Theorem~12(ii)]{CSZ2026planar}; $n_5\ge 12$ is the well-known
+The bound $\lceil (n+12)/3\rceil$ is \cite[Theorem~12(ii)]{CSZ2026planar}, and $n_5\ge 12$ is a well-known
 consequence of Euler's formula. The arithmetic part of the proof, from \eqref{eq:euler} and
-$\deg v\ge 5$ to $n+12\le 3r$, $12\le r$ and $\max\{12,\lceil (n+12)/3\rceil\}\le r$, is formally verified
-in Lean~4 with Mathlib (Section~\ref{sec:verification}); relation~\eqref{eq:euler} itself is taken as a
-hypothesis there.
+$\deg v\ge 5$ to $n+12\le 3r$ and $12\le r$, is formally verified in Lean~4 with Mathlib
+(Section~\ref{sec:verification}); relation~\eqref{eq:euler} itself is a hypothesis there.
 
 \section{The construction}\label{sec:construction}
 
 \subsection{Rings and bands}
 
-A \emph{ring} is a triangle $R=(x_0,x_1,x_2)$ of the graph; indices are taken modulo~$3$. Given two
-disjoint rings $R=(a_0,a_1,a_2)$ (the lower ring) and $S=(b_0,b_1,b_2)$ (the upper ring), a
-\emph{band} between them is one of the following two sets of six triangles:
+Let $G$ be a triangulation of the sphere and $\mathcal F(G)$ its set of faces, each regarded as a
+$3$-element set of vertices. A \emph{ring} is a triple $R=(x_0,x_1,x_2)$ of distinct vertices; indices are
+taken modulo~$3$. Given rings $R=(a_0,a_1,a_2)$ (the lower ring) and $S=(b_0,b_1,b_2)$ (the upper ring)
+with six distinct vertices, a \emph{band} between them is one of the following two sets of six triangles:
 \begin{align*}
 \text{type } A:&\quad a_0a_1b_0,\ a_1a_2b_0,\ a_2b_1b_0,\ a_2a_0b_1,\ a_0b_2b_1,\ a_0b_0b_2;\\
 \text{type } B:&\quad a_0a_1b_1,\ a_1a_2b_1,\ a_2b_2b_1,\ a_2b_0b_2,\ a_2a_0b_0,\ a_0b_1b_0.
 \end{align*}
-Each band is an annulus whose two boundary cycles are $R$ and $S$. Table~\ref{tab:band} lists, for each
-vertex of a band, the number of its neighbours in the other ring; the edges between $R$ and $S$ are six
-distinct pairs in both types.
+In both types each of the three edges $a_ia_{i+1}$ and each of the three edges $b_ib_{i+1}$ lies in exactly
+one of the six triangles, and each of the six edges between $R$ and $S$ lies in exactly two; so a band is an
+annulus with boundary cycles $a_0a_1a_2$ and $b_0b_1b_2$. Table~\ref{tab:band} lists, for each vertex of a
+band, its number of neighbours in the other ring.
 
 \begin{table}[h]
 \centering
@@ -144,47 +150,56 @@ type $A$ & 3 & 1 & 2 & 3 & 2 & 1\\
 type $B$ & 2 & 1 & 3 & 2 & 3 & 1\\
 \bottomrule
 \end{tabular}
-\caption{Number of neighbours in the other ring of the band.}\label{tab:band}
+\caption{Number of neighbours in the other ring of a band.}\label{tab:band}
 \end{table}
 
-A \emph{tube of length $m$} consists of rings $R_0,\dots,R_m$ with $R_k=(x_{k,0},x_{k,1},x_{k,2})$ and,
-for $0\le k<m$, a band $T_k$ between $R_k$ (lower) and $R_{k+1}$ (upper) of type $A$ if $k$ is even and of
-type $B$ if $k$ is odd. Figure~\ref{fig:tube} shows a tube of length $4$, cut open along a vertical line.
+A \emph{tube of length $m$} in $G$ consists of rings $R_0,\dots,R_m$, $R_k=(x_{k,0},x_{k,1},x_{k,2})$,
+whose $3(m+1)$ vertices are pairwise distinct, together with bands $T_0,\dots,T_{m-1}$, where $T_k$ lies
+between $R_k$ (lower) and $R_{k+1}$ (upper) and has type $A$ if $k$ is even and type $B$ if $k$ is odd, such
+that all triangles of all bands are faces of $G$. The rings $R_1,\dots,R_{m-1}$ are the \emph{inner} rings.
+Figure~\ref{fig:tube} shows a tube of length $4$.
 
 \begin{figure}[h]
 \centering
 \input{tube-figure.tex}
-\caption{A tube of length $4$ (rings $R_0,\dots,R_4$ from bottom to top), drawn on a cylinder cut open
-along a vertical line, so that the left and right borders are identified. The numbers are the degrees of
-the vertices of the inner rings $R_1,R_2,R_3$.}\label{fig:tube}
+\caption{A tube of length $4$, drawn on a cylinder cut open along a vertical line; the two dashed lines
+are identified. The red numbers are the degrees of the vertices of the inner rings $R_1,R_2,R_3$ given by
+Lemma~\ref{lem:ring}.}\label{fig:tube}
 \end{figure}
 
 \begin{lemma}\label{lem:ring}
-In a tube, let $1\le k\le m-1$ and suppose that every triangle of the surrounding triangulation that
-contains a vertex of $R_k$ belongs to $T_{k-1}\cup T_k$. Then the vertices
-$x_{k,0},x_{k,1},x_{k,2}$ have degrees $7,5,6$ if $k$ is odd and $7,6,5$ if $k$ is even.
+Let $R_0,\dots,R_m$ be a tube in $G$, let $1\le k\le m-1$, and let $v\in R_k$.
+\begin{enumerate}
+\item The triangles of $T_{k-1}\cup T_k$ that contain $v$ form a single cycle in the link of $v$, of length
+$7,5,6$ for $v=x_{k,0},x_{k,1},x_{k,2}$ when $k$ is odd and $7,6,5$ when $k$ is even.
+\item If every face of $G$ containing $v$ belongs to $T_{k-1}\cup T_k$, then $\deg v$ is this length.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-A vertex of $R_k$ has its two ring neighbours, its neighbours in $R_{k-1}$ (as an upper vertex of
-$T_{k-1}$) and its neighbours in $R_{k+1}$ (as a lower vertex of $T_k$). If $k$ is odd, $T_{k-1}$ has
-type $A$ and $T_k$ type $B$, and Table~\ref{tab:band} gives the degrees $2+3+2$, $2+2+1$, $2+1+3$. If
-$k$ is even, the types are $B$ and $A$ and the degrees are $2+2+3$, $2+3+1$, $2+1+2$.
+The neighbours of $v$ in $T_{k-1}\cup T_k$ are its two ring neighbours, its neighbours in $R_{k-1}$ (as an
+upper vertex of $T_{k-1}$) and its neighbours in $R_{k+1}$ (as a lower vertex of $T_k$). If $k$ is odd,
+$T_{k-1}$ has type $A$ and $T_k$ type $B$, and Table~\ref{tab:band} gives $2+3+2$, $2+2+1$, $2+1+3$
+neighbours; if $k$ is even, the types are $B$ and $A$ and the counts are $2+2+3$, $2+3+1$, $2+1+2$. Reading
+the triangles at $v$ off the two face lists, they are consecutive around $v$: those of $T_{k-1}$ form a path
+from $x_{k,i-1}$ to $x_{k,i+1}$ through $R_{k-1}$, and those of $T_k$ a path between the same two vertices
+through $R_{k+1}$; together they form one cycle through all these neighbours. This proves~(1), and (2)
+follows because $\deg v$ is the length of the link of~$v$.
 \end{proof}
 
 \subsection{Inserting periods}
 
-Let $G_0$ be a maximal planar graph whose set of triangular faces $\mathcal F(G_0)$ contains a tube of
-length $4$ with rings $R_0,\dots,R_4$, and write $\mathcal C=\mathcal F(G_0)\setminus(T_0\cup\dots\cup
-T_3)$ for the remaining faces (the \emph{caps}). For $t\ge 0$ let $G_t$ be the triangulation whose faces
-are
+Let $G_0$ be a maximal planar graph whose face set contains a tube $R_0,\dots,R_4$ of length $4$, and let
+$\mathcal C=\mathcal F(G_0)\setminus(T_0\cup\dots\cup T_3)$ be the remaining faces (the \emph{caps}).
+Fix $t\ge 0$. Let $G_t$ have the vertex set of $G_0$ with the vertices of $R_4$ renamed
+$x_{4+2t,i}:=x_{4,i}$, together with $6t$ new vertices $x_{k,i}$ for $4\le k\le 3+2t$; let $\varphi_t$ be the
+map on $V(G_0)$ that sends $x_{4,i}$ to $x_{4+2t,i}$ and fixes every other vertex; and let
 \[
 \mathcal F(G_t)=\varphi_t(\mathcal C)\cup T_0\cup T_1\cup\dots\cup T_{3+2t},
 \]
-where $T_0,\dots,T_{3+2t}$ is a tube of length $4+2t$ on rings $R_0,\dots,R_{4+2t}$ (with $R_0,\dots,R_3$
-the rings of $G_0$ and new vertices for $R_4,\dots,R_{4+2t}$, keeping the alternation of types), and
-$\varphi_t$ is the map on $V(G_0)$ that sends $x_{4,i}\mapsto x_{4+2t,i}$ and fixes every other vertex.
-Thus $G_t$ is obtained from $G_0$ by cutting along the ring $R_4$ and inserting $t$ periods of the tube.
+where $T_k$ is the band of type $A$ ($k$ even) or $B$ ($k$ odd) between $R_k$ and $R_{k+1}$. For $t=0$
+this is $G_0$; in general $G_t$ is obtained from $G_0$ by cutting along $R_4$ and inserting $t$ periods of
+the tube.
 
 \begin{lemma}[Insertion]\label{lem:insert}
 For every $t\ge 0$, $G_t$ is a maximal planar graph of order $|V(G_0)|+6t$, and its degree multiset is
@@ -192,53 +207,59 @@ that of $G_0$ together with $t$ copies of $\{5,5,6,6,7,7\}$.
 \end{lemma}
 
 \begin{proof}
-We regard a triangulation as a set of $3$-element vertex sets. A finite set $\mathcal F$ of triangles is
-the face set of a triangulation of the sphere (with simple graph, which is then maximal planar) if and only
-if (i) the link of every vertex $v$, that is, the graph with edges $\{x,y\}$ for $\{v,x,y\}\in\mathcal F$,
-is a single cycle; (ii) the vertex-edge graph is connected; and (iii) $V-E+F=2$. Indeed (i) makes
-$\mathcal F$ a closed surface, and (ii), (iii) identify it as the sphere.
+We use the following standard characterization. A finite set $\mathcal F$ of $3$-element sets is the face
+set of a triangulation of the sphere if (i) the link of every vertex $v$, that is, the graph with edges
+$\{x,y\}$ for $\{v,x,y\}\in\mathcal F$, is a single cycle; (ii) the $1$-skeleton is connected; and (iii)
+its numbers of vertices, edges and faces satisfy $|V|-|E|+|\mathcal F|=2$. Indeed, (i) makes $\mathcal F$
+a closed surface, in which every edge lies in exactly two faces; by (ii) it is connected, and by (iii) and
+the classification of surfaces it is the sphere. The $1$-skeleton of such a triangulation is a simple graph
+in which every face is a triangle, that is, a maximal planar graph.
 
-\emph{Step 1: caps meet only the end rings.} In $G_0$ the triangles of $T_{k-1}\cup T_k$ containing a
-vertex $v$ of $R_k$ ($k=1,2,3$) already form a closed cycle around $v$ (they make up a disc around $v$
-inside the annulus $T_{k-1}\cup T_k$). If some face of $\mathcal C$ contained $v$, then either it would
-contain an edge at $v$ that already lies in two faces, or its edges at $v$ would add vertices to the link
-of $v$ that are not on that cycle; both contradict (i) for $G_0$. Hence no face of $\mathcal C$ meets
-$R_1\cup R_2\cup R_3$, and the hypothesis of Lemma~\ref{lem:ring} holds for $k=1,2,3$ in $G_0$.
+\emph{Step 1: caps meet only the end rings.} Let $v\in R_k$ with $k\in\{1,2,3\}$. By
+Lemma~\ref{lem:ring}(1) the faces of $T_{k-1}\cup T_k$ at $v$ already form a cycle in the link of $v$ in
+$G_0$, and every edge at $v$ on this cycle lies in two of these faces. A further face of $G_0$ at $v$ would
+either contain an edge at $v$ that then lies in three faces, or add to the link of $v$ an edge with an end
+outside that cycle; both contradict (i) for $G_0$. Hence no cap face meets $R_1\cup R_2\cup R_3$, and by
+Lemma~\ref{lem:ring}(2) the vertices of $R_1,R_2,R_3$ have the degrees stated there.
 
-\emph{Step 2: links.} The map $\varphi_t$ is injective, so the faces of $G_t$ are pairwise distinct (a
-face of $\varphi_t(\mathcal C)$ meets no inner ring of the new tube, a tube face meets two consecutive
-rings, and tube faces are pairwise distinct). We check (i) vertex by vertex.
+\emph{Step 2: the faces are distinct, and links are cycles.} The map $\varphi_t$ is injective. By Step~1 a
+face of $\varphi_t(\mathcal C)$ uses only vertices of $R_0$, of $R_{4+2t}$ and outside all rings, so it
+contains no vertex of an inner ring of the new tube, while every band triangle contains vertices of two
+consecutive rings; and the band triangles are pairwise distinct. So $\mathcal F(G_t)$ consists of
+distinct triangles. We check (i) vertex by vertex.
 \begin{itemize}
-\item If $v\notin R_0\cup\dots\cup R_4$ or $v\in R_0$, the faces of $G_t$ at $v$ are the images under
-$\varphi_t$ of the faces of $G_0$ at $v$ (for $v\in R_0$ the faces of $T_0$ at $v$ are fixed by
-$\varphi_t$). Since $\varphi_t$ is injective, the link is the image of a cycle, hence a cycle.
-\item If $v=x_{4+2t,i}$, the faces at $v$ are $\varphi_t$ of the cap faces of $G_0$ at $x_{4,i}$ and the
-faces of $T_{3+2t}$ at $v$; this is the image of the faces of $G_0$ at $x_{4,i}$ under the injective map
-that agrees with $\varphi_t$ except that it sends $x_{3,j}\mapsto x_{3+2t,j}$ (vertices of $R_3$ occur in
-no cap face, by Step~1). Again the link is a cycle.
-\item If $v\in R_k$ with $1\le k\le 3+2t$, the faces at $v$ are those of $T_{k-1}\cup T_k$, whose types are
-$(A,B)$ for odd $k$ and $(B,A)$ for even $k$. Relabelling $R_{k-1},R_k,R_{k+1}$ as $R_0,R_1,R_2$ (odd $k$)
-or as $R_1,R_2,R_3$ (even $k$) maps them onto the faces of $G_0$ at the corresponding vertex of $R_1$ or
-$R_2$, whose link is a cycle by Step~1.
+\item Let $v$ lie in no ring of $G_t$, or in $R_0$. The faces of $G_t$ at $v$ are the images under
+$\varphi_t$ of the faces of $G_0$ at $v$ (if $v\in R_0$, the faces of $T_0$ at $v$ are fixed by $\varphi_t$,
+because $\varphi_t$ fixes $R_0\cup R_1$). Since $\varphi_t$ is injective, the link of $v$ in $G_t$ is the
+image of its link in $G_0$, hence a cycle of the same length.
+\item Let $v=x_{4+2t,i}$. The faces of $G_t$ at $v$ are the images of the faces of $G_0$ at $x_{4,i}$ under
+the injective map $\psi_t$ that agrees with $\varphi_t$ except that $x_{3,j}\mapsto x_{3+2t,j}$: this
+holds for the faces of $T_3$, which are mapped onto those of $T_{3+2t}$ (both have type $B$), and for the
+cap faces, which contain no vertex of $R_3$ by Step~1. So again the link is a cycle of the same length.
+\item Let $v\in R_k$ with $1\le k\le 3+2t$. The faces of $G_t$ at $v$ are those of $T_{k-1}\cup T_k$, since
+no face of $\varphi_t(\mathcal C)$ meets an inner ring. By Lemma~\ref{lem:ring}(1) the link of $v$ is a
+cycle, of length $7,5,6$ ($k$ odd) or $7,6,5$ ($k$ even).
 \end{itemize}
 
 \emph{Step 3: connectivity and Euler characteristic.} Consecutive rings are joined by band edges, so the
-tube is connected; every vertex outside the tube is joined in $G_0$ to $R_0\cup R_4$ by a path avoiding
-$R_1\cup R_2\cup R_3$ (a vertex of an inner ring has all its neighbours in rings, by Step~1), and the image
-of that path under $\varphi_t$ lies in $G_t$. Passing from $G_0$ to $G_t$ adds $2t$ bands, that is $12t$
-faces; since every edge lies in two faces, $E=3F/2$ increases by $18t$, and $V$ increases by $6t$. So
-$V-E+F$ is unchanged and equals~$2$.
+rings of $G_t$ lie in one component. Let $u$ be a vertex of $G_0$ in no ring. A path in $G_0$ from $u$ to
+$R_0$ stops at its first ring vertex $w$; the predecessor of $w$ is in no ring, so by Step~1 $w$ is not in
+an inner ring, and all edges of the path up to $w$ lie in cap faces. Their images under $\varphi_t$ form a
+path in $G_t$ from $u$ to $\varphi_t(w)\in R_0\cup R_{4+2t}$. Hence $G_t$ is connected. Compared with
+$G_0$, the graph $G_t$ has $2t$ more bands, that is $12t$ more faces; since every edge lies in exactly two
+faces, it has $\frac32\cdot 12t=18t$ more edges, and it has $6t$ more vertices. So $|V|-|E|+|\mathcal F|$
+is unchanged and equals~$2$.
 
-\emph{Step 4: degrees.} The degree of a vertex equals the length of its link. By Step~2 every vertex
-outside the inner rings of $G_t$ has the degree of the corresponding vertex of $G_0$. The inner rings of
-$G_0$ are $R_1,R_2,R_3$; those of $G_t$ are $R_1,\dots,R_{3+2t}$, that is, $t$ more rings with odd index and
-$t$ more with even index. By Lemma~\ref{lem:ring} this adds $t$ copies of $\{7,5,6\}$ and $t$ copies of
-$\{7,6,5\}$.
+\emph{Step 4: degrees.} The degree of a vertex is the length of its link. By Step~2 every vertex of $G_t$
+outside the inner rings has the degree of the corresponding vertex of $G_0$. The inner rings of $G_0$ are
+$R_1,R_2,R_3$, and those of $G_t$ are $R_1,\dots,R_{3+2t}$: $t$ more with odd index and $t$ more with even
+index. By Step~2 and Step~1 this adds $t$ copies of $\{7,5,6\}$ and $t$ copies of $\{7,6,5\}$ to the degree
+multiset and changes nothing else.
 \end{proof}
 
 \begin{corollary}\label{cor:family}
 If $G_0$ in Lemma~\ref{lem:insert} has order $n_0$ and $\rep(G_0)=\lceil (n_0+12)/3\rceil$, then for every
-$t\ge0$ the graph $G_t$ has order $n=n_0+6t$ and $\rep(G_t)\le\lceil (n+12)/3\rceil$.
+$t\ge0$ the graph $G_t$ has order $n_0+6t$ and $\rep(G_t)\le\lceil (n_0+6t+12)/3\rceil$.
 \end{corollary}
 
 \begin{proof}
@@ -250,8 +271,8 @@ $\lceil (n_0+12)/3\rceil+2t=\lceil (n_0+6t+12)/3\rceil$.
 
 \begin{lemma}\label{lem:base}
 For each $n_0\in\{43,44,45,46,47,48\}$ there is a maximal planar graph of order $n_0$ and minimum degree
-$5$ that contains a tube of length $4$ as in Lemma~\ref{lem:insert} and has the degree sequence listed in
-Table~\ref{tab:base}; in particular $\rep=\lceil (n_0+12)/3\rceil$.
+$5$ that contains a tube of length $4$ and has the degree sequence listed in Table~\ref{tab:base}; in
+particular $\rep=\lceil (n_0+12)/3\rceil$.
 \end{lemma}
 
 \begin{table}[h]
@@ -282,7 +303,7 @@ degree $5$ with $\rep=\max\{12,\lceil (n+12)/3\rceil\}$ and the degree sequence 
 \toprule
 $n$ & $\rep$ & degrees & $n$ & $\rep$ & degrees\\
 \midrule
-$12\le n\le 24$, $n\ne13$ & 12 & $5^{12}6^{n-12}$ & 33 & 15 & $5^{15}6^{15}7^{3}$\\
+$12,14,\dots,24$ & 12 & $5^{12}6^{n-12}$ & 33 & 15 & $5^{15}6^{15}7^{3}$\\
 25 & 13 & $5^{13}6^{11}7^{1}$ & 34 & 16 & $5^{16}6^{14}7^{4}$\\
 26 & 13 & $5^{13}6^{12}7^{1}$ & 35 & 16 & $5^{16}6^{15}7^{4}$\\
 27 & 13 & $5^{13}6^{13}7^{1}$ & 36 & 16 & $5^{16}6^{16}7^{4}$\\
@@ -298,17 +319,20 @@ $12\le n\le 24$, $n\ne13$ & 12 & $5^{12}6^{n-12}$ & 33 & 15 & $5^{15}6^{15}7^{3}
 \end{table}
 
 Lemmas~\ref{lem:base} and~\ref{lem:small} are established by explicit graphs, given as lists of oriented
-triangles in the ancillary data (Section~\ref{sec:verification}). For $12\le n\le 24$ the graphs are the
-duals of fullerenes with $2n-4$ vertices; their existence for $n\ne 13$ is also classical \cite{GM1963}.
+triangles in the accompanying data (Section~\ref{sec:verification}). In the base graphs the vertices are
+numbered so that $x_{k,i}=3k+i$ for the tube $R_0,\dots,R_4$, that is, the tube uses the vertices
+$0,\dots,14$. For $12\le n\le 24$ the graphs are fullerene duals, whose existence is classical
+\cite{GM1963}.
 
 \section{Proof of Theorem~\ref{thm:main}}
 
 The lower bound is Lemma~\ref{lem:lower}. For $12\le n\le 42$, $n\ne 13$, the upper bound is
-Lemma~\ref{lem:small}. For $n\ge 43$ write $n=n_0+6t$ with $n_0\in\{43,\dots,48\}$ and $t\ge 0$; applying
+Lemma~\ref{lem:small}. For $n\ge 43$ write $n=n_0+6t$ with $n_0\in\{43,\dots,48\}$ and $t\ge 0$. Applying
 Lemma~\ref{lem:insert} and Corollary~\ref{cor:family} to the base graph of order $n_0$ from
-Lemma~\ref{lem:base} gives a maximal planar graph of order $n$ with $\rep\le\lceil (n+12)/3\rceil$, whose
-minimum degree is $5$ because all inserted vertices have degree at least $5$. Since $n\ge 43>24$, this is
-$\max\{12,\lceil (n+12)/3\rceil\}$. The non-existence statements were discussed after the theorem.
+Lemma~\ref{lem:base} gives a maximal planar graph of order $n$ with $\rep\le\lceil (n+12)/3\rceil$; its
+minimum degree is $5$, because the degrees of $G_t$ are those of $G_0$ together with copies of $5,6,7$.
+Since $n>24$, $\lceil (n+12)/3\rceil=\max\{12,\lceil (n+12)/3\rceil\}$. The non-existence statements were
+discussed after the theorem.
 \qed
 
 \section{How the results were checked}\label{sec:verification}
@@ -316,43 +340,45 @@ $\max\{12,\lceil (n+12)/3\rceil\}$. The non-existence statements were discussed 
 \begin{itemize}
 \item \textbf{Lower bound (Lemma~\ref{lem:lower}).} Hand proof. Its arithmetic part is formalized in
 Lean~4 with Mathlib: for a finite type $V$, a function $\deg:V\to\mathbb N$ with $\deg v\ge5$ and
-$\sum_v\deg v+12=6|V|$, and an $r$ bounding the size of every degree class, the theorems
+$\sum_v\deg v+12=6|V|$, and a number $r$ bounding the size of every degree class, the theorems
 \texttt{rep\_lower\_bound} and \texttt{rep\_lower\_bound\_ceil} give $|V|+12\le 3r$, $12\le r$ and
-$\max\{12,\lfloor(|V|+14)/3\rfloor\}\le r$. The proofs use only the axioms \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. Planarity and \eqref{eq:euler} are not formalized,
-because Mathlib does not yet contain planar graphs.
+$\max\{12,\lfloor(|V|+14)/3\rfloor\}\le r$; note $\lfloor(N+14)/3\rfloor=\lceil(N+12)/3\rceil$. The proofs
+use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Planarity and
+\eqref{eq:euler} are not formalized, because Mathlib does not yet contain planar graphs.
 \item \textbf{Insertion lemma (Lemma~\ref{lem:insert}).} Hand proof only; not machine-verified. As a check,
-the graphs $G_t$ were built and verified directly for all six base graphs and $0\le t\le 4$ (orders up to
-$72$), and, in an independent review, for $0\le t\le 30$ (orders up to $228$). The identity
-$\lceil (n+6t+12)/3\rceil=\lceil (n+12)/3\rceil+2t$ used in Corollary~\ref{cor:family} is formalized in
-Lean (\texttt{target\_step\_iter}).
+the graphs $G_t$ were built and verified directly for all six base graphs and $0\le t\le 30$ (orders up to
+$228$). The identity $\lfloor(N+6t+14)/3\rfloor=\lfloor(N+14)/3\rfloor+2t$ used in
+Corollary~\ref{cor:family} is formalized in Lean (\texttt{target\_step\_iter}).
 \item \textbf{Explicit graphs (Lemmas~\ref{lem:base} and~\ref{lem:small}).} Found by a simulated-annealing
-search over edge flips. Each graph is stored as a rotation system and checked by a Python program that
-verifies, without using the search code, that every oriented edge lies in exactly one oriented triangle and
-has a reverse, that no triangle is degenerate, that the rotation at every vertex is a single cycle, that
-the graph is connected and $V-E+F=2$, that the minimum degree is $5$ and that $\rep$ equals
-$\max\{12,\lceil (n+12)/3\rceil\}$. A second checker, written independently in C, repeats these checks; both
-accept all $36$ graphs.
+search over edge flips. Each graph is stored as a list of oriented triangles and checked by a Python
+program, independent of the search code, that verifies that no triangle is degenerate, that every oriented
+edge lies in exactly one oriented triangle and has a reverse, that the triangles around every vertex form a
+single cycle, that the graph is connected and $V-E+F=2$, that the minimum degree is $5$ and that $\rep$
+equals $\max\{12,\lceil (n+12)/3\rceil\}$. A second checker, written independently in C by a different
+method (face table, edge-face incidences, vertex links, Euler characteristic and a collapsing test for the
+sphere), accepts all $36$ graphs as well.
 \end{itemize}
 
-The statements of the theorems were compared against their Lean counterparts and the hand proofs were
-read by two independent adversarial reviews; no error was found. The code, the data and the Lean files are
-available in the repository accompanying this paper.\footnote{[Repository URL and DOI to be added.]}
+The correspondence between the Lean statements and the mathematical statements was checked separately,
+and the hand proofs were read in two independent adversarial reviews, also carried out by AI (see the
+statement below); they found minor issues of presentation, which were corrected, and no mathematical
+error. The code, the data and the Lean files are available in the repository accompanying this
+paper.\footnote{[Repository URL and DOI to be added.]}
 
 \section{Discussion}
 
 The extremal degree sequences found here use only degrees $5,6,7,8$, with $n_5=\rep$ and at most one vertex
-of degree~$8$. If the realization statement in Remark~\ref{rem:eberhard} holds with the hypotheses as quoted,
-it gives a second, non-computational proof for $n\ge 32$. It would be interesting to determine
-$\MP(n,5,k)$ for $k\ge1$; the asymptotic value is known \cite{CSZ2026planar}, but we have not attempted
-exact values. The cases $\delta\in\{3,4\}$ are treated extensively in \cite{CSZ2026planar}.
+of degree~$8$. If the realization statement in Remark~\ref{rem:eberhard} holds with the hypotheses as
+quoted, it gives a second, non-computational proof of the upper bound for $n\ge 20$. It would be
+interesting to determine $\MP(n,5,k)$ exactly for $k\ge1$; its asymptotic value is known
+\cite{CSZ2026planar}, but we have not attempted exact values.
 
 \section*{Statement on the use of AI and computation}
 
-The research, the proofs, the computer search, the formalization and the writing of this paper were
-carried out by an AI system (Claude, Anthropic). Python was used for the search and the first checker, C
-for the second checker, and Lean~4 with Mathlib for the formal verification. The proofs have not yet been
-checked by the human author.
+The research, the proofs, the computer search, the formalization, the reviews mentioned above and the
+writing of this paper were carried out by an AI system (Claude, Anthropic). Python was used for the search
+and the first checker, C for the second checker, and Lean~4 with Mathlib for the formal verification. The
+proofs have not yet been checked by the human author.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

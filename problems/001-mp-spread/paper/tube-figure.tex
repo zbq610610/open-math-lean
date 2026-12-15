@@ -1,5 +1,7 @@
+% Generated from the band definitions in code/family.py (BANDS, bandfaces).
 \begin{tikzpicture}
-\clip (-0.3,-0.4) rectangle (5.10,5.60);
+\begin{scope}
+\clip (-0.3,-0.45) rectangle (5.10,5.65);
 \draw (-4.80,0.00)--(-4.00,1.30);
 \draw (-4.80,0.00)--(-3.20,0.00);
 \draw (-4.80,2.60)--(-4.00,3.90);
@@ -123,30 +125,47 @@
 \draw (10.40,1.30)--(11.20,2.60);
 \draw (10.40,3.90)--(11.20,5.20);
 \fill (0.00,0.00) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (0.00,0.00) {$x_{0,0}$};
 \fill (4.80,0.00) circle (2.2pt);
 \fill (1.60,0.00) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (1.60,0.00) {$x_{0,1}$};
 \fill (3.20,0.00) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (3.20,0.00) {$x_{0,2}$};
 \fill (0.80,1.30) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (0.80,1.30) {7};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (0.80,1.30) {$x_{1,0}$\,{\color{red}7}};
 \fill (2.40,1.30) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (2.40,1.30) {5};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (2.40,1.30) {$x_{1,1}$\,{\color{red}5}};
 \fill (4.00,1.30) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (4.00,1.30) {6};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (4.00,1.30) {$x_{1,2}$\,{\color{red}6}};
 \fill (0.00,2.60) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (0.00,2.60) {7};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (0.00,2.60) {$x_{2,0}$\,{\color{red}7}};
 \fill (4.80,2.60) circle (2.2pt);
 \fill (1.60,2.60) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (1.60,2.60) {6};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (1.60,2.60) {$x_{2,1}$\,{\color{red}6}};
 \fill (3.20,2.60) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (3.20,2.60) {5};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (3.20,2.60) {$x_{2,2}$\,{\color{red}5}};
 \fill (0.80,3.90) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (0.80,3.90) {7};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (0.80,3.90) {$x_{3,0}$\,{\color{red}7}};
 \fill (2.40,3.90) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (2.40,3.90) {5};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (2.40,3.90) {$x_{3,1}$\,{\color{red}5}};
 \fill (4.00,3.90) circle (2.2pt);
-\node[above right=-1pt,font=\scriptsize] at (4.00,3.90) {6};
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (4.00,3.90) {$x_{3,2}$\,{\color{red}6}};
 \fill (0.00,5.20) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (0.00,5.20) {$x_{4,0}$};
 \fill (4.80,5.20) circle (2.2pt);
 \fill (1.60,5.20) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (1.60,5.20) {$x_{4,1}$};
 \fill (3.20,5.20) circle (2.2pt);
+\node[above right=-2pt,font=\tiny,fill=white,inner sep=0.5pt] at (3.20,5.20) {$x_{4,2}$};
+\end{scope}
+\node[left] at (-0.35,0.00) {$R_{0}$};
+\node[left] at (-0.35,1.30) {$R_{1}$};
+\node[left] at (-0.35,2.60) {$R_{2}$};
+\node[left] at (-0.35,3.90) {$R_{3}$};
+\node[left] at (-0.35,5.20) {$R_{4}$};
+\node[right] at (5.15,0.65) {$T_{0}$: type A};
+\node[right] at (5.15,1.95) {$T_{1}$: type B};
+\node[right] at (5.15,3.25) {$T_{2}$: type A};
+\node[right] at (5.15,4.55) {$T_{3}$: type B};
+\draw[dashed,gray] (0,-0.45)--(0,5.65); \draw[dashed,gray] (4.80,-0.45)--(4.80,5.65);
 \end{tikzpicture}
