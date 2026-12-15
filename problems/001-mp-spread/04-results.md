@@ -10,7 +10,7 @@
 
 ## 各部分
 
-1. **下界 MP(n,5,0) ≥ max{12, ⌈(n+12)/3⌉}。** 已证（初等计数，见下）。Lean 形式化进行中（`OpenMath/MPSpread/LowerBound.lean`）。
+1. **下界 MP(n,5,0) ≥ max{12, ⌈(n+12)/3⌉}。** 已证（初等计数，见下）。Lean 已验证：`OpenMath/MPSpread/LowerBound.lean` 的 `rep_lower_bound`、`rep_lower_bound_ceil`（以度数函数和 Σ deg + 12 = 6n 为假设；CI 通过，公理只有三条标准公理）。
    - 证明：设 n_d 为度数 d 的点数。三角剖分有 Σ deg = 6n − 12。逐点有 7 ≤ deg v + 2·[deg v = 5] + [deg v = 6]（因 deg ≥ 5），求和得 7n ≤ 6n − 12 + 2n₅ + n₆，即 n + 12 ≤ 2n₅ + n₆ ≤ 3r。又 n₅ + n₆ ≤ n，得 n₅ ≥ 12，故 r ≥ 12。
    - 下界 ⌈(n+12)/3⌉ 原文已有（Theorem 12(ii)）；"≥ 12"这一半是同一计数的直接推论。
 2. **小阶 12 ≤ n ≤ 42（n ≠ 13）的取等例子。** 计算已核：`code/data/small_n{n}.json`，每个都是带旋转系统的显式三角剖分，`verify.py` 检查面一致、每点邻域单圈、连通、V − E + F = 2、最小度 ≥ 5、rep = 目标值。例子由 `code/flip_search.py`（翻边模拟退火）找到。
