@@ -1,0 +1,12 @@
+# python3 enum57.py n5 n7  (2026-12-15, CPython, single core)
+n5=12 n7=0 labelled_solutions=1 multi_fan_steps=0 nodes=16
+n5=13 n7=1 labelled_solutions=0 multi_fan_steps=0 nodes=17
+n5=14 n7=2 labelled_solutions=1 multi_fan_steps=0 nodes=364
+n5=15 n7=3 labelled_solutions=0 multi_fan_steps=0 nodes=4671
+n5=16 n7=4 labelled_solutions=21 multi_fan_steps=0 nodes=46537
+n5=17 n7=5 labelled_solutions=0 multi_fan_steps=0 nodes=406565
+n5=18 n7=6 labelled_solutions=357 (first version, before the multi-fan branch; it reported 0 stuck states, so the run was exhaustive)  76 s
+n5=19 n7=7 labelled_solutions=0 multi_fan_steps=26 nodes=24253703   626 s
+# cross-check with a different vertex order (enum57_alt.py, uses the multi-fan branch heavily):
+n5=16 n7=4 labelled_solutions=21 multi_fan_steps=4322 nodes=50279
+n5=18 n7=6 labelled_solutions=357 multi_fan_steps=349705 nodes=3431313
