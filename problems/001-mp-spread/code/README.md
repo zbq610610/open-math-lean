@@ -6,3 +6,4 @@
 - `cap_search.py`：固定中间周期管、只翻帽子区域的边，找基图。
 - `tube_enum.py`：枚举环长 3–6、周期 1–3 的带型组合，找每周期度数 {5,6,7} 各占三分之一的周期管。
 - `data/small_n{n}.json`（12 ≤ n ≤ 42，n ≠ 13）与 `data/base_n{n}.json`（43 ≤ n ≤ 48）：见证图，格式为 darts 列表 [x, y, z]（有向面 (x, y, z)）。
+- `independent/verify.c`：第二份独立核对程序（C，复核时由一个没看过 Python 代码的子代理写的）。方法不同：不用旋转系统，而是检查面表、每条边恰在两个面、点的链环是单圈，并用 Euler 示性数和"挖去一面后的塌缩测试"两种办法判定球面。用法：`gcc -O2 -o v independent/verify.c && sh independent/tojson.sh data/base_n43.json | ./v`。

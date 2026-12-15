@@ -50,9 +50,15 @@ theorem rep_lower_bound_ceil {V : Type*} [Fintype V] (deg : V → ℕ)
   apply max_le h2
   omega
 
-/-- Inserting one tube period adds two vertices of each degree 5, 6, 7: the target value
-`⌈(n + 12) / 3⌉` grows by exactly 2 when `n` grows by 6. -/
+/-- Arithmetic only: the target value `⌈(n + 12) / 3⌉` grows by exactly 2 when `n` grows
+by 6. (Motivation, not formalised here: inserting one tube period adds two vertices of
+each degree 5, 6, 7.) -/
 theorem target_step (n : ℕ) : (n + 6 + 12 + 2) / 3 = (n + 12 + 2) / 3 + 2 := by
+  omega
+
+/-- Arithmetic only: after inserting `t` periods (`n` grows by `6t`) the target value
+grows by exactly `2t`. -/
+theorem target_step_iter (n t : ℕ) : (n + 6 * t + 12 + 2) / 3 = (n + 12 + 2) / 3 + 2 * t := by
   omega
 
 end OpenMath.MPSpread

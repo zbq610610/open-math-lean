@@ -4,7 +4,7 @@
 
 ## 已核实
 
-1. **Caro, Škrekovski, Zarb. Spreads of degrees in maximal planar graphs — an exposition. arXiv:2610.11395 (2026-10-08, v1).** 来源：arXiv 摘要页；OpenAlex（DOI 10.48550/arxiv.2610.11395，日期 2026-10-08）。内容（读 PDF 正文）：Theorem 12(ii) 下界 ⌈(n+12)/3⌉；§3.2 n≡0 (mod 3)、24≤n≤48 取等，n>48 开放；Theorem 17 一般构造 n/3+O(√n)；Theorem 1 给出所有 (δ,k) 的渐近值，精确值全部开放；Table 2 列出 n≤30 的未定阶数。
+1. **Caro, Škrekovski, Zarb. Spreads of degrees in maximal planar graphs — an exposition. arXiv:2610.11395 (2026-10-08, v1).** 来源：arXiv 摘要页；OpenAlex（DOI 10.48550/arxiv.2610.11395，日期 2026-10-08）。内容（读 PDF 正文）：Theorem 12(ii) 下界 ⌈(n+12)/3⌉；§3.2 n≡0 (mod 3)、24≤n≤48 取等，n>48 开放；Theorem 17 一般构造 n/3+O(√n)；Theorem 1 给出所有 (δ,k) 的渐近值，精确值全部开放；Table 1、2 只含 δ = 3、4（2026-12-15 再读确认）；Example 14 给出 MP(24,5,0) = 12。
 2. **Caro, Škrekovski, Zarb. Spreads of degrees in graphs. arXiv:2609.19762 (2026-09-17, v1).** 来源：arXiv 摘要页；OpenAlex（DOI 10.48550/arxiv.2609.19762）。内容：一般下界 Theorem 2；MOP(n,2) ≥ ⌈(4n+10)/9⌉、n≡2 (mod 18) 取等（Theorem 17, 20, 21）。
 3. **Caro, Lauri, Zarb. Notes on spreads of degrees in graphs. Bull. Inst. Combin. Appl. 85 (2019) 79–91.** 来源：期刊重印本 PDF（BICA 卷 85 页面）；OpenAlex（arXiv:1806.08303，卷 85 页 79–91）。内容：Problem 2 "Determine MP(n, δ, k) for δ = 3, 4, 5 and k ≥ 0."
 4. **Allen, Keevash, Sudakov, Verstraëte. Turán numbers of bipartite graphs plus an odd cycle. J. Combin. Theory Ser. B 106 (2014) 134–162.** 来源：Crossref（DOI 10.1016/j.jctb.2014.01.007）；arXiv:1210.3805。只在放弃 Erdős #614 的理由里用到。
