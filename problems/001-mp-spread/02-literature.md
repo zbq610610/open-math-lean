@@ -27,3 +27,13 @@
 ## 结论
 
 截至 2026-12-14，MP(n,5,0) 在 n>48 时的精确值在原始出处中明确列为开放，没找到 2026 年后续解决它的文献。但如果上面的经典实现定理属实，它就是那条定理的直接推论；本题目标因此调整为用这类定理系统地定出 MP(n,δ,k) 的精确值（见 01-selection.md）。
+
+## k = 1 推论（{5,7}-三角剖分存在当且仅当 p7 ∉ {1,3,5,7}）的文献核查（2026-12-15）
+
+- Dutour Sikirić–Deza–Shtogrin arXiv:1112.3320（读 arxiv.org PDF）：({a,b},k)-球面定义为球面上 k 正则、面为 a 或 b 边形的地图，**不要求 3 连通**（文中有"只 2 连通"的例子）。只处理 p_b ≤ 3：定理 1（p_b = 1 不存在）、定理 2（非平凡且 p_b = 2 需 b/a 为整数；另有平凡的 snub Prism_b）、定理 3（p_b = 3，(a,k) = (5,3) 时 b = 7 不在允许的同余类里）。**没有** p7 = 5、7 或完整答案；文中说负曲率情形"难得多"。所以论文里加"3 连通"是必要的。
+- DeVos–Georgakopoulos–Mohar–Šámal arXiv:0905.3504v3（读 arxiv.org PDF）：定理 1.2 / 推论 3.2：给定 3 ≤ k ≤ r、k ≠ 5, 7 的非负整数序列（含 p6），满足"plausible"条件时，有无穷多对 (p5, p7) 使该面序列由给定曲面上面宽至少 w 的 3 连通三正则地图实现。文中没有专门讨论只含五边形和七边形的情形，也没提 p7 = 1, 3, 5, 7；arXiv 页面无期刊信息。
+- Deza–Dutour Sikirić 2011 年 Fields 研究所报告幻灯片 "General Standard ({a,b},k)-maps on surfaces"：只提到 G-fulleroid（Deza–Delgado 2000；Jendroľ–Trenkler 2001；Kardoš 2007）即带对称群 G 的 ({5,b},3)-球面，没有 p7 的判据。
+- Kardoš, Tetrahedral fulleroids, J. Math. Chem. 41 (2007) 101–111（Springer 摘要页）：给出四面体对称、五边形加 n 边形的 fulleroid 存在的充要条件；摘要里没有具体的七边形个数。
+- Springer 上另一篇 icosahedral fulleroid 论文（DOI 10.1023/A:1010990901493，只读了摘要页）：只说 n ≥ 8 时存在无穷多个 I(5,n)-fulleroid，没讲 n = 7。
+- Jendroľ–Kardoš 的 HAL 文本（hal-00966781）被网站的机器人检查挡住，没读到，**未核实**。
+- 结论：仍没找到"哪些 p7 可以取到"的完整答案。带对称性的 fulleroid 文献只覆盖特定对称群。投稿前请人再查 Jendroľ–Kardoš 和 Deza–Dutour Sikirić 的书《Geometry of Chemical Graphs》里有没有 ({5,7},3) 的小 p7 枚举表。
