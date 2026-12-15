@@ -15,7 +15,10 @@
 
 ## 还要查（下一步）
 
-- **Eberhard 型实现定理（关键，未核实）。** Buchstaber–Erokhovets, *Fullerenes, polytopes and toric topology*, arXiv:1609.02949，Theorem 2.17 第二条："if p3 = p4 = 0 then any sequence (p_k | k ≥ 3, p6 ≥ 8) is 3-realizable"，引其文献 [26]（参考文献表这次没读到）。最可能的原始出处是 Grünbaum, *Some analogues of Eberhard's theorem on convex polytopes*, Israel J. Math. 6 (1968) 398–411, DOI 10.1007/BF02771220（scilit 查到书目，无摘要，内容未读）。另一来源 arXiv:1901.00768 没有这条。**下一会话第一件事：读到原文或 Grünbaum《Convex Polytopes》第 13 章，核对准确条件。**
+- **Eberhard 型实现定理（关键，内容未核实）。** Buchstaber–Erokhovets, *Fullerenes, polytopes and toric topology*, arXiv:1609.02949，Theorem 2.17 第二条："if p3 = p4 = 0 then any sequence (p_k | k ≥ 3, p6 ≥ 8) is 3-realizable"，引其文献 [26]（参考文献表没读到）。2026-12-15 再查：
+  - 最可能的原始出处 Grünbaum, *Some analogues of Eberhard's theorem on convex polytopes*, Israel J. Math. 6 (1968) 398–411, DOI 10.1007/BF02771220：**书目已核实**（zbMATH 0174.53702 + OpenAlex），但两处都没有摘要或评论，Springer 页面打不开，正文没读到，所以"p6 ≥ 8"这条是否出自此文、条件是否一字不差，**仍未核实**。
+  - 换源核对都没找到这条：Wikipedia / HandWiki 的 Eberhard 定理条目（只有 Barnette 1969 的下界 p6 ≥ 2 + p3/2 − p5/2 − Σ_{i>6} p_i，在 p3 = 0、p5 = 12 + Σ(k−6)p_k 时为负，不矛盾）、Grünbaum–Motzkin, Canad. J. Math. 15 (1963) 744–751（只有 p5 = 12 的情形）、arXiv:1610.07575、arXiv:1501.03801、arXiv:1901.00768。
+  - **处理：** 按 PROTOCOL 不凭转引下结论。主线改走 01-selection.md 里的退路：自己给出显式构造并用计算机 + Lean 验证，论文里把这条经典结果列为"据转引，亦可推出"，并请用户有机会时取得原文（已记入 NEEDS_HUMAN.md）。
 - 其他可能相关：Kraeft, *Über 3-realisierbare Folgen mit beliebigen Sechseckzahlen*, J. Geom. 10 (1977) 33–45, DOI 10.1007/BF01933060（OpenAlex + zbMATH 0357.52008 书目对上，无摘要）；Jucovič, Canad. Math. Bull. 12 (1969) 31–39（只含 p_k=0, k≥7 的情形，不相关）；Barnette, J. Combin. Theory 7 (1969) 99–103（≥7 边形面至少 3 个时需要的六边形个数下界，要核对与上面那条是否矛盾）；DeVos–Georgakopoulos–Mohar–Šámal arXiv:0905.3504（固定其他面数让 p5、p7 变化，不直接回答）。
 - 用于放弃 Erdős 候选的网页（erdosproblemaday.com 的 #614 页面、Zenodo 记录、GitHub 仓库）只作为"已有人在做"的证据，不进 refs.bib。
 
