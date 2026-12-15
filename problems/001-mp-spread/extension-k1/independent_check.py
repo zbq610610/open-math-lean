@@ -18,7 +18,8 @@ for p in sorted(glob.glob(os.path.join(here, 'data/*.json'))):
             bad += 1; print('FAIL', p, t, out[-300:]); continue
         h = {int(a): int(b) for a, b in re.findall(r'(\d+):(\d+)', out.split('}')[0])}
         sp1 = max(h.get(d, 0) + h.get(d + 1, 0) for d in h)
-        tgt = -(-(n + 12) // 2) + (1 if n % 4 == 2 else 0)
+        # final formula T(n) + [n in E]; the superseded *_x bases and small_n30 (found before n30_57) give T(n) + 1
+        tgt = -(-(n + 12) // 2) + (1 if n in (14, 15, 17, 18, 22, 26) or '_x' in p or 'small_n30' in p else 0)
         if sp1 != tgt: bad += 1; print('sp mismatch', p, t, sp1, tgt)
         cnt += 1
 print('checked', cnt, 'bad', bad)

@@ -23,20 +23,21 @@
 \begin{document}
 
 \begin{abstract}
-For a graph $G$ let $\spr(G,1)$ be the largest number of vertices of $G$ whose degrees lie in a set
-$\{d,d+1\}$, and let $\MP(n,5,1)$ be the minimum of $\spr(G,1)$ over all maximal planar graphs of order $n$ and
-minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,1)\ge\lceil (n+12)/2\rceil$. We prove that for
-every $n\ge 12$ with $n\ne 13$,
+For a graph $G$ let $\spr(G,1)$ be the largest number of vertices of $G$ whose degrees lie in a set of the
+form $\{d,d+1\}$, and let $\MP(n,5,1)$ be the minimum of $\spr(G,1)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,1)\ge\lceil (n+12)/2\rceil$. We prove that
+for every $n\ge 12$ with $n\ne 13$,
 \[
 \MP(n,5,1)=\Bigl\lceil \frac{n+12}{2}\Bigr\rceil+\bigl[\,n\in\{14,15,17,18,22,26\}\,\bigr].
 \]
-For even $n$ the bound is attained exactly when there is a triangulation of the sphere with $n$ vertices
-all of degree $5$ or $7$; equivalently, a simple cubic polyhedral graph with only pentagonal and heptagonal faces and
-$p_7=(n-12)/2$ heptagons. As a by-product such graphs exist if and only if $p_7\notin\{1,3,5,7\}$.
-The upper bounds come from periodic tubes: we prove an insertion lemma for bands between cycles of any
-length $m\ge 4$ and apply it with $m=4$ and $m=8$ to five base graphs found by computer. The lower bounds for
-$n\in\{15,17,22,26\}$ come from exhaustive computer searches, whose counts agree with the known numbers of
-triangulations with minimum degree~$5$ and were repeated with an independently written program.
+For even $n$ the bound $\lceil (n+12)/2\rceil$ is attained exactly when there is a triangulation of the sphere
+with $n$ vertices all of degree $5$ or $7$; dually, a cubic polyhedral graph whose faces are pentagons and
+$p_7=(n-12)/2$ heptagons. In particular, such triangulations exist if and only if $p_7\notin\{1,3,5,7\}$.
+For $n\ge 35$ the upper bounds come from periodic tubes: we prove an insertion lemma for bands between cycles of
+any length $m\ge 3$ and apply it with $m=4$ and $m=8$ to five base graphs found by computer; smaller orders use
+explicit graphs. The lower bounds for $n\in\{15,17,22,26\}$ come from exhaustive computer searches, validated
+against the known numbers of triangulations with minimum degree~$5$ for $n\le 20$ and repeated with an
+independently written program; for $n\in\{14,18\}$ they also follow from the literature.
 \end{abstract}
 
 \maketitle
@@ -49,23 +50,24 @@ triangulation of the sphere; it is $3$-connected, has $3n-6$ edges, and so
 \sum_{v}(6-\deg v)=12 .
 \end{equation}
 Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of
-vertices whose degrees lie in an interval of length $k$, so that $\spr(G,1)=\max_d(n_d+n_{d+1})$, and let
+vertices whose degrees lie in an integer interval $[d,d+k]$, so that $\spr(G,1)=\max_d(n_d+n_{d+1})$, and let
 $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over maximal planar graphs of order $n$ and minimum degree
 $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb \cite[Problem~2]{CLZ2019} asked for these values for
-$\delta\in\{3,4,5\}$. For $\delta=5$, Caro, \v{S}krekovski and Zarb \cite[Theorem~12]{CSZ2026planar} proved
-$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$ for $k\ge1$, and noted \cite[Example~14]{CSZ2026planar} that this gives
-$\MP(24,5,1)\ge 18$. In a companion manuscript we determined $\MP(n,5,0)$. Here we settle $k=1$.
+$\delta\in\{3,4,5\}$. For $\delta=5$ and $k\ge1$, Caro, \v{S}krekovski and Zarb \cite[Theorem~12(i)]{CSZ2026planar}
+proved $\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$, and noted \cite[Example~14]{CSZ2026planar} that this gives
+$\MP(24,5,1)\ge 18$. Here we determine $\MP(n,5,1)$ for all $n$.
 
-Let $T(n)=\lceil (n+12)/2\rceil$ and $E=\{14,15,17,18,22,26\}$.
+There is no maximal planar graph of order $13$ with minimum degree $5$ \cite{BM2005,OEIS_A081621}, and none of
+order less than $12$. Let $T(n)=\lceil (n+12)/2\rceil$ and $E=\{14,15,17,18,22,26\}$, and write $[S]$ for $1$ if
+the statement $S$ holds and $0$ otherwise.
 
 \begin{theorem}\label{thm:main}
 For every $n\ge 12$ with $n\neq 13$, $\MP(n,5,1)=T(n)+[n\in E]$.
 \end{theorem}
 
-There is no maximal planar graph of order $13$ with minimum degree $5$ \cite{BM2005,OEIS_A081621}.
 Degree sequences are written exponentially: $5^a6^b7^c$ means $a$ vertices of degree $5$, $b$ of degree $6$
 and $c$ of degree~$7$. A triangulation is a \emph{$\{5,7\}$-triangulation} if all its degrees are $5$ or $7$;
-by \eqref{eq:euler} it then has $n_5-n_7=12$. Its dual is a simple cubic polyhedral graph whose faces are
+by \eqref{eq:euler} it then has $n_5-n_7=12$. Its dual is a cubic polyhedral graph whose faces are
 $n_5$ pentagons and $n_7$ heptagons, a $(\{5,7\},3)$-sphere in the language of
 Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}.
 
@@ -73,8 +75,10 @@ Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}.
 A $\{5,7\}$-triangulation with $p$ vertices of degree $7$ exists if and only if $p\notin\{1,3,5,7\}$.
 \end{corollary}
 
-The cases $p=1$ and $p=3$ were known \cite{DDS2011,KFK2018}, and DeVos, Georgakopoulos, Mohar and \v{S}\'amal
-\cite{DGMS2009} showed that infinitely many $p$ occur. We have not found the complete answer in the literature.
+The case $p=1$ is \cite[Theorem~1]{DDS2011} (see also \cite{KFK2018}, its corrigendum \cite{KFK2018corr}, and
+\cite{KM2019}), and the case $p=3$ is \cite[Theorem~3]{DDS2011}. DeVos, Georgakopoulos, Mohar and \v{S}\'amal
+\cite{DGMS2009} proved an Eberhard-type theorem for pentagons and heptagons; in particular infinitely many $p$
+occur. We have not found the complete answer in the literature.
 
 The proof has three parts. Section~\ref{sec:lower} gives the lower bound and reduces equality to the existence
 of graphs with restricted degrees. Section~\ref{sec:tubes} proves an insertion lemma for periodic tubes of
@@ -106,23 +110,43 @@ $n_5-n_7=12$, so $\spr(G,1)=\max(n_5,n_7)=n_5=(n+12)/2$.
 
 \section{Periodic tubes}\label{sec:tubes}
 
-We use the following characterization (see the companion paper for details). A finite set $\mathcal F$ of
-$3$-element sets with vertex set $V=\bigcup\mathcal F$ is the face set $\mathcal F(G)$ of a maximal planar graph
-$G$ on $V$ if and only if (i) the link of every vertex in $\mathcal F$ (the graph with an edge $xy$ for each
-$\{v,x,y\}\in\mathcal F$) is a single cycle, (ii) the graph $G$ on $V$ formed by the pairs contained in members
-of $\mathcal F$ is connected, and (iii) $|V|-|E(G)|+|\mathcal F|=2$. Faces $\{a,b,c\}$ are written $abc$.
+Faces $\{a,b,c\}$ are written $abc$. For a set $\mathcal F$ of $3$-element sets, the \emph{link} of a vertex
+$v$ in $\mathcal F$ is the graph with an edge $xy$ for each $\{v,x,y\}\in\mathcal F$, and $G_{\mathcal F}$ is the
+graph on $V=\bigcup\mathcal F$ whose edges are the pairs contained in members of $\mathcal F$.
+
+\begin{lemma}\label{lem:char}
+A finite set $\mathcal F$ of $3$-element sets is the set of faces of a maximal planar graph (necessarily
+$G_{\mathcal F}$) if and only if
+\textup{(i)} the link of every vertex of $V$ is a single cycle,
+\textup{(ii)} $G_{\mathcal F}$ is connected, and
+\textup{(iii)} $|V|-|E(G_{\mathcal F})|+|\mathcal F|=2$.
+\end{lemma}
+
+\begin{proof}
+If $G$ is maximal planar of order at least $4$, the faces at a vertex $v$ form a wheel around $v$, so its link
+is the cycle on its neighbours; (ii) and (iii) are connectivity and Euler's formula. Conversely, by (i) every
+pair $vx$ contained in a member lies in exactly two members ($x$ has degree $2$ in the link of $v$). Glue
+triangles, one for each member, along common edges. By (i) every vertex has a disc neighbourhood (and $|V|\ge4$), so the result
+is a closed surface; it is connected by (ii) and has Euler characteristic $2$ by (iii), so it is a sphere.
+Its $1$-skeleton is the simple graph $G_{\mathcal F}$, embedded with all faces triangles, hence maximal planar
+with face set $\mathcal F$; as it is $3$-connected, its faces are determined by the graph (Whitney).
+\end{proof}
 
 \begin{definition}
-Let $m\ge4$. A \emph{ring} is an $m$-tuple $R=(x_0,\dots,x_{m-1})$ of distinct vertices, indices modulo $m$.
-A \emph{band pattern} $P$ of length $m$ is a set of $2m$ triples over symbols $a_0,\dots,a_{m-1}$,
+Let $m\ge3$. A \emph{ring} is an $m$-tuple $R=(x_0,\dots,x_{m-1})$ of distinct vertices, indices modulo $m$.
+A \emph{band pattern} $P$ of length $m$ is a set of triples over symbols $a_0,\dots,a_{m-1}$,
 $b_0,\dots,b_{m-1}$, each of the form $a_ia_{i+1}b_j$ or $a_ib_jb_{j+1}$, such that each pair $a_ia_{i+1}$ and
-$b_jb_{j+1}$ lies in exactly one triple, every pair $a_ib_j$ lies in zero or two triples, and for each $i$ the
-link of $a_i$ is a path from $a_{i-1}$ to $a_{i+1}$ and the link of $b_i$ is a path from $b_{i-1}$ to $b_{i+1}$.
-For rings $R,S$ with $2m$ distinct vertices, $P(R,S)$ is obtained by substituting $a_i\mapsto x_i$ for $R$ and
-$b_j\mapsto y_j$ for $S$. Let $u_P(i)$ be the number of $j$ with $a_ib_j$ in a triple and $d_P(i)$ the number of $j$
-with $a_jb_i$ in a triple, and put $\lambda_P(i)=2+d_P(i)+u_P(i)$.
+each pair $b_jb_{j+1}$ lies in exactly one triple, and for each $i$ the link of $a_i$ in $P$ is a path from
+$a_{i-1}$ to $a_{i+1}$ and the link of $b_i$ in $P$ is a path from $b_{i-1}$ to $b_{i+1}$.
+For rings $R=(x_0,\dots,x_{m-1})$ and $S=(y_0,\dots,y_{m-1})$ with $2m$ distinct vertices, $P(R,S)$ is obtained by
+substituting $a_i\mapsto x_i$ and $b_j\mapsto y_j$. Let $u_P(i)$ be the number of $j$ with $a_ib_j$ in a triple
+and $d_P(i)$ the number of $j$ with $a_jb_i$ in a triple, and put $\lambda_P(i)=2+d_P(i)+u_P(i)$.
 \end{definition}
 
+Automatically $P$ has exactly $m$ triples of each form, since each contains exactly one ring pair. The link of
+$a_i$ contains no $a$ other than $a_{i\pm1}$, so its interior vertices are the $u_P(i)$ symbols $b_j$ with $a_ib_j$
+in a triple; as no triple contains three $a$'s, the path has length at least $2$ and $u_P(i)\ge1$. Likewise the
+interior of the link of $b_i$ consists of $d_P(i)\ge1$ symbols $a_j$.
 The three patterns we use are listed in Table~\ref{tab:patterns}; the defining properties are checked
 directly from the lists.
 
@@ -143,78 +167,97 @@ $a_6b_4b_5,\ a_6b_5b_6,\ a_6a_7b_6,\ a_7b_6b_7,\ a_7b_7b_0,\ a_7b_0b_1,\ a_7a_0b
 \label{tab:patterns}
 \end{table}
 
+For rings $R_0,R_1,\dots$ we write $R_k=(x_{k,0},\dots,x_{k,m-1})$.
+
 \begin{lemma}\label{lem:ring}
 Let $R_0,R_1,R_2$ be rings of length $m$ with $3m$ distinct vertices, $P$ a band pattern of length $m$, and
-$v=x_{1,i}$ the $i$-th vertex of $R_1$. The link of $v$ in $P(R_0,R_1)\cup P(R_1,R_2)$ is a single cycle with
+$v=x_{1,i}$. The link of $v$ in $P(R_0,R_1)\cup P(R_1,R_2)$ is a single cycle with
 $\lambda_P(i)$ vertices. If this set of triangles is contained in $\mathcal F(G)$ for a maximal planar graph $G$,
 then every face of $G$ at $v$ belongs to it and $\deg_Gv=\lambda_P(i)$.
 \end{lemma}
 
 \begin{proof}
 In $P(R_0,R_1)$ the vertex $v$ plays the role of $b_i$, so its link there is a path from $x_{1,i-1}$ to
-$x_{1,i+1}$ whose interior consists of the $d_P(i)$ neighbours of $v$ in $R_0$. In $P(R_1,R_2)$ it plays the role
-of $a_i$, and its link is a path between the same two vertices whose interior consists of its $u_P(i)$
-neighbours in $R_2$. Since $R_0\cap R_2=\emptyset$ the interiors are disjoint, and the union is a cycle on
-$2+d_P(i)+u_P(i)$ vertices. In a maximal planar graph the link of $v$ in $\mathcal F(G)$ is a single cycle
-containing this cycle, hence equal to it.
+$x_{1,i+1}$ whose interior consists of $d_P(i)\ge1$ vertices of $R_0$. In $P(R_1,R_2)$ it plays the role
+of $a_i$, and its link is a path between the same two vertices (distinct, as $m\ge3$) whose interior consists of
+$u_P(i)\ge1$ vertices of $R_2$. Since $R_0\cap R_2=\emptyset$ the interiors are disjoint and nonempty, so the
+union is a cycle on $2+d_P(i)+u_P(i)$ vertices. In a maximal planar graph the link of $v$ in $\mathcal F(G)$ is a
+single cycle containing this cycle, hence equal to it.
 \end{proof}
 
 We say that $G$ \emph{contains a $P$-tube} if there are rings $R_0,R_1,R_2$ with $3m$ distinct vertices such
-that $P(R_0,R_1)\cup P(R_1,R_2)\subseteq\mathcal F(G)$. Let $\mathcal C$ be the remaining faces (cap faces).
-Fix $t\ge0$. Take new rings $R_3,\dots,R_{2+t}$ (for $t\ge1$) of new vertices, let
-$\varphi_t$ send the vertices of $R_2$ to the corresponding vertices of $R_{2+t}$ and fix all other vertices, and put
+that $P(R_0,R_1)\cup P(R_1,R_2)\subseteq\mathcal F(G)$. Let
+$\mathcal C=\mathcal F(G)\setminus\bigl(P(R_0,R_1)\cup P(R_1,R_2)\bigr)$ be the set of \emph{cap faces}.
+Fix $t\ge0$. For $t\ge1$ take new rings $R_3,\dots,R_{2+t}$, pairwise disjoint and disjoint from $V(G)$. Let
+$\varphi_t$ send $x_{2,i}$ to $x_{2+t,i}$ for each $i$ and fix all other vertices, and put
 \[
 \mathcal F_t=\varphi_t(\mathcal C)\cup\bigcup_{k=0}^{1+t}P(R_k,R_{k+1}).
 \]
-Let $G_t$ be the graph on $\bigcup\mathcal F_t$ formed by the pairs in members of $\mathcal F_t$; thus $G_0=G$,
-and $G_t$ is obtained by cutting $G$ along $R_2$ and inserting $t$ copies of the band.
+Let $G_t=G_{\mathcal F_t}$. Thus $G_0=G$. For $t\ge1$ the old vertices of $R_2$ become an inner ring, and in
+the caps their role is taken by $R_{2+t}$; informally, $G_t$ is obtained by cutting $G$ along $R_2$ and inserting
+$t$ copies of the band.
 
 \begin{lemma}[Insertion]\label{lem:insert}
 If $G$ contains a $P$-tube, then for every $t\ge0$ the graph $G_t$ is maximal planar of order $|V(G)|+mt$, with
-$\mathcal F(G_t)=\mathcal F_t$, and its degree multiset is that of $G$ together with $t$ copies of
-$\{\lambda_P(0),\dots,\lambda_P(m-1)\}$.
+$\mathcal F(G_t)=\mathcal F_t$, and its degree multiset is
+$\{\deg_Gv:v\in V(G)\}\uplus t\cdot\{\lambda_P(0),\dots,\lambda_P(m-1)\}$.
 \end{lemma}
 
 \begin{proof}
+We may assume $t\ge1$. We check the conditions of Lemma~\ref{lem:char} for $\mathcal F_t$.
+
 \emph{Step 1.} By Lemma~\ref{lem:ring}, every face of $G$ at a vertex of $R_1$ lies in the two bands, so no cap
 face meets $R_1$, and the vertices of $R_1$ have degrees $\lambda_P(i)$.
 
 \emph{Step 2: members are distinct and links are cycles.} $\varphi_t$ is injective, and by Step~1 no member of
 $\varphi_t(\mathcal C)$ meets the inner rings $R_1,\dots,R_{1+t}$. Each triangle of $P(R_k,R_{k+1})$ meets both
 $R_k$ and $R_{k+1}$ and no other ring, and one of $k,k+1$ lies in $\{1,\dots,1+t\}$; so band triangles are
-distinct from cap images and from each other. A vertex outside all rings, or in $R_0$, has as its members of
-$\mathcal F_t$ the images under $\varphi_t$ of its faces in $G$ (the faces of $P(R_0,R_1)$ are fixed), so its link
-is the injective image of a cycle. For a vertex of $R_{2+t}$ the members are the images of the faces of $G$ at the
-corresponding vertex of $R_2$ under the injective map $\psi_t$ that agrees with $\varphi_t$ and sends $R_1$ to
-$R_{1+t}$: it maps $P(R_1,R_2)$ onto $P(R_{1+t},R_{2+t})$, and the cap faces at that vertex avoid $R_1$ by Step~1.
-For a vertex of an inner ring $R_k$ the members are those of $P(R_{k-1},R_k)\cup P(R_k,R_{k+1})$, and
-Lemma~\ref{lem:ring} applies. So (i) holds.
+distinct from cap images and from each other, and $|\mathcal F_t|=|\mathcal F(G)|+2mt$.
+A vertex outside all rings, or in $R_0$, has as its members of $\mathcal F_t$ the images under $\varphi_t$ of its
+faces in $G$ (the faces of $P(R_0,R_1)$ are fixed), so its link is the injective image of a cycle. A cap face may
+contain vertices of both $R_0$ and $R_2$; this is harmless, because $\varphi_t$ is applied to whole faces and moves
+only the vertices of $R_2$. For a vertex of $R_{2+t}$ the members are the images of the faces of $G$ at the
+corresponding vertex of $R_2$ under the injective map $\psi_t$ that agrees with $\varphi_t$ and sends $x_{1,i}$ to
+$x_{1+t,i}$: it maps $P(R_1,R_2)$ onto $P(R_{1+t},R_{2+t})$, and it agrees with $\varphi_t$ on the cap faces at
+that vertex, which avoid $R_1$ by Step~1. For a vertex of an inner ring $R_k$, $1\le k\le 1+t$, the members are
+those of $P(R_{k-1},R_k)\cup P(R_k,R_{k+1})$, and Lemma~\ref{lem:ring} applies. So (i) holds.
 
-\emph{Step 3: connectivity and Euler characteristic.} Consecutive rings are joined by band edges. A vertex of
-$G$ outside the rings is joined in $G$ to $R_0\cup R_2$ by a path whose edges, up to the first ring vertex, lie
-in cap faces (by Step~1 that vertex is not in $R_1$); its image is a path in $G_t$ to $R_0\cup R_{2+t}$. Each
-inserted band adds $m$ vertices, $2m$ faces and, since every edge lies in exactly two members, $3m$ edges; so
-$|V|-|E|+|\mathcal F|$ is still $2$. By the characterization $G_t$ is maximal planar with face set $\mathcal F_t$.
+\emph{Step 3: connectivity and Euler characteristic.} Each ring is connected by its ring edges, which lie in band
+triangles, and consecutive rings are joined by band edges. Band triangles have all their vertices on rings, so an
+edge of $G$ with an endpoint outside the rings lies only in cap faces. A vertex $w$ of $G$ outside the rings is
+joined in $G$ to a ring by a path all of whose vertices but the last lie outside the rings; the last vertex is not
+in $R_1$ by Step~1, and the edges of the path lie in cap faces, so its image under $\varphi_t$ is a path in $G_t$
+from $w$ to $R_0\cup R_{2+t}$. This gives (ii). By (i) every edge lies in exactly two members, so
+$2|E(G_t)|=3|\mathcal F_t|$ and $|V(G_t)|-|E(G_t)|+|\mathcal F_t|=|V(G_t)|-|\mathcal F_t|/2
+=|V(G)|+mt-|\mathcal F(G)|/2-mt=2$, which is (iii). By Lemma~\ref{lem:char}, $G_t$ is maximal planar with face set
+$\mathcal F_t$.
 
-\emph{Step 4: degrees.} By Step~2, vertices outside the inner rings keep their degrees, and by
-Lemma~\ref{lem:ring} the vertices of each inner ring have degrees $\lambda_P(0),\dots,\lambda_P(m-1)$; $G_t$ has
-$t$ more inner rings than $G$.
+\emph{Step 4: degrees.} By Step~2, vertices outside the inner rings keep their degrees (those of $R_{2+t}$ taking
+the degrees of the corresponding vertices of $R_2$ in $G$), and by Lemma~\ref{lem:ring} the vertices of each inner
+ring have degrees $\lambda_P(0),\dots,\lambda_P(m-1)$; $G_t$ has $t$ more inner rings than $G$.
 \end{proof}
 
 \begin{corollary}\label{cor:family}
-Let $P\in\{P_4,P_8,P_8'\}$ and let $G$ contain a $P$-tube, have order $n_0$, minimum degree $5$ and
-$\spr(G,1)=T(n_0)$. Then $G_t$ has order $n_0+mt$, minimum degree $5$, and $\spr(G_t,1)=T(n_0+mt)$.
+Let $P$ be a band pattern of length $m$ such that $m/2$ of the values $\lambda_P(i)$ are $5$ and $m/2$ are $7$
+\textup{(}for instance $P_4$, $P_8$ or $P_8'$\textup{)}. Let $G$ contain a $P$-tube, have order $n_0$, minimum
+degree $5$ and $\spr(G,1)=T(n_0)$. Then $G_t$ has order $n_0+mt$, minimum degree $5$, and
+$\spr(G_t,1)=T(n_0+mt)$.
 \end{corollary}
 
 \begin{proof}
-Each inserted ring adds $m/2$ vertices of degree $5$ and $m/2$ of degree $7$, so every window
-$n_d+n_{d+1}$ grows by at most $mt/2$, and $T(n_0)+mt/2=T(n_0+mt)$ because $m$ is even. The lower bound is
-Lemma~\ref{lem:lower}.
+By Lemma~\ref{lem:insert}, each inserted band adds $m/2$ vertices of degree $5$ and $m/2$ of degree $7$, so the
+minimum degree stays $5$. A window $\{d,d+1\}$ contains at most one of $5$ and $7$, so every count $n_d+n_{d+1}$
+grows by at most $mt/2$. Since $mt/2$ is an integer, $T(n_0)+mt/2=T(n_0+mt)$, so $\spr(G_t,1)\le T(n_0+mt)$; the
+reverse inequality is Lemma~\ref{lem:lower}.
 \end{proof}
 
 \section{Base graphs, small orders and exhaustive searches}\label{sec:computer}
 
-\begin{proposition}\label{prop:witness}
+Data for the computer-assisted statements below (face lists, programs and their output) are in the public
+repository \url{https://github.com/zbq610610/open-math-lean}, directory
+\texttt{problems/001-mp-spread/extension-k1}.
+
+\begin{proposition}[computer-assisted]\label{prop:witness}
 For every $n$ in Table~\ref{tab:wit} there is a maximal planar graph of order $n$ and minimum degree $5$ with
 the listed degree sequence. The graphs of orders $31,32,33$ contain a $P_4$-tube, that of order $38$ a
 $P_8$-tube and that of order $42$ a $P_8'$-tube.
@@ -241,16 +284,18 @@ $n$ & degrees & $\spr(G,1)$ & $T(n)$ & $n$ & degrees & $\spr(G,1)$ & $T(n)$\\
  & & & & 42 & $5^{27}7^{15}$ & 27 & 27\\
 \bottomrule
 \end{tabular}
-\caption{Witness graphs. All face lists are in the accompanying repository.}\label{tab:wit}
+\caption{Witness graphs. The face lists are in \texttt{data/} of the directory named above.}\label{tab:wit}
 \end{table}
 
 The graph of order $12$ is the icosahedron and that of order $15$ is the dual of the fullerene $C_{26}$. The other
-graphs were found by computer search (local search, and for orders $30,34,38,42$ the exhaustive program below,
-started for $38$ and $42$ from the two bands of a tube). Each face list was checked by two separately written
-programs (one in Python, one in C), which verify conditions (i)--(iii), the degree sequence, and that the
-listed triangles form the stated tube.
+graphs were found by computer: by local search, by the exhaustive program below for orders $30$ and $34$, and for
+orders $38$ and $42$ by a search for completions of a prescribed $P_8$- (resp.\ $P_8'$-) tube, stopped at the
+first solution. Each face list was checked by two separately written programs, one in Python and one in C, which
+verify conditions (i)--(iii) of Lemma~\ref{lem:char} and the degree sequence. That the listed triangles contain the
+stated tube was checked by the insertion programs of Section~\ref{sec:verification} and by a separately written
+script of the third reviewer mentioned at the end of the paper.
 
-\begin{proposition}\label{prop:exhaust}
+\begin{proposition}[computer-assisted]\label{prop:exhaust}
 \begin{enumerate}
 \item There is no $\{5,7\}$-triangulation of order $14,18,22$ or $26$.
 \item Every maximal planar graph of order $15$ with minimum degree $5$ has degree sequence $5^{12}6^3$; every one
@@ -259,15 +304,19 @@ of order $17$ has degree sequence $5^{12}6^5$ or $5^{13}6^37^1$.
 \end{proposition}
 
 For orders $14$ and $18$, part (1) is \cite[Theorems~1 and~3]{DDS2011} in dual form (no
-$(\{5,7\},3)$-sphere with one or three heptagons); the case of one heptagon is also in \cite{KFK2018}. All cases
-were established by computer, as follows.
+$(\{5,7\},3)$-sphere with one or three heptagons). All cases were established by computer, as follows.
 
-\emph{Method.} The search builds a triangulation triangle by triangle. It starts from the full wheel of a vertex of
-largest degree, repeatedly picks an edge lying in only one triangle at the vertex with the most triangles, and branches
-over all possible third vertices of the other triangle (an existing vertex or a new one). It prunes when a vertex
-link closes with the wrong length, when a degree count exceeds what the prescribed degree sequence allows, or when
-the number of faces or edges exceeds $2n-4$ or $3n-6$. For each $n$ we ran it on every degree sequence with minimum
-degree $5$ satisfying \eqref{eq:euler}, and reduced the output to isomorphism classes.
+\emph{Method.} The search builds a triangulation triangle by triangle, prescribing the degree sequence. It
+starts from the full wheel of a vertex of largest degree, with fixed labels. At each step it takes, among the vertices whose link is not yet closed, one with
+the most triangles (ties broken by larger current degree, then smallest label), takes the edge at it that lies in
+only one triangle and whose other end has the smallest label, and branches over all possible third vertices of
+the missing triangle: an existing vertex or a new one, labelled in order of creation. It prunes when a vertex link closes with the wrong length, when the number of vertices of
+some degree exceeds what the prescribed sequence allows, or when the number of faces or edges exceeds $2n-4$ or
+$3n-6$. For $12\le n\le 20$ we ran it on every degree sequence with minimum degree $5$ satisfying
+\eqref{eq:euler}; for $n=22,26$ (and $30$) only on $5^{(n+12)/2}7^{(n-12)/2}$. A \emph{labelled solution} is a
+completed triangulation with its labels, that is, a completion of the fixed start wheel. Solutions were reduced to
+isomorphism classes by a canonical form: the lexicographically smallest breadth-first code of the embedding, over
+all starting darts and both orientations.
 
 \emph{Checks.} (a) For $n=12,13,\dots,20$ the total number of isomorphism classes is
 $1,0,1,1,3,4,12,23,73$, in agreement with the counts of Brinkmann and McKay \cite{BM2005,OEIS_A081621}.
@@ -275,8 +324,9 @@ $1,0,1,1,3,4,12,23,73$, in agreement with the counts of Brinkmann and McKay \cit
 (for instance $0$ solutions for $n=22,26$ and $336$ for $n=30$), and a third program, using vertex-by-vertex
 link completion, agrees for $n\le 26$.
 (c) An independent referee program, which starts from a single triangle, prescribes no degree sequence and uses
-its own canonical form, reproduced all counts for $n\le 20$ and found no $\{5,7\}$-triangulation of order $14,18,22,26$;
-its labelled counts equal $\sum 6|\mathcal F|/|\mathrm{Aut}|$ over the classes, as a complete rooted search must.
+its own canonical form, reproduced all class counts for $n\le 20$; a variant restricted to degrees $5$ and $7$
+found no $\{5,7\}$-triangulation of order $14,18,22,26$. Its labelled counts equal $\sum 6|\mathcal F|/|\mathrm{Aut}|$
+over the classes, as expected for a complete search rooted at a flag; this is a consistency check.
 
 \begin{table}[htbp]
 \centering\small
@@ -289,47 +339,54 @@ $\min\spr(G,1)$ & 12 & 14 & 15 & 14 & 16 & 16 & 16 & 16\\
 $T(n)$ & 12 & 13 & 14 & 14 & 15 & 15 & 16 & 16\\
 \bottomrule
 \end{tabular}
-\caption{Exhaustive search over all maximal planar graphs with minimum degree $5$.}\label{tab:exhaust}
+\caption{Exhaustive search over all maximal planar graphs of order $n$ with minimum degree $5$ ($n=13$ is omitted: there are none).}\label{tab:exhaust}
 \end{table}
 
 \section{Proof of Theorem~\ref{thm:main}}
 
 \emph{Lower bound.} Lemma~\ref{lem:lower} gives $\MP(n,5,1)\ge T(n)$. For $n\in\{14,18,22,26\}$ equality would
 need a $\{5,7\}$-triangulation, which does not exist by Proposition~\ref{prop:exhaust}(1). For $n=15$ and $n=17$,
-Proposition~\ref{prop:exhaust}(2) shows $\spr(G,1)\ge 15$ and $\ge 16$ respectively.
+Proposition~\ref{prop:exhaust}(2) shows that every such $G$ has $\spr(G,1)\ge n_5+n_6\ge 15$ (resp.\ $\ge 16$).
 
-\emph{Upper bound.} For $12\le n\le 34$, $n\ne13$, and for $n\in\{38,42\}$ use Table~\ref{tab:wit}. Let $n\ge35$,
-$n\notin\{38,42\}$. If $n\not\equiv2\pmod4$, write $n=n_0+4t$ with $n_0\in\{31,32,33\}$ and $t\ge1$, and apply
-Corollary~\ref{cor:family} with $P_4$. If $n\equiv6\pmod8$, then $n=38+8t$, and if $n\equiv2\pmod 8$, then
-$n=42+8t$, with $t\ge1$; apply Corollary~\ref{cor:family} with $P_8$ or $P_8'$. In all cases
-$\spr(G,1)=T(n)$. \qed
+\emph{Upper bound.} For $12\le n\le 34$, $n\ne13$, use Table~\ref{tab:wit}. Let $n\ge35$. If $n\not\equiv2\pmod4$,
+write $n=n_0+4t$ with $n_0\in\{31,32,33\}$ and $t\ge1$, and let $G$ be the witness of order $n_0$ and $P=P_4$. If
+$n\equiv6\pmod8$, write $n=38+8t$, and if $n\equiv2\pmod 8$, write $n=42+8t$, with $t\ge0$, and take the witness
+of order $38$ with $P_8$, resp.\ of order $42$ with $P_8'$. In each case $\spr(G,1)=T(n_0)$ by
+Table~\ref{tab:wit}, and the graph $G_t$ of Corollary~\ref{cor:family} has order $n$, minimum degree $5$ and
+$\spr(G_t,1)=T(n)$. \qed
 
-\emph{Proof of Corollary~\ref{cor:57}.} A $\{5,7\}$-triangulation with $p$ vertices of degree $7$ has order
-$2p+12$. By Lemma~\ref{lem:lower} it exists if and only if $\MP(2p+12,5,1)=T(2p+12)$, that is, if and only if
-$2p+12\notin E$. \qed
+\emph{Proof of Corollary~\ref{cor:57}.} A $\{5,7\}$-triangulation with $p\ge0$ vertices of degree $7$ has order
+$n=2p+12$, which is even and at least $12$, so Theorem~\ref{thm:main} applies. By Lemma~\ref{lem:lower} such a
+triangulation exists if and only if $\MP(n,5,1)=T(n)$, that is, if and only if $n\notin E$. The even elements of
+$E$ are $14,18,22,26$, which correspond to $p=1,3,5,7$. \qed
 
 \section{How the results were checked}\label{sec:verification}
 
-Lemma~\ref{lem:lower} is elementary. Lemmas~\ref{lem:ring} and~\ref{lem:insert} have hand proofs; in addition
-the insertion was carried out by computer and the result checked for $t\le 20$ for each base graph, with two
-separately written insertion programs. A computer check of the formula, building a witness for every
-$n\in\{12\}\cup[14,260]$ from the base graphs, found no mismatch. The exhaustive searches are described above.
-Reviews by fresh AI instances whose task was to find errors, one of which rewrote all checks with its own code, found no error in the statements proved here.
-The results have not yet been checked by a human, and no part of this paper is formally verified in Lean.
+Lemma~\ref{lem:lower} is elementary, and Lemmas~\ref{lem:char}, \ref{lem:ring} and~\ref{lem:insert} have hand
+proofs. In addition the insertion was carried out by computer and every resulting graph checked: with the
+project's programs for $t\le 30$ on the three $P_4$ base graphs and for $t\le 10$ on the two $P_8$ base graphs,
+and with a separately written insertion program for $t\le 20$ on all five. Each graph was confirmed to be a
+maximal planar graph of the predicted order with minimum degree $5$ and $\spr(G_t,1)=T(n)$. The separately written
+programs also built a witness for every $n\in\{12\}\cup[14,260]$ from the base graphs and found no mismatch
+with Theorem~\ref{thm:main}. The exhaustive
+searches are described in Section~\ref{sec:computer}. The results have not yet been checked by a human, and no
+part of this paper is formally verified in Lean.
 
 \section{Discussion}
 
-Corollary~\ref{cor:57} answers, for pentagons and heptagons, the question of which face vectors of
-$(\{a,b\},3)$-spheres occur; DeVos et al.\ \cite{DGMS2009} proved that for every admissible vector, adding
-pentagon--heptagon pairs gives a realizable vector infinitely often. It would be natural to determine
-$\MP(n,5,k)$ for $k\ge2$: the lower bound of \cite{CSZ2026planar} is attained only by triangulations with degrees in
-$\{5,k+6\}$ and $n\equiv12\pmod{k+1}$, and tubes with ring degrees $5$ and $k+6$ are the obvious tool.
+Corollary~\ref{cor:57} determines the numbers $p_7$ for which a $(\{5,7\},3)$-sphere exists. DeVos et al.\
+\cite{DGMS2009} proved that, for prescribed numbers of faces of other sizes, infinitely many pairs $(p_5,p_7)$
+are realizable. It would be natural to determine $\MP(n,5,k)$ for $k\ge2$. The bound $(kn+12)/(k+1)$ of
+\cite{CSZ2026planar} holds with equality (without rounding) only if all degrees lie in $\{5,k+6\}$, which forces
+$n\equiv12\pmod{k+1}$, and tubes with ring degrees $5$ and $k+6$ are the obvious tool.
 
 \section*{Statement on the use of AI and computation}
 
 The research, the computer searches and the text were produced by an AI system (Claude, Anthropic) working in a
-public repository, with the reviews described in Section~\ref{sec:verification}. All code and data needed to
-reproduce the computations are in the repository. A human author must check the proofs before submission.
+public repository. Three further AI instances were asked to find errors: one rechecked the computations, one
+wrote its own verifier, insertion program, exhaustive generator and canonical form, and one reviewed this
+manuscript; they reported wording and citation issues, which have been addressed, and no mathematical error. All
+code and data needed to reproduce the computations are in the repository named in Section~\ref{sec:computer}.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
