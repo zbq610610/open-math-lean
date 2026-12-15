@@ -1,6 +1,6 @@
 import random, math, sys
 from collections import Counter
-def run(n, seed, iters=400000):
+def run(n, seed, iters=1500000):
     rnd=random.Random(seed)
     F={}
     def add(x,y,z): F[(x,y)]=z;F[(y,z)]=x;F[(z,x)]=y
@@ -29,6 +29,8 @@ def run(n, seed, iters=400000):
             cur=new
             if cur<best: best=cur
             if cur==0:
+                import json
+                json.dump({'n':n,'darts':[[x,y,z] for (x,y),z in F.items()]},open(f'/tmp/mp/small_n{n}.json','w'))
                 return it, sorted(Counter(len(a) for a in adj).items())
         else:
             rem(a,u,b);rem(b,v,a);add(u,v,a);add(v,u,b)
@@ -37,4 +39,5 @@ def run(n, seed, iters=400000):
     return None,best
 n=int(sys.argv[1])
 for s in range(int(sys.argv[2])):
-    print(n,s,run(n,s),flush=True)
+    res=run(n,s); print(n,s,res,flush=True)
+    if res[0] is not None: break
