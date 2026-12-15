@@ -6,6 +6,7 @@
 - **当前问题：** `problems/001-mp-spread/`，开始日期 2026-12-14
 - **当前步骤：** 第 6–8 步完成到 AI 能做的部分：论文改完 3 轮，复现材料已整理，`submission/CHECKLIST.md` 已写；剩下的都要人：核对证明、署名、同意发 Release
 - **上一轮做了什么：** 复核合进 main；Grünbaum–Motzkin 1963 补第二来源；写英文论文 `paper/main.tex`，三轮独立审稿修改（第 2 轮抓到一处改稿引入的不等号错误，已改），云端编译通过（"Paper build" 工作流）
+- **扩展进展（未复核）：** δ=5、k=1 找到环长 4 的周期管和 n=31–34 的基图，n≥30 时 n≢2 (mod 4) 的上界例子已有；n=24 取到 CSZ 例 14 的 18；n≡2 (mod 4) 疑似有障碍（猜想：只含 5、7 度的三角剖分要求 n≡0 mod 4）。见 `problems/001-mp-spread/extension-k1/NOTES.md`
 - **下一步：** 等用户决定是否发 Release（对外公开）；期刊（E-JC、Elsevier）都要求人类作者核实 AI 得到的证明，见 `problems/001-mp-spread/submission/CHECKLIST.md`。在等的同时可以开始下一个题目或做 001 的扩展（δ=5、k≥1 的大 n）
 - **未合进 main 的分支：** 无
 - **卡点：** 无
@@ -17,6 +18,8 @@
 | 001 MP(n,5,0) | 已复核，论文已改 3 轮 | n≥12、n≠13 时 = max{12,⌈(n+12)/3⌉} | 下界已形式化 | `problems/001-mp-spread/paper/main.tex` | — |
 
 ## 工作日志（新的写在最上面）
+
+- 2026-12-15 001 扩展 k=1：周期管（环长 4，度数 5,5,7,7）、基图 n=30–35、小阶例子；插入检查到 t≤30（186 个图）；n=24 达到 18；提出 n≡2 (mod 4) 的猜想。均未复核。
 
 - 2026-12-15 001 第 8 步：`submission/CHECKLIST.md`（E-JC 首选，Discrete Math、Bull. ICA 备选；E-JC 与 Elsevier 的 AI 政策都要求人核实证明）、投稿信草稿。
 - 2026-12-15 001 第 6–7 步：英文论文初稿 + 三轮独立审稿修改（REVISIONS.md），加 LaTeX 编译工作流；整理 README 复现说明；补 GM1963、BE2016 的第二来源。
