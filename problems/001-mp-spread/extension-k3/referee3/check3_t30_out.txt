@@ -1,0 +1,11 @@
+P8 (typed from paper): u = [1, 1, 1, 2, 2, 6, 2, 1] d = [6, 2, 2, 1, 1, 1, 1, 2] lambda = [9, 5, 5, 5, 5, 9, 5, 5]
+P8 parsed from TeX equals typed P8: True 16
+base3_n52.json: n=52 seq=5^42 9^10 (file: 5^42 9^10) min=5 sp3=42 T3=42 e=0
+   file pattern == printed P8: True; lambda field == True; bands are faces: True; 24 distinct ring vtx: True; cap faces meeting R1: 0; cap faces meeting R0 and R2: 0
+   G_t for t<=30: all ok
+base3_n57.json: n=57 seq=5^45 6^1 9^11 (file: 5^45 6^1 9^11) min=5 sp3=46 T3=46 e=0
+   file pattern == printed P8: True; lambda field == True; bands are faces: True; 24 distinct ring vtx: True; cap faces meeting R1: 0; cap faces meeting R0 and R2: 0
+   G_t for t<=30: all ok
+base3_n64.json: n=64 seq=5^51 9^13 (file: 5^51 9^13) min=5 sp3=51 T3=51 e=0
+   file pattern == printed P8: True; lambda field == True; bands are faces: True; 24 distinct ring vtx: True; cap faces meeting R1: 0; cap faces meeting R0 and R2: 0
+   G_t for t<=30: all ok

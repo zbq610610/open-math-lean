@@ -28,12 +28,12 @@ $\{d,\dots,d+3\}$, and let $\MP(n,5,3)$ be the minimum of $\spr(G,3)$ over all m
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,3)\ge T_3(n):=\lceil(3n+12)/4\rceil$. We show
 that $\MP(n,5,3)=T_3(n)+[\,n\in X\,]$ with $X=\{16,17,18,19,24,25,26,32,33\}$ for every $n\ge12$, $n\ne13$. For
 orders divisible by $4$ the lower bound is attained exactly by the triangulations of the sphere all of whose
-degrees are $5$ or $9$, and the exceptional orders come from the fact that such triangulations exist for every
-number $p_9$ of vertices of degree $9$ except $p_9=1,3,5$. The triangulation with $p_9=7$ is, according to our
-search, unique. The upper bounds come from explicit graphs and from periodic tubes with rings of length $8$; some
+degrees are $5$ or $9$; such triangulations exist for every number $p_9$ of vertices of degree $9$ except
+$p_9=1,3,5$, which accounts for the exceptional orders $16$, $24$ and $32$. The triangulation with $p_9=7$ is,
+according to our search, unique. The upper bounds come from explicit graphs and from periodic tubes with rings of length $8$; some
 of the graphs that carry the tubes are obtained by cutting and gluing triangulations along cycles of length $8$. The
-exceptional values come from exhaustive searches, all but one of them repeated with a second, separately written
-program.
+exceptional values come from exhaustive searches with two separately written programs; one degree sequence of
+order $33$ has so far been searched only by the second program.
 \end{abstract}
 
 \maketitle
@@ -84,7 +84,8 @@ correcting.
 For small orders the $\{5,9\}$-triangulations look as if they obeyed a congruence: every triangulation whose
 degrees are all congruent to $1$ modulo $4$ and whose order is at most $32$ has order $12$, $20$ or $28$, never $16$,
 $24$ or $32$ (Section~\ref{sec:computer}). This pattern breaks at order $40$, where a $\{5,9\}$-triangulation with
-$p_9=7$ exists; by our search it is unique up to isomorphism and has an automorphism group of order $6$. The orders
+$p_9=7$ exists; according to the second search program it is unique up to isomorphism, and it has an automorphism group of order $6$
+(the isomorphism check was done in the second round of checking, Section~\ref{sec:verification}). The orders
 $n\equiv1\pmod 8$ behave the same way: $17$, $25$ and $33$ are exceptional, while from $41$ on there are graphs
 with degrees $5^{n-p_9-1}6^19^{p_9}$, $p_9=(n-13)/4$ odd, which attain $T_3(n)$.
 
@@ -233,24 +234,25 @@ $n$ & degrees & $e$ & $n$ & degrees & $e$ & $n$ & degrees & $e$\\
 
 \emph{How the graphs were found.} The witnesses of orders $n\le28$ were found by a variant of the first search
 program described below (\texttt{tri\_init}, which stops at the first solution), run on the listed degree
-sequence. The witnesses of orders $40$, $48$, $56$, $57$ were found by the second program, run on the listed degree
-sequence until the first solution (for $48$, $56$, $57$ with its bound on the order raised from $40$ to $64$). The
+sequence. The witnesses of orders $40$, $48$, $56$ were found by the second program, run on the listed degree
+sequence until the first solution (for $48$ and $56$ with its bound on the order raised from $40$ to $64$); it also
+found a graph $5^{45}6^19^{11}$ of order $57$, which is not needed. The
 other witnesses were found by simulated annealing over edge flips, starting from a random stacked triangulation
 (\texttt{anneal.py}), with an energy that penalizes the cost $\sum_dc(d)n_d$ beyond $s(n)$ or, for some orders,
 that prescribes the number of vertices of degree $6$. The base graph of order $52$ was found by annealing only
 the two caps of a sphere in which the two bands of a $P_8$-tube were fixed (\texttt{anneal\_tube.py}), and the
 base graphs of orders $47$, $51$, $53$, $54$, $58$ by re-annealing one cap of it (\texttt{anneal\_capB.py}). These
-searches did not produce base graphs for $n_0\equiv0,1\pmod 8$, where the base graph has to contain an odd number of
-vertices of degree $9$.
+searches did not produce base graphs with $\spr=T_3(n_0)$ for $n_0\equiv0,1\pmod 8$.
 
 \emph{Gluing.} The base graphs of orders $57$ and $64$ were obtained by cutting and gluing
 (\texttt{glue8.py}). In a base graph $H$ with a $P_8$-tube $R_0,R_1,R_2$, the cycle $R_2$ separates the sphere
-into two discs; let $D$ be the one containing $R_1$, so that $D$ carries both bands of the tube. In a second
-triangulation $G$ (one of the witnesses above), let $C$ be a cycle of length $8$ and $D'$ one of the two discs
+into two discs; let $D$ be the one containing $R_1$, so that $D$ carries both bands of the tube (the program also
+tries the cycle $R_0$ in the same way). In a second
+triangulation $G$ (one of the witnesses above), let $C$ be any cycle of length $8$ and $D'$ one of the two discs
 into which it cuts the sphere. Identifying $C$ with $R_2$ by one of the $16$ dihedral bijections and replacing the
 disc of $H$ on the other side of $R_2$ by $D'$ gives a set of triangles, which may or may not be a triangulation;
-the program tries all choices of $H$, $G$, $C$, $D'$ and the bijection, and keeps those results that are
-triangulations with minimum degree $5$ and $\spr(G,3)=T_3(n)$. Gluing the disc of the base graph of order $52$ to
+for a given $H$ and given triangulations $G$, the program tries all choices of $C$, $D'$ and the bijection, and
+keeps those glued graphs $K$ that are triangulations with minimum degree $5$ and $\spr(K,3)=T_3(|V(K)|)$. Gluing the disc of the base graph of order $52$ to
 discs cut from the witness of order $56$ gave the base graphs $5^{51}9^{13}$ of order $64$ and $5^{45}6^19^{11}$ of
 order $57$. The proofs do not depend on how a graph was found: what is used is checked directly, as follows.
 
@@ -346,23 +348,28 @@ Lemma~\ref{lem:lower} and Corollary~\ref{cor:eq} are elementary, and Lemma~\ref{
 Section~\ref{sec:computer}, and Proposition~\ref{prop:exhaust} rests on two separately written programs, with the
 one exception noted there. Separate AI instances rechecked the work with their own scripts in two rounds
 (\path{referee1/}, \path{referee2/}): the face lists, the base graphs and their families for small $t$, the list of
-excluded sequences, the coverage of all orders, and a sample of the searches, including a complete rerun for
-$5^{33}9^7$. The base graphs of orders $57$ and $64$ and the witnesses of orders $48$, $56$, $57$ were added after
-these two rounds. No human has checked the results, and no part of the paper is formally verified in Lean.
+excluded sequences, the coverage of the orders claimed in the earlier version of the theorem, and a sample of the
+searches, including a complete rerun for $5^{33}9^7$ with and without the planarity test and an isomorphism check
+of its solutions. A third round (\path{referee3/}) checked the final version, including the base graphs of orders
+$57$ and $64$ and their families, the witnesses of orders $48$ and $56$, the gluing, and the coverage of all
+orders, with its own implementation of the insertion construction. No human has checked the results, and no part of the paper is formally verified in Lean.
 
 \section{Discussion}\label{sec:discussion}
 
 The exceptional orders come in three blocks, $16$--$19$, $24$--$26$ and $32$--$33$. Each block starts at an order
 $n=12+4p_9$ with $p_9\in\{1,3,5\}$, where by Corollary~\ref{cor:eq} only a $\{5,9\}$-triangulation could attain
-$T_3(n)$. We have no explanation, beyond the computation, of why $\{5,9\}$-triangulations with $p_9=1,3,5$ fail to
-exist while the one with $p_9=7$ exists and is unique. The same three blocks govern the orders $n\equiv1\pmod 8$:
+$T_3(n)$. For $p_9=1$ there is the computer-free argument of \cite[Theorem~1]{DDS2011}, but we have no explanation,
+beyond the computation, of why $\{5,9\}$-triangulations with $p_9=3,5$ fail to exist while the one with $p_9=7$
+exists and is unique. The same three blocks govern the orders $n\equiv1\pmod 8$:
 by Corollary~\ref{cor:eq} a graph attaining $T_3(n)$ there has degrees $5^{n-p_9-1}6^19^{p_9}$ with $p_9$ odd, or
 $5^{n-p_9-1}9^{p_9}10^1$ with $p_9$ even, and for $n=17,25,33$ neither kind exists.
 
 The gluing step of Section~\ref{sec:computer} is what let us reach the residues $0$ and $1$ modulo $8$: annealing
-with a fixed tube did not find base graphs there, while discs cut from witnesses found by exhaustive search could be
-attached to the tube directly. The same approach may help for $\MP(n,5,k)$ with $k\ge4$, where the lower bound of
-\cite{CSZ2026planar} is attained, for $n\equiv0\pmod{k+1}$, only by triangulations with degrees $5$ and $6+k$.
+with a fixed tube did not find base graphs there, while discs cut from witnesses found by the second search program could be
+attached to the tube directly. The same approach may help for $\MP(n,5,k)$ with $k\ge4$. There the same computation
+as in Lemma~\ref{lem:lower} gives $(k+1)W-kn-12=\sum_{5\le d\le5+k}(d-5)n_d+\sum_{d\ge6+k}(d-6-k)n_d$ with
+$W=n_5+\dots+n_{5+k}$, so the lower bound $(kn+12)/(k+1)$ of \cite{CSZ2026planar} is attained only when
+$n\equiv12\pmod{k+1}$, and then only by triangulations with degrees $5$ and $6+k$.
 
 \section*{Statement on the use of AI and computation}
 

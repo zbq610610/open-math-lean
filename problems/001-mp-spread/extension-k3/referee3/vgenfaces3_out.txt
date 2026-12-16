@@ -1,0 +1,5 @@
+48 vgen rerun: sphere ok, n=48 [(5, 39), (9, 9)] sp3-T3 = 0 | identical to data file: True
+56 vgen rerun: sphere ok, n=56 [(5, 45), (9, 11)] sp3-T3 = 0 | identical to data file: True
+57 vgen rerun: sphere ok, n=57 [(5, 45), (6, 1), (9, 11)] sp3-T3 = 0 | identical to data file: True
+witness3_n40: |Aut| = 6 ; flags 2*7*9 = 126, 126/|Aut| = 21.0
+sanity: icosahedron |Aut| = 120

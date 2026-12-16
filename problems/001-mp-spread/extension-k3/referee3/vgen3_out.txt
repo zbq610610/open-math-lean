@@ -1,0 +1,15 @@
+# referee3: own build of ../extension-k2/referee1/vgen.c with MAXN and MAXD raised to 64 (only change), in /tmp/ref3k3
+# vgen_ng64 = gcc -O2 -DNOGENUS; vgen64 = gcc -O2 (with planarity test)
+$ ./vgen_ng64 n=48 ... -1 -f
+RESULT n=48 labelled_solutions=1 nodes=5387474 (stop at first)
+$ ./vgen_ng64 n=57 ... -1 -f
+RESULT n=57 labelled_solutions=1 nodes=5941347 (stop at first)
+$ ./vgen_ng64 n=56 ... -1 -f
+RESULT n=56 labelled_solutions=1 nodes=23706106 (stop at first)
+# 33 5:27 6:1 9:5 (the case resting on the second program only), several start degrees:
+vgen(planarity) -s 6: RESULT n=33 labelled_solutions=0 nodes=3589474
+vgen(planarity) -s 5: RESULT n=33 labelled_solutions=0 nodes=43343574
+vgen(planarity) -s 9: RESULT n=33 labelled_solutions=0 nodes=41665465
+vgen_ng -s 6: RESULT n=33 labelled_solutions=0 nodes=6297023
+vgen_ng -s 9: RESULT n=33 labelled_solutions=0 nodes=65579811
+# tri_seq 33 5:27 6:1 9:5 (authors' background run, PID 8499, started 12:55, timeout 40000 s): still running at 16:10, /tmp/k1/ex33a.out and .err empty.

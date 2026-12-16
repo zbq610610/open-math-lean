@@ -1,0 +1,4 @@
+base3_n57.json: cut along R2: tube side (66 faces) == base52 tube side: True; other side (44 faces) == a side of witness56's 8-cycle [29, 32, 31, 35, 40, 39, 38, 30] under recorded bijection: [False, True]
+base3_n57.json: cut along R0: tube side (76 faces) == base52 tube side: False; other side (34 faces) == a side of witness56's 8-cycle [29, 32, 31, 35, 40, 39, 38, 30] under recorded bijection: [False, False]
+base3_n64.json: cut along R2: tube side (66 faces) == base52 tube side: True; other side (58 faces) == a side of witness56's 8-cycle [22, 23, 24, 25, 29, 30, 28, 27] under recorded bijection: [False, True]
+base3_n64.json: cut along R0: tube side (90 faces) == base52 tube side: False; other side (34 faces) == a side of witness56's 8-cycle [22, 23, 24, 25, 29, 30, 28, 27] under recorded bijection: [False, False]
