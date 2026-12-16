@@ -1,0 +1,374 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+\newcommand{\dist}{\operatorname{d}_1}
+\newcommand{\Zodd}{\mathbb{Z}^{N}_{\mathrm{odd}}}
+
+\title[The 4-spread of maximal planar graphs]{The 4-spread of maximal planar graphs with minimum degree five,\\
+and spherical cone metrics}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+For a graph $G$ let $\spr(G,4)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
+$\{d,\dots,d+4\}$, and let $\MP(n,5,4)$ be the minimum of $\spr(G,4)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,4)\ge T_4(n):=\lceil(4n+12)/5\rceil$. We show
+that for every $n\ge 12$, $n\ne13$,
+\[
+\MP(n,5,4)=T_4(n)+\varepsilon(n),\qquad \varepsilon(n)=\begin{cases}1,& n\equiv 0,1,3,7,8,9 \pmod{10},\\
+0,& n\equiv 2,4,5,6\pmod{10}.\end{cases}
+\]
+Unlike the cases $k=1,2,3$, the lower bound fails for infinitely many orders. The reason is geometric: if every
+face of a triangulation is made a face of the regular spherical icosahedron, the triangulation becomes a spherical
+cone surface with cone angle $2\pi\deg(v)/5$ at $v$, and the angle constraints of Mondello and Panov then
+restrict its degree sequence. In particular a triangulation whose degrees are all divisible by $5$ has order
+$\equiv 2\pmod{10}$. The upper bounds come from branched covers of the icosahedron and from replacing one disc in
+such a cover by a disc cut out of a small triangulation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$, that is, the
+graph of a triangulation of the sphere; it has $3n-6$ edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of
+vertices whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of
+$\spr(G,k)$ over triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri
+and Zarb \cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge1$, Caro, \v{S}krekovski and Zarb
+\cite[Theorem~12(i)]{CSZ2026planar} proved $\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers determine
+$\MP(n,5,k)$ for $k=1,2,3$ \cite{K1paper,K2paper,K3paper}; in each of these cases the bound is attained for all
+but finitely many $n$. Here we treat $k=4$. There is no triangulation of order $13$ with minimum degree $5$, and
+none of order less than $12$ \cite{BM2005,OEIS_A081621}. Let
+\[
+T_4(n)=\Bigl\lceil\frac{4n+12}{5}\Bigr\rceil,\qquad E=\{0,1,3,7,8,9\},\qquad
+\varepsilon(n)=[\,n \bmod 10\in E\,].
+\]
+
+\begin{theorem}\label{thm:main}
+For every $n\ge12$ with $n\ne13$, $\MP(n,5,4)=T_4(n)+\varepsilon(n)$.
+\end{theorem}
+
+The lower bound for $n\bmod 10\in E$ rests on a general necessary condition for degree sequences of
+triangulations, which may be of independent interest. For a triangulation $G$ with vertex set $V$, $|V|=N$, put
+\[
+x_v=\frac{\deg v-5}{5}\quad(v\in V),\qquad x=(x_v)_{v\in V}\in\mathbb{R}^{N},
+\]
+and let $\dist(x,\Zodd)$ be the $\ell^1$-distance from $x$ to the set $\Zodd$ of integer vectors with odd
+coordinate sum.
+
+\begin{theorem}\label{thm:mp}
+Every triangulation of the sphere satisfies $\dist(x,\Zodd)\ge 1$.
+\end{theorem}
+
+Theorem~\ref{thm:mp} is the holonomy constraint of Mondello and Panov \cite[Theorem~A]{MP2016} for spherical
+metrics with conical singularities, applied to the metric in which every face is a face of the regular spherical
+icosahedron (Section~\ref{sec:mp}). Some consequences:
+
+\begin{corollary}\label{cor:div5}
+Let $G$ be a triangulation of order $n$ and let $B$ be the set of vertices whose degree is not divisible by $5$.
+\begin{enumerate}
+\item $|B|\ne1$.
+\item If $B=\emptyset$ then $n\equiv2\pmod{10}$. In particular a triangulation whose degrees are $5$ and $10$
+has an even number of vertices of degree $10$.
+\item If $B=\{u,w\}$ then $\deg u\equiv\pm\deg w\pmod 5$.
+\end{enumerate}
+\end{corollary}
+
+For triangulations with degrees $5$ and $10$ this parity condition is the only obstruction: the branched covers of
+Section~\ref{sec:covers} realise every even number of vertices of degree $10$. Part~(2) can also be seen directly:
+a triangulation all of whose degrees are divisible by $5$ is a branched cover of the icosahedron (compare Izmestiev
+\cite{Izm2015}, who uses colourings by the vertices of Platonic solids), so its number of faces $2n-4$ is a multiple
+of $20$.
+
+\section{The lower bound}\label{sec:lower}
+
+\subsection{The window identity} Put $c(d)=d-5$ for $d\le 9$ and $c(d)=d-10$ for $d\ge10$, and
+$W=n_5+n_6+n_7+n_8+n_9$. Since every vertex has degree at least $5$, \eqref{eq:euler} gives
+$\sum_v(\deg v-5)=n-12$, and splitting off the vertices of degree at least $10$,
+\begin{equation}\label{eq:window}
+5W-4n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+Indeed $\sum_d (d-5)n_d=n-12$ and $\sum_{d\ge10}5n_d=5(n-W)$, so $\sum_d c(d)n_d=n-12-5(n-W)$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,4)\le T_4(n)$. Then
+$\spr(G,4)=T_4(n)$, all degrees lie in $\{5,\dots,14\}$, $W=T_4(n)$, and
+\[
+\sum_v c(\deg v)=s(n):=5T_4(n)-4n-12\in\{0,1,2,3,4\},\qquad s(n)\equiv n-2\pmod 5.
+\]
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,4)\le T_4(n)$, and the right side of \eqref{eq:window} is non-negative, so $5W\ge4n+12$ and
+$W\ge T_4(n)$. Hence $W=\spr(G,4)=T_4(n)$ and $\sum_v c(\deg v)=s(n)\le4$. A vertex of degree at least $15$ would
+have $c\ge5$. Finally $s(n)\equiv -4n-12\equiv n-2\pmod5$.
+\end{proof}
+
+\subsection{Spherical cone metrics}\label{sec:mp}
+Let $\Delta$ be a face of the regular icosahedron inscribed in the unit sphere, projected radially to the sphere:
+a spherical triangle with three equal sides and three angles $2\pi/5$. Given a triangulation $G$, glue one copy of
+$\Delta$ for each face of $G$ along the edges of $G$ by isometries of the sides (all sides have the same length).
+The result is the sphere with a metric of constant curvature $1$ away from the vertices; at a vertex $v$ the
+$\deg v$ triangles around $v$ give a cone angle $2\pi\vartheta_v$ with $\vartheta_v=\deg v/5$. Vertices of degree
+$5$ are regular points; the others are conical singularities. Mondello and Panov \cite[Theorem~A]{MP2016} proved that
+the angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of the conical singularities of any such metric on the sphere
+satisfy $\dist(\vartheta-\mathbf 1,\mathbb{Z}^m_{\mathrm{odd}})\ge1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mp}]
+Order $V$ so that the $m$ vertices of degree $\ne5$ come first; then $x=(y,0,\dots,0)$ with $y=\vartheta-\mathbf
+1\in\mathbb{R}^m$. An integer point at minimal distance from $x$ either has zeros in the last $N-m$ coordinates, or
+differs from such a point in at least one of them, which costs at least $1$. Hence
+$\dist(x,\Zodd)\ge\min\{\dist(y,\mathbb{Z}^m_{\mathrm{odd}}),1\}\ge1$. (If $m=0$ the distance is $1$.)
+\end{proof}
+
+To evaluate the distance, let $r_v$ be the integer nearest to $x_v$ and $\delta_v=|x_v-r_v|$. All $x_v$ lie in
+$\frac15\mathbb{Z}$, so $r_v$ is unique and $\delta_v\in\{0,\frac15,\frac25\}$.
+
+\begin{lemma}\label{lem:dist}
+$\dist(x,\Zodd)=\sum_v\delta_v$ if $\sum_vr_v$ is odd, and $\dist(x,\Zodd)=\sum_v\delta_v+1-2\max_v\delta_v$ if
+$\sum_v r_v$ is even.
+\end{lemma}
+
+\begin{proof}
+The closest integer point is $r$. Moving coordinate $v$ from $r_v$ to the other neighbour of $x_v$ costs
+$1-2\delta_v\ge\frac15$ more, and any further move of that coordinate costs $1$ more. To change the parity of the
+sum one needs an odd number of unit moves, and the cheapest choice is a single move at a coordinate with largest
+$\delta_v$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:div5}]
+(1) If $B=\{u\}$ then $\sum\delta=\delta_u=\max\delta>0$, so the distance is $\delta_u<1$ or $1-\delta_u<1$.
+(2) If $B=\emptyset$ then $x$ is an integer vector, so $\sum_v x_v=\sum_v(\deg v-5)/5=(n-12)/5$ must be even.
+(3) If $B=\{u,w\}$ the distance is at most $\delta_u+\delta_w\le\frac45$ when $\sum r$ is odd; so $\sum r$ is even
+and $1\le\delta_u+\delta_w+1-2\max(\delta_u,\delta_w)$, that is $\delta_u=\delta_w$, which is
+$\deg u\equiv\pm\deg w\pmod5$.
+\end{proof}
+
+\subsection{The exceptional residues}
+Let $G$ be as in Lemma~\ref{lem:window}, and write $c_v=c(\deg v)$. Then $\delta_v=\min(c_v,5-c_v)/5$ and
+\[
+r_v=0\ (\deg v\in\{5,6,7\}),\qquad r_v=1\ (\deg v\in\{8,\dots,12\}),\qquad r_v=2\ (\deg v\in\{13,14\}).
+\]
+Since $\sum_v\delta_v\le\frac15\sum_vc_v\le\frac45$, Lemma~\ref{lem:dist} and Theorem~\ref{thm:mp} give two
+conditions:
+\begin{enumerate}
+\item[(a)] $\sum_v r_v\equiv n_8+n_9+n_{10}+n_{11}+n_{12}$ is even;
+\item[(b)] $2\max_v\delta_v\le\sum_v\delta_v$.
+\end{enumerate}
+The number of vertices of odd degree is even, so $n_5+n_7+n_9+n_{11}+n_{13}\equiv0$, and therefore
+\begin{equation}\label{eq:parity}
+n+\sum_v r_v\equiv n_6+n_9+n_{11}+n_{14}=\#\{v: c_v\in\{1,4\}\}\pmod 2 .
+\end{equation}
+
+\begin{proposition}\label{prop:lower}
+If $n\bmod10\in E$ then every triangulation of order $n$ with minimum degree $5$ has $\spr(G,4)\ge T_4(n)+1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\spr(G,4)\le T_4(n)$. By Lemma~\ref{lem:window} the positive values $c_v$ form a partition of
+$s=s(n)\le4$. Condition (b) excludes the partitions $(1)$, $(2)$, $(3)$, $(4)$, $(2,1)$ and $(3,1)$, in which one
+part carries more than half of $\sum\delta$ (note $\delta=\frac15,\frac25,\frac25,\frac15$ for $c=1,2,3,4$). The
+remaining partitions are $\emptyset$ ($s=0$), $(1,1)$ ($s=2$), $(1,1,1)$ ($s=3$), and $(2,2)$, $(2,1,1)$,
+$(1,1,1,1)$ ($s=4$); there is none for $s=1$. By (a) and \eqref{eq:parity}, $n$ has the parity of the number of
+parts equal to $1$: $n$ is even for $s\in\{0,2,4\}$ and odd for $s=3$. Since $n\equiv s+2\pmod5$, this leaves
+exactly $n\equiv2,4,5,6\pmod{10}$ for $s=0,2,3,4$, and nothing for $s=1$ ($n\equiv3,8$).
+\end{proof}
+
+Together with $\MP(n,5,4)\ge T_4(n)$ \cite{CSZ2026planar} this is the lower bound in Theorem~\ref{thm:main}.
+
+\begin{remark}
+For $n\equiv2\pmod{10}$ the proof shows more: the triangulations attaining $T_4(n)$ are exactly those with all
+degrees in $\{5,10\}$, and by Corollary~\ref{cor:div5}(2) the order $n\equiv7\pmod{10}$ is impossible for them.
+For $k=3$ the analogous objects are the triangulations with degrees $5$ and $9$; there Theorem~\ref{thm:mp}
+(with $x_v=4/5$ for each of the $p_9$ vertices of degree $9$) excludes $p_9=1$ and $p_9=3$, which were ruled out by computer in \cite{K3paper}, but it does not
+exclude $p_9=5$.
+\end{remark}
+
+\section{Branched covers of the icosahedron}\label{sec:covers}
+
+Label the icosahedron $I$ with vertices $0$ (top), $1,\dots,5$ (upper pentagon), $6,\dots,10$ (lower pentagon)
+and $11$ (bottom), with the twenty faces
+\[
+\{0,i,i+1\},\ \{i,i+5,i+1\},\ \{i+1,i+5,i+6\},\ \{11,i+6,i+5\}\qquad(i=1,\dots,5),
+\]
+indices of the upper pentagon taken in $\{1,\dots,5\}$ and of the lower one in $\{6,\dots,10\}$. Fix $d\ge1$ and
+the permutations of $\{0,\dots,d-1\}$
+\[
+\sigma_1=(0\,1)(2\,3)\cdots,\qquad \sigma_2=(1\,2)(3\,4)\cdots,\qquad \tau=\sigma_2\sigma_1
+\]
+(products of the transpositions that fit; $\tau$ is $\sigma_1$ followed by $\sigma_2$). The complex $G_d$ has
+the faces $(f,i)$, $f$ a face of $I$ and $i\in\{0,\dots,d-1\}$ (the \emph{sheet}). Two faces $f,g$ of $I$ sharing
+an edge $e$ give the gluing of $(f,i)$ to $(g,\pi_e(i))$ along $e$, where $\pi_e$ is the identity except
+\[
+\pi_{02}=\sigma_1,\quad\pi_{03}=\sigma_2,\quad\pi_{15}=\sigma_2,\quad\pi_{1,10}=\sigma_1,\quad
+\pi_{01}=\tau\ \text{(from the face $\{0,1,2\}$ to the face $\{0,1,5\}$)};
+\]
+since $\sigma_1,\sigma_2$ are involutions the direction matters only for $\tau$. The vertices of $G_d$ are the
+classes of corners identified by these gluings. Going once around a vertex of $I$ one composes the permutations
+of the edges crossed: around $0$ one meets $\sigma_1,\sigma_2,\tau^{-1}$ and around $1$ one meets
+$\tau,\sigma_2,\sigma_1$, and $\tau^{-1}\sigma_2\sigma_1=\sigma_1\sigma_2\tau=1$. Around $2$ and $10$ the result is
+$\sigma_1$, around $3$ and $5$ it is $\sigma_2$, and around every other vertex it is the identity.
+
+\begin{proposition}\label{prop:cover}
+For every $d\ge1$, $G_d$ is a triangulation of order $10d+2$ with degree sequence $5^{8d+4}10^{2d-2}$, and
+$\spr(G_d,4)=T_4(10d+2)$.
+\end{proposition}
+
+\begin{proof}
+The group generated by $\sigma_1,\sigma_2$ is transitive, so $G_d$ is connected, and it is a $d$-sheeted branched
+cover of $I$ branched only at vertices. Above a vertex $y$ of $I$ the vertices of $G_d$ correspond to the cycles of
+the permutation around $y$; a cycle of length $\ell$ gives a vertex of degree $5\ell$ whose link is a cycle. Above
+$2,3,5,10$ there are $\lfloor d/2\rfloor$ or $\lfloor(d-1)/2\rfloor$ two-cycles, so $2d-2$ vertices of degree
+$10$ in all, and every other vertex has degree $5$. The count of vertices is $12d-(2d-2)=10d+2$; with $30d$ edges
+and $20d$ faces the Euler characteristic is $2$, so $G_d$ is a sphere.
+
+It remains to see that $G_d$ has no two edges with the same ends (then no two faces with the same vertices either,
+and every link is a cycle without repeated vertices). Two edges of $G_d$ with the same ends lie over the same edge
+$yz$ of $I$, on sheets $i\ne j$, and then $i$ and $j$ lie in the same cycle of the permutation around $y$ and of the
+permutation around $z$, both read in a face at $yz$. This is impossible if $y$ or $z$ is unbranched. The only edges
+of $I$ between two of the branch vertices $2,3,5,10$ are $23$ and $5\,10$. In the face $\{0,2,3\}$ the permutations
+around $2$ and $3$ read $\sigma_1$ and $\sigma_2$, and in the face $\{1,5,10\}$ those around $5$ and $10$ read
+$\sigma_2$ and $\sigma_1$, because no other permuted edge is met on the way around these four vertices. Since
+$\sigma_1$ and $\sigma_2$ have no transposition in common, there is no double edge. Finally
+$\spr(G_d,4)=n_5=8d+4=T_4(10d+2)$.
+\end{proof}
+
+The case $d=1$ is the icosahedron and $d=2$ is the $10$-gonal antiprism with two apexes.
+
+\section{Replacing a disc in one sheet}\label{sec:discs}
+
+Let $S_6$ be the disc of $I$ formed by the four faces $\{4,8,9\}$, $\{11,9,8\}$, $\{11,8,7\}$, $\{11,7,6\}$, with
+boundary cycle $(4,8,7,6,11,9)$, and let $S_5$ (faces $\{11,9,8\},\{11,8,7\},\{11,7,6\}$, boundary $(6,7,8,9,11)$) and
+$S_4$ (faces $\{11,8,7\},\{11,7,6\}$, boundary $(6,7,8,11)$) be smaller discs. None of them contains any of the
+vertices $0,1,2,3,5,10$. For $d\ge3$ let $\tilde S$ be the copy of $S$ in sheet $0$ of $G_d$, that is, the faces
+$(f,0)$ with $f\in S$.
+
+\begin{lemma}\label{lem:local}
+Let $S\in\{S_4,S_5,S_6\}$, let $H$ be a triangulation and $D$ a disc of $H$ bounded by a cycle $C$ of the same
+length as $\partial S$, and fix a bijection $\varphi:C\to\partial\tilde S$ preserving the cyclic order. Let $G_d^D$
+be obtained from $G_d$ by deleting the interior of $\tilde S$ and gluing in $D$ along $\varphi$. Then for every
+$d\ge3$: $G_d^D$ is a triangulation if and only if $G_3^D$ is, and its degree multiset is that of $G_3^D$ together
+with $8(d-3)$ further vertices of degree $5$ and $2(d-3)$ further vertices of degree $10$.
+\end{lemma}
+
+\begin{proof}
+A vertex $y\notin\{0,1,2,3,5,10\}$ of $I$ is unbranched, and every edge at $y$ has the identity permutation
+(the permuted edges join two vertices of $\{0,1,2,3,5,10\}$). Hence the star of the sheet-$0$ copy $\tilde y$ of
+$y$ is the sheet-$0$ copy of the star of $y$, and two such vertices $\tilde y,\tilde z$ are adjacent in $G_d$ if and
+only if $yz$ is an edge of $I$; neither statement depends on $d$. The vertices of $\tilde S$ are of this kind. Whether
+$G_d^D$ is a triangulation is decided by the links of the vertices of $\partial\tilde S$ and of $D$ and by the
+absence of new double edges between vertices of $\partial\tilde S$, all of which is the same for every $d$; the
+Euler characteristic does not change when a disc is replaced by a disc. The vertices outside $\tilde S$ keep their
+degrees, and by Proposition~\ref{prop:cover} going from $G_3$ to $G_d$ adds $8(d-3)$ vertices of degree $5$ and
+$2(d-3)$ of degree $10$.
+\end{proof}
+
+If $\spr(G_3^D,4)$ is attained by the window $[5,9]$, then by Lemma~\ref{lem:local}
+$\spr(G_d^D,4)=\spr(G_3^D,4)+8(d-3)$ (windows containing $10$ but not $5$ grow by $2(d-3)$ only), and
+$T_4(n+10)=T_4(n)+8$; so $\spr(G_d^D,4)-T_4$ does not depend on $d$. A computer search over the cycles of length
+$4,5,6$ in the small triangulations of Table~\ref{tab:small} found, for each residue $r\ne2$ modulo $10$, a disc $D$
+for which $G_3^D$ is a triangulation with minimum degree $5$ and $\spr(G_3^D,4)=T_4+\varepsilon$. They are listed in
+Table~\ref{tab:families}; the faces of $D$ and the bijection $\varphi$ are stored with the data.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$n\bmod10$ & first order & $S$ & $D$ cut from & degree sequence of $G_3^D$ & $\spr-T_4$\\
+\midrule
+3 & 43 & $S_6$ & order 23 & $5^{35}6^29\,10^5$ & 1\\
+4 & 34 & $S_6$ & order 14 & $5^{28}6^210^4$ & 0\\
+5 & 45 & $S_6$ & order 24 & $5^{37}6^210^5\,11$ & 0\\
+6 & 36 & $S_6$ & order 14 & $5^{30}7^210^4$ & 0\\
+7 & 47 & $S_6$ & order 23 & $5^{37}6^410^5\,11$ & 1\\
+8 & 38 & $S_6$ & order 23 & $5^{32}8^210^4$ & 1\\
+9 & 49 & $S_5$ & order 23 & $5^{38}6^47\,10^5\,11$ & 1\\
+0 & 50 & $S_5$ & order 23 & $5^{40}6^27^210^5\,12$ & 1\\
+1 & 51 & $S_4$ & order 23 & $5^{40}6^48\,10^5\,12$ & 1\\
+\bottomrule
+\end{tabular}
+\caption{One family $G_d^D$ ($d\ge3$, order $n+10(d-3)$) for each residue $r\ne2$.}
+\label{tab:families}
+\end{table}
+
+\section{Small orders and the proof of Theorem~\ref{thm:main}}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rll@{\qquad}rll}
+\toprule
+$n$ & degree sequence & $\spr-T_4$ & $n$ & degree sequence & $\spr-T_4$\\
+\midrule
+12 & $5^{12}$ & 0 & 27 & $5^{20}6^510^2$ & 1\\
+14 & $5^{12}6^2$ & 0 & 28 & $5^{20}6^610^2$ & 1\\
+15 & $5^{12}6^3$ & 0 & 29 & $5^{20}6^710^2$ & 1\\
+16 & $5^{12}6^4$ & 0 & 30 & $5^{20}6^810^2$ & 1\\
+17--21 & $5^{12}6^{n-12}$ & 1 & 31 & $5^{20}6^910^2$ & 1\\
+22 & $5^{20}10^2$ ($G_2$) & 0 & 33 & $5^{27}6^29\,10^3$ & 1\\
+23 & $5^{19}6^29\,10$ & 1 & 35 & $5^{28}6^310^4$ & 0\\
+24 & $5^{20}6^210^2$ & 0 & 37 & $5^{29}6^37\,10^4$ & 1\\
+25 & $5^{20}6^310^2$ & 0 & 39 & $5^{30}6^48\,10^4$ & 1\\
+26 & $5^{20}6^410^2$ & 0 & 40, 41 & $5^{28}6^810^4$, $5^{30}6^57^210^4$ & 1\\
+\bottomrule
+\end{tabular}
+\caption{Triangulations of small order with minimum degree $5$ and $\spr(\cdot,4)=T_4+\varepsilon$.
+The graphs of orders $35$--$41$ are of the form $G_3^D$ for other discs $D$.}
+\label{tab:small}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound is Proposition~\ref{prop:lower} together with \cite{CSZ2026planar}. For the upper bound,
+$n\equiv2\pmod{10}$ is covered by $G_d$ (Proposition~\ref{prop:cover}); for the other residues every order at least
+the first order in Table~\ref{tab:families} is covered by the corresponding family, and the remaining orders
+$14\le n\le 41$ by Table~\ref{tab:small}.
+\end{proof}
+
+\section{Verification}
+
+All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k4} of the repository
+\url{https://github.com/zbq610610/open-math-lean}.
+\begin{itemize}
+\item \texttt{icocover.py} builds $G_d$; \texttt{coverglue.py} searched for the discs $D$;
+\texttt{verifyfamily4.py} rebuilds $G_d$ for $d\le12$ and every family of Table~\ref{tab:families} for
+$3\le d\le12$ with a separately written triangulation test (every edge in two faces, links are cycles, connected,
+Euler characteristic $2$) and checks the degree sequences and the $4$-spread.
+\item \texttt{checkwit4.py} checks the graphs of Table~\ref{tab:small} (files \texttt{data/witness4\_n*.json}).
+\item \texttt{mpclasses.py} lists, for every $n\le400$, the degree sequences allowed by Lemma~\ref{lem:window} and
+confirms that none satisfies Theorem~\ref{thm:mp} exactly when $n\bmod10\in E$, as in
+Proposition~\ref{prop:lower}.
+\item An exhaustive search over all degree sequences allowed by Lemma~\ref{lem:window} for $n\le30$, with the
+generator of \cite{K3paper}, gives the same values as Theorem~\ref{thm:main}.
+\item Over all degree sequences examined by exhaustive search in this paper and in \cite{K2paper,K3paper}
+(including all sequences of orders at most $22$ with at most two degrees not divisible by $5$), no realisable
+sequence violates Theorem~\ref{thm:mp}; of the $260$ sequences found not to be realisable, $211$ are excluded by
+it.
+\end{itemize}
+The lower bound uses no computation beyond the check of Proposition~\ref{prop:lower}, which is also proved by hand.
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

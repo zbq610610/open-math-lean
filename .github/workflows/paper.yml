@@ -6,6 +6,7 @@ on:
       - 'problems/*/paper-k1/**'
       - 'problems/*/paper-k2/**'
       - 'problems/*/paper-k3/**'
+      - 'problems/*/paper-k4/**'
       - '.github/workflows/paper.yml'
   workflow_dispatch:
 jobs:
@@ -73,3 +74,19 @@ jobs:
         with:
           name: paper-001-k3
           path: problems/001-mp-spread/paper-k3/main.pdf
+  build-k4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile LaTeX (k=4 paper)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: problems/001-mp-spread/paper-k4
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Warnings
+        run: grep -E "Warning|undefined|Overfull" problems/001-mp-spread/paper-k4/main.log | head -50 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-001-k4
+          path: problems/001-mp-spread/paper-k4/main.pdf
