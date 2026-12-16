@@ -1,0 +1,42 @@
+12 5^12 ok mindeg 5 sp-T4 0 eps 0 OK TABLE2 match
+14 5^12 6^2 ok mindeg 5 sp-T4 0 eps 0 OK TABLE2 match
+15 5^12 6^3 ok mindeg 5 sp-T4 0 eps 0 OK TABLE2 match
+16 5^12 6^4 ok mindeg 5 sp-T4 0 eps 0 OK 
+17 5^12 6^5 ok mindeg 5 sp-T4 1 eps 1 OK TABLE2 match
+18 5^12 6^6 ok mindeg 5 sp-T4 1 eps 1 OK 
+19 5^12 6^7 ok mindeg 5 sp-T4 1 eps 1 OK TABLE2 match
+20 5^12 6^8 ok mindeg 5 sp-T4 1 eps 1 OK TABLE2 match
+21 5^12 6^9 ok mindeg 5 sp-T4 1 eps 1 OK TABLE2 match
+22 5^20 10^2 ok mindeg 5 sp-T4 0 eps 0 OK TABLE2 match
+23 5^19 6^2 9^1 10^1 ok mindeg 5 sp-T4 1 eps 1 OK TABLE2 match
+24 5^20 6^2 10^2 ok mindeg 5 sp-T4 0 eps 0 OK TABLE2 match
+25 5^20 6^3 10^2 ok mindeg 5 sp-T4 0 eps 0 OK 
+26 5^20 6^4 10^2 ok mindeg 5 sp-T4 0 eps 0 OK 
+27 5^20 6^5 10^2 ok mindeg 5 sp-T4 1 eps 1 OK 
+28 5^20 6^6 10^2 ok mindeg 5 sp-T4 1 eps 1 OK 
+29 5^20 6^7 10^2 ok mindeg 5 sp-T4 1 eps 1 OK 
+30 5^20 6^8 10^2 ok mindeg 5 sp-T4 1 eps 1 OK 
+31 5^20 6^9 10^2 ok mindeg 5 sp-T4 1 eps 1 OK 
+32 5^28 10^4 ok mindeg 5 sp-T4 0 eps 0 OK 
+33 5^27 6^2 9^1 10^3 ok mindeg 5 sp-T4 1 eps 1 OK 
+35 5^28 6^3 10^4 ok mindeg 5 sp-T4 0 eps 0 OK 
+37 5^29 6^3 7^1 10^4 ok mindeg 5 sp-T4 1 eps 1 OK 
+39 5^30 6^4 8^1 10^4 ok mindeg 5 sp-T4 1 eps 1 OK 
+40 5^28 6^8 10^4 ok mindeg 5 sp-T4 1 eps 1 OK 
+41 5^30 6^5 7^2 10^4 ok mindeg 5 sp-T4 1 eps 1 OK 
+42 5^36 10^6 ok mindeg 5 sp-T4 0 eps 0 OK 
+52 5^44 10^8 ok mindeg 5 sp-T4 0 eps 0 OK 
+62 5^52 10^10 ok mindeg 5 sp-T4 0 eps 0 OK 
+72 5^60 10^12 ok mindeg 5 sp-T4 0 eps 0 OK 
+82 5^68 10^14 ok mindeg 5 sp-T4 0 eps 0 OK 
+
+complements H \ D:
+r=3 H=witness4_n23.json |H faces|=42 |D|=26 |H\D|=16  H\D=... Bcyc=[0, 1, 11, 21, 15, 5] map=[0, 5, 4, 3, 2, 1]
+r=4 H=witness4_n14.json |H faces|=24 |D|=8 |H\D|=16  H\D=... Bcyc=[0, 1, 7, 12, 11, 4] map=[1, 2, 3, 4, 5, 0]
+r=5 H=witness4_n24.json |H faces|=44 |D|=30 |H\D|=14  H\D=... Bcyc=[0, 3, 14, 22, 21, 10] map=[0, 5, 4, 3, 2, 1]
+r=6 H=witness4_n14.json |H faces|=24 |D|=12 |H\D|=12  H\D=[(0, 4, 5), (0, 5, 6), (0, 6, 1), (1, 6, 7), (4, 10, 11), (4, 11, 5), (5, 11, 12), (5, 12, 6), (6, 12, 7), (7, 12, 13), (10, 13, 11), (11, 13, 12)] Bcyc=[0, 1, 7, 13, 10, 4] map=[0, 1, 2, 3, 4, 5]
+r=7 H=witness4_n23.json |H faces|=42 |D|=34 |H\D|=8  H\D=[(0, 1, 2), (0, 2, 3), (1, 11, 12), (1, 12, 2), (2, 12, 13), (2, 13, 3), (11, 21, 12), (12, 21, 13)] Bcyc=[0, 1, 11, 21, 13, 3] map=[2, 3, 4, 5, 0, 1]
+r=8 H=witness4_n23.json |H faces|=42 |D|=16 |H\D|=26  H\D=... Bcyc=[0, 1, 11, 21, 15, 5] map=[0, 1, 2, 3, 4, 5]
+r=9 H=witness4_n23.json |H faces|=42 |D|=37 |H\D|=5  H\D=[(1, 11, 12), (1, 12, 2), (2, 12, 13), (11, 21, 12), (12, 21, 13)] Bcyc=[1, 2, 13, 21, 11] map=[0, 1, 2, 3, 4]
+r=0 H=witness4_n23.json |H faces|=42 |D|=39 |H\D|=3  H\D=[(1, 11, 12), (1, 12, 2), (11, 21, 12)] Bcyc=[1, 2, 12, 21, 11] map=[0, 1, 2, 3, 4]
+r=1 H=witness4_n23.json |H faces|=42 |D|=40 |H\D|=2  H\D=[(1, 11, 12), (11, 21, 12)] Bcyc=[1, 11, 21, 12] map=[0, 1, 2, 3]

@@ -1,0 +1,6 @@
+(1) Lemma dist: 3000 random tests, mismatches 0
+(2) Corollary div5: 4550 vectors, failures 0
+(3) sequences with sp4<=T4 per residue: {0: 187, 1: 351, 2: 19, 3: 36, 4: 92, 5: 182, 6: 362, 7: 19, 8: 38, 9: 94}
+    Lemma window violations: 0
+    surviving Theorem mp, per residue: {2: 19, 4: 55, 5: 72, 6: 252}
+    residues with survivors: [2, 4, 5, 6]  expected [2, 4, 5, 6]

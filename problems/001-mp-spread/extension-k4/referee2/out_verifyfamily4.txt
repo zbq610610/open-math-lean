@@ -1,0 +1,15 @@
+data/family4_mod6.json d 3 n 36 5^30 7^2 10^4 sp4 32 T4 32 ok
+data/family4_mod6.json d 12 n 126 5^102 7^2 10^22 sp4 104 T4 104 ok
+data/family4_mod7.json d 1 n 27 5^21 6^4 10^1 11^1 sp4 25 T4 24 ok
+data/family4_mod7.json d 2 n 37 5^29 6^4 10^3 11^1 sp4 33 T4 32 ok
+data/family4_mod7.json d 3 n 47 5^37 6^4 10^5 11^1 sp4 41 T4 40 ok
+data/family4_mod7.json d 12 n 137 5^109 6^4 10^23 11^1 sp4 113 T4 112 ok
+data/family4_mod8.json d 1 n 18 5^16 8^2 sp4 18 T4 17 ok
+data/family4_mod8.json d 2 n 28 5^24 8^2 10^2 sp4 26 T4 25 ok
+data/family4_mod8.json d 3 n 38 5^32 8^2 10^4 sp4 34 T4 33 ok
+data/family4_mod8.json d 12 n 128 5^104 8^2 10^22 sp4 106 T4 105 ok
+data/family4_mod9.json d 1 n 29 5^22 6^4 7^1 10^1 11^1 sp4 27 T4 26 ok
+data/family4_mod9.json d 2 n 39 5^30 6^4 7^1 10^3 11^1 sp4 35 T4 34 ok
+data/family4_mod9.json d 3 n 49 5^38 6^4 7^1 10^5 11^1 sp4 43 T4 42 ok
+data/family4_mod9.json d 12 n 139 5^110 6^4 7^1 10^23 11^1 sp4 115 T4 114 ok
+bad 0

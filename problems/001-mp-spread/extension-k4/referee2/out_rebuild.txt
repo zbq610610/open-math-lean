@@ -1,0 +1,37 @@
+== G_d (paper voltages)
+1 12 5^12 ok sp-T4 0 OK
+2 22 5^20 10^2 ok sp-T4 0 OK
+3 32 5^28 10^4 ok sp-T4 0 OK
+4 42 5^36 10^6 ok sp-T4 0 OK
+G_d checked for d<=20
+
+== families (Table 1)
+r=3 src=witness4_n23.json (order 23, sphere True) S=S6 Sok=True cycok=True #Dfaces=26 interior=11 chords=[] phi-dir={'-'}
+   G_1^D: n=23 seq=5^19 6^2 9^1 10^1 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=23 seq=5^19 6^2 9^1 10^1 exc=1 | ok
+   d=1..20 ok
+r=4 src=witness4_n14.json (order 14, sphere True) S=S6 Sok=True cycok=True #Dfaces=8 interior=2 chords=[] phi-dir={'+'}
+   G_1^D: n=14 seq=5^12 6^2 mindeg=5 sp-T4=0 [5,9] attains=True | table: first=14 seq=5^12 6^2 exc=0 | ok
+   d=1..20 ok
+r=5 src=witness4_n24.json (order 24, sphere True) S=S6 Sok=True cycok=True #Dfaces=30 interior=13 chords=[] phi-dir={'-'}
+   G_1^D: n=25 seq=5^21 6^2 10^1 11^1 mindeg=5 sp-T4=0 [5,9] attains=True | table: first=25 seq=5^21 6^2 10^1 11^1 exc=0 | ok
+   d=1..20 ok
+r=6 src=witness4_n14.json (order 14, sphere True) S=S6 Sok=True cycok=True #Dfaces=12 interior=4 chords=[] phi-dir={'+'}
+   G_1^D: n=16 seq=5^14 7^2 mindeg=5 sp-T4=0 [5,9] attains=True | table: first=16 seq=5^14 7^2 exc=0 | ok
+   d=1..20 ok
+r=7 src=witness4_n23.json (order 23, sphere True) S=S6 Sok=True cycok=True #Dfaces=34 interior=15 chords=[] phi-dir={'+'}
+   G_1^D: n=27 seq=5^21 6^4 10^1 11^1 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=27 seq=5^21 6^4 10^1 11^1 exc=1 | ok
+   d=1..20 ok
+r=8 src=witness4_n23.json (order 23, sphere True) S=S6 Sok=True cycok=True #Dfaces=16 interior=6 chords=[] phi-dir={'+'}
+   G_1^D: n=18 seq=5^16 8^2 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=18 seq=5^16 8^2 exc=1 | ok
+   d=1..20 ok
+r=9 src=witness4_n23.json (order 23, sphere True) S=S5 Sok=True cycok=True #Dfaces=37 interior=17 chords=[] phi-dir={'+'}
+   G_1^D: n=29 seq=5^22 6^4 7^1 10^1 11^1 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=29 seq=5^22 6^4 7^1 10^1 11^1 exc=1 | ok
+   d=1..20 ok
+r=0 src=witness4_n23.json (order 23, sphere True) S=S5 Sok=True cycok=True #Dfaces=39 interior=18 chords=[] phi-dir={'+'}
+   G_1^D: n=30 seq=5^24 6^2 7^2 10^1 12^1 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=30 seq=5^24 6^2 7^2 10^1 12^1 exc=1 | ok
+   d=1..20 ok
+r=1 src=witness4_n23.json (order 23, sphere True) S=S4 Sok=True cycok=True #Dfaces=40 interior=19 chords=[] phi-dir={'+'}
+   G_1^D: n=31 seq=5^24 6^4 8^1 10^1 12^1 mindeg=5 sp-T4=1 [5,9] attains=True | table: first=31 seq=5^24 6^4 8^1 10^1 12^1 exc=1 | ok
+   d=1..20 ok
+
+bad 0
