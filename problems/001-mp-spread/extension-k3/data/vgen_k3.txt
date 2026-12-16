@@ -1,0 +1,54 @@
+# Second program: extension-k2/referee1/vgen.c (gcc -O2), default start = a vertex of largest degree.
+# Each line: n, degree sequence, vgen result. Sequences = every sequence reported unrealizable by the first program in data/small_k3.txt (n <= 27), and the sequences with sp3 <= T3 for n = 32, 33.
+14 5:13 7:1 => RESULT n=14 labelled_solutions=0 nodes=7
+15 5:13 6:1 7:1 => RESULT n=15 labelled_solutions=0 nodes=113
+15 5:14 8:1 => RESULT n=15 labelled_solutions=0 nodes=9
+16 5:15 9:1 => RESULT n=16 labelled_solutions=0 nodes=12
+17 5:15 6:1 9:1 => RESULT n=17 labelled_solutions=0 nodes=206
+17 5:16 10:1 => RESULT n=17 labelled_solutions=0 nodes=16
+18 5:15 6:2 9:1 => RESULT n=18 labelled_solutions=0 nodes=1758
+18 5:16 7:1 9:1 => RESULT n=18 labelled_solutions=0 nodes=351
+18 5:16 6:1 10:1 => RESULT n=18 labelled_solutions=0 nodes=289
+18 5:17 11:1 => RESULT n=18 labelled_solutions=0 nodes=21
+19 5:15 6:3 9:1 => RESULT n=19 labelled_solutions=0 nodes=9829
+19 5:17 8:1 9:1 => RESULT n=19 labelled_solutions=0 nodes=525
+19 5:16 6:1 7:1 9:1 => RESULT n=19 labelled_solutions=0 nodes=5922
+19 5:16 6:2 10:1 => RESULT n=19 labelled_solutions=0 nodes=2628
+19 5:17 7:1 10:1 => RESULT n=19 labelled_solutions=0 nodes=495
+19 5:17 6:1 11:1 => RESULT n=19 labelled_solutions=0 nodes=399
+19 5:18 12:1 => RESULT n=19 labelled_solutions=0 nodes=27
+21 5:19 9:1 10:1 => RESULT n=21 labelled_solutions=0 nodes=985
+22 5:19 7:1 9:2 => RESULT n=22 labelled_solutions=0 nodes=16390
+22 5:19 6:1 9:1 10:1 => RESULT n=22 labelled_solutions=0 nodes=18760
+22 5:20 9:1 11:1 => RESULT n=22 labelled_solutions=0 nodes=1220
+23 5:20 8:1 9:2 => RESULT n=23 labelled_solutions=0 nodes=22526
+23 5:20 6:1 10:2 => RESULT n=23 labelled_solutions=0 nodes=23488
+23 5:20 7:1 9:1 10:1 => RESULT n=23 labelled_solutions=0 nodes=26812
+23 5:21 10:1 11:1 => RESULT n=23 labelled_solutions=0 nodes=1719
+23 5:20 6:1 9:1 11:1 => RESULT n=23 labelled_solutions=0 nodes=25487
+23 5:21 9:1 12:1 => RESULT n=23 labelled_solutions=0 nodes=1489
+24 5:21 9:3 => RESULT n=24 labelled_solutions=0 nodes=14759
+25 5:21 6:1 9:3 => RESULT n=25 labelled_solutions=0 nodes=243027
+25 5:22 9:2 10:1 => RESULT n=25 labelled_solutions=0 nodes=25844
+26 5:21 6:2 9:3 => RESULT n=26 labelled_solutions=0 nodes=2077873
+26 5:22 7:1 9:3 => RESULT n=26 labelled_solutions=0 nodes=306547
+26 5:23 9:1 10:2 => RESULT n=26 labelled_solutions=0 nodes=64628
+26 5:22 6:1 9:2 10:1 => RESULT n=26 labelled_solutions=0 nodes=453573
+26 5:23 9:2 11:1 => RESULT n=26 labelled_solutions=0 nodes=42593
+27 5:24 10:3 => RESULT n=27 labelled_solutions=0 nodes=40169
+27 5:23 6:1 9:1 10:2 => RESULT n=27 labelled_solutions=0 nodes=1125963
+27 5:22 6:2 9:2 10:1 => RESULT n=27 labelled_solutions=0 nodes=4055322
+27 5:23 7:1 9:2 10:1 => RESULT n=27 labelled_solutions=0 nodes=590790
+27 5:24 9:1 10:1 11:1 => RESULT n=27 labelled_solutions=0 nodes=108762
+27 5:23 6:1 9:2 11:1 => RESULT n=27 labelled_solutions=0 nodes=798589
+27 5:24 9:2 12:1 => RESULT n=27 labelled_solutions=0 nodes=66686
+32 5:27 9:5 => RESULT n=32 labelled_solutions=0 nodes=1928307
+33 5:27 6:1 9:5 => RESULT n=33 labelled_solutions=0 nodes=41665465
+33 5:28 9:4 10:1 => RESULT n=33 labelled_solutions=0 nodes=4177034
+# Same program compiled with -DNOGENUS (its only non-local pruning rule, the planarity/genus test, switched off):
+32 5:27 9:5 => RESULT n=32 labelled_solutions=0 nodes=2817497
+33 5:27 6:1 9:5 => RESULT n=33 labelled_solutions=0 nodes=65579811
+33 5:28 9:4 10:1 => RESULT n=33 labelled_solutions=0 nodes=6015743
+# Start degree 5 (-s 5) instead of 9:
+32 5:27 9:5 => RESULT n=32 labelled_solutions=0 nodes=1833683
+# Sanity check (realizable): 28 5:24 9:4 => 39 labelled solutions, the same number as the first program.
