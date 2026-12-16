@@ -1,0 +1,52 @@
+Table 1 parsed: 43 rows
+P8 checks: OK
+  u = [1, 1, 1, 2, 2, 6, 2, 1]  d = [6, 2, 2, 1, 1, 1, 1, 2]  lambda = [9, 5, 5, 5, 5, 9, 5, 5]  #triples = 16
+witness3_n12.json      n=12 mindeg=5 sp3=12 T3=12 e=0  5^12 
+witness3_n14.json      n=14 mindeg=5 sp3=14 T3=14 e=0  5^12 6^2 
+witness3_n15.json      n=15 mindeg=5 sp3=15 T3=15 e=0  5^12 6^3 
+witness3_n16.json      n=16 mindeg=5 sp3=16 T3=15 e=1  5^12 6^4 
+witness3_n17.json      n=17 mindeg=5 sp3=17 T3=16 e=1  5^12 6^5 
+witness3_n18.json      n=18 mindeg=5 sp3=18 T3=17 e=1  5^12 6^6 
+witness3_n19.json      n=19 mindeg=5 sp3=19 T3=18 e=1  5^12 6^7 
+witness3_n20.json      n=20 mindeg=5 sp3=18 T3=18 e=0  5^18 9^2 
+witness3_n21.json      n=21 mindeg=5 sp3=19 T3=19 e=0  5^18 6^1 9^2 
+witness3_n22.json      n=22 mindeg=5 sp3=20 T3=20 e=0  5^18 6^2 9^2 
+witness3_n23.json      n=23 mindeg=5 sp3=21 T3=21 e=0  5^18 6^3 9^2 
+witness3_n24.json      n=24 mindeg=5 sp3=22 T3=21 e=1  5^18 6^4 9^2 
+witness3_n25.json      n=25 mindeg=5 sp3=23 T3=22 e=1  5^18 6^5 9^2 
+witness3_n26.json      n=26 mindeg=5 sp3=24 T3=23 e=1  5^18 6^6 9^2 
+witness3_n27.json      n=27 mindeg=5 sp3=24 T3=24 e=0  5^21 6^3 9^3 
+witness3_n28.json      n=28 mindeg=5 sp3=24 T3=24 e=0  5^24 9^4 
+witness3_n29.json      n=29 mindeg=5 sp3=25 T3=25 e=0  5^24 6^1 9^4 
+witness3_n30.json      n=30 mindeg=5 sp3=26 T3=26 e=0  5^24 6^2 9^4 
+witness3_n31.json      n=31 mindeg=5 sp3=27 T3=27 e=0  5^24 6^3 9^4 
+witness3_n32.json      n=32 mindeg=5 sp3=28 T3=27 e=1  5^24 6^4 9^4 
+witness3_n33.json      n=33 mindeg=5 sp3=29 T3=28 e=1  5^24 6^5 9^4 
+witness3_n34.json      n=34 mindeg=5 sp3=29 T3=29 e=0  5^27 6^2 9^5 
+witness3_n35.json      n=35 mindeg=5 sp3=30 T3=30 e=0  5^27 6^3 9^5 
+witness3_n36.json      n=36 mindeg=5 sp3=30 T3=30 e=0  5^30 9^6 
+witness3_n37.json      n=37 mindeg=5 sp3=31 T3=31 e=0  5^30 6^1 9^6 
+witness3_n38.json      n=38 mindeg=5 sp3=32 T3=32 e=0  5^31 7^1 9^6 
+witness3_n39.json      n=39 mindeg=5 sp3=33 T3=33 e=0  5^31 6^2 9^5 10^1 
+witness3_n40.json      n=40 mindeg=5 sp3=34 T3=33 e=1  5^30 6^4 9^6 
+witness3_n41.json      n=41 mindeg=5 sp3=34 T3=34 e=0  5^33 6^1 9^7 
+witness3_n42.json      n=42 mindeg=5 sp3=35 T3=35 e=0  5^34 6^1 9^6 10^1 
+witness3_n43.json      n=43 mindeg=5 sp3=36 T3=36 e=0  5^34 6^2 9^6 10^1 
+witness3_n44.json      n=44 mindeg=5 sp3=36 T3=36 e=0  5^36 9^8 
+witness3_n45.json      n=45 mindeg=5 sp3=37 T3=37 e=0  5^36 6^1 9^8 
+witness3_n46.json      n=46 mindeg=5 sp3=38 T3=38 e=0  5^37 7^1 9^8 
+witness3_n49.json      n=49 mindeg=5 sp3=40 T3=40 e=0  5^39 6^1 9^9 
+witness3_n50.json      n=50 mindeg=5 sp3=41 T3=41 e=0  5^40 6^1 9^8 10^1 
+base3_n47.json         n=47 mindeg=5 sp3=39 T3=39 e=0  5^36 6^3 9^8  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n51.json         n=51 mindeg=5 sp3=42 T3=42 e=0  5^40 6^2 9^8 10^1  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n52.json         n=52 mindeg=5 sp3=42 T3=42 e=0  5^42 9^10  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n53.json         n=53 mindeg=5 sp3=43 T3=43 e=0  5^42 6^1 9^10  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n54.json         n=54 mindeg=5 sp3=44 T3=44 e=0  5^42 6^2 9^10  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n55.json         n=55 mindeg=5 sp3=45 T3=45 e=0  5^42 6^3 9^10  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n58.json         n=58 mindeg=5 sp3=47 T3=47 e=0  5^46 6^1 9^10 10^1  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n59.json         n=59 mindeg=5 sp3=48 T3=48 e=0  5^45 6^3 9^11  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3_n61.json         n=61 mindeg=5 sp3=49 T3=49 e=0  5^48 6^1 9^12  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3x_n48.json        n=48 mindeg=5 sp3=40 T3=39 e=1  5^36 6^4 9^8  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+base3x_n49.json        n=49 mindeg=5 sp3=41 T3=40 e=1  5^37 6^3 7^1 9^8  [tube ok; G_t ok t<=30; caps meeting R0&R2: 0] 
+Table 1 rows without a checked file: []
+bad 0

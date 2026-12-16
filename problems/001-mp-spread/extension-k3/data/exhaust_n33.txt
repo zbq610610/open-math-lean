@@ -1,0 +1,3 @@
+# First program (../extension-k1/independent/tri_seq.c, gcc -O2) on the two sequences with sp3 <= T3(33) = 28.
+$ ./tri_seq 33 5:28 9:4 10:1
+N=33 HI=10 NHI=0 nodes=13681421192 labelled_solutions=0

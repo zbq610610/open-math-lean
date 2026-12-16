@@ -27,14 +27,13 @@ For a graph $G$ let $\spr(G,3)$ be the largest number of vertices of $G$ whose d
 $\{d,\dots,d+3\}$, and let $\MP(n,5,3)$ be the minimum of $\spr(G,3)$ over all maximal planar graphs of order $n$
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,3)\ge T_3(n):=\lceil(3n+12)/4\rceil$. We show
 that $\MP(n,5,3)=T_3(n)+[\,n\in X\,]$ with $X=\{16,17,18,19,24,25,26,32,33\}$ for every $n\ge12$, $n\ne13$,
-except possibly for the orders $n\ge40$ with $n\equiv0\pmod 8$ and $n\ge57$ with $n\equiv1\pmod8$; for those we show
-$T_3(n)\le\MP(n,5,3)\le T_3(n)+1$. For $n\equiv0\pmod8$ the lower bound is attained exactly when there is a
-triangulation of the sphere whose vertices all have degree $5$ or $9$ with an odd number of vertices of degree
-$9$. Such triangulations exist with every even number of vertices of degree $9$ and do not exist with $1$, $3$ or
-$5$; we conjecture that every triangulation of the sphere whose vertex degrees are all congruent to $1$ modulo $4$
-has order congruent to $4$ modulo $8$, which would give $\MP(n,5,3)=T_3(n)+1$ for all $n\equiv0\pmod 8$. The upper
-bounds come from explicit graphs and from periodic tubes with rings of length $8$; the exceptional values come
-from exhaustive searches with two separately written programs.
+except possibly for the orders $n\ge48$ with $n\equiv0\pmod 8$ and $n\ge57$ with $n\equiv1\pmod8$; for those we show
+$T_3(n)\le\MP(n,5,3)\le T_3(n)+1$, and we conjecture that the lower bound holds. For $n\equiv0\pmod8$ the lower bound
+is attained exactly when there is a triangulation of the sphere whose vertices all have degree $5$ or $9$ with an
+odd number of vertices of degree $9$. Such triangulations do not exist with $1$, $3$ or $5$ vertices of degree $9$,
+but they do exist with $7$, as well as with every even number. The upper bounds come from explicit graphs and from
+periodic tubes with rings of length $8$; the exceptional values come from exhaustive searches, all but one of them
+repeated with a second, separately written program.
 \end{abstract}
 
 \maketitle
@@ -60,7 +59,7 @@ order less than $12$. Let
 \[
 T_3(n)=\Bigl\lceil\frac{3n+12}{4}\Bigr\rceil,\qquad X=\{16,17,18,19,24,25,26,32,33\},
 \]
-let $U$ be the set of orders $n\ge40$ with $n\equiv0\pmod8$ together with the orders $n\ge57$ with $n\equiv1\pmod8$, and write $[S]$ for $1$ if the
+let $U$ be the set of orders $n\ge48$ with $n\equiv0\pmod8$ together with the orders $n\ge57$ with $n\equiv1\pmod8$, and write $[S]$ for $1$ if the
 statement $S$ holds and $0$ otherwise.
 
 \begin{theorem}\label{thm:main}
@@ -77,33 +76,30 @@ By a \emph{triangulation} we always mean a maximal planar graph. Degree sequence
 $5^a6^b9^c$ means $a$ vertices of degree $5$, $b$ of degree $6$ and $c$ of degree~$9$. A triangulation is a
 \emph{$\{5,9\}$-triangulation} if all its degrees are $5$ or $9$; by \eqref{eq:euler} it then has $n_5=12+3n_9$ and
 order $n=12+4n_9$, and we write $p_9=n_9$. Its dual is a cubic polyhedral graph with pentagonal and enneagonal faces, a $3$-connected
-$(\{5,9\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}, whose Theorems~1 and~3
-exclude the cases $p_9=1$ and $p_9=3$. Our exhaustive searches agree with both
-statements.
+$(\{5,9\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}, who studied such spheres
+with at most three faces of the larger size. Their Theorem~1 says that there is none with $p_b=1$, which gives a
+computer-free proof of the case $p_9=1$ below. For $p_9=3$ we rely on our own searches; as noted in
+\cite{K2paper}, the congruence condition for $a=5$ in the printed statement of their Theorem~3 appears to need
+correcting.
 
 \begin{corollary}\label{cor:59}
-A $\{5,9\}$-triangulation with $p_9$ vertices of degree $9$ exists for every even $p_9\ge0$, and does not exist
-for $p_9\in\{1,3,5\}$.
+A $\{5,9\}$-triangulation with $p_9$ vertices of degree $9$ exists for every even $p_9\ge0$ and for $p_9=7$, and
+does not exist for $p_9\in\{1,3,5\}$.
 \end{corollary}
 
 So in part~(c) of Theorem~\ref{thm:main} the question is whether $\{5,9\}$-triangulations with an odd number
-$p_9=(n-12)/4$ of vertices of degree $9$ exist. We believe they do not, and in fact that a stronger congruence
-holds. Since $5\equiv9\equiv1\pmod4$, the following conjecture contains this.
+$p_9=(n-12)/4$ of vertices of degree $9$ exist. Since $5\equiv9\equiv1\pmod4$, the nonexistence for $p_9=1,3,5$ fits
+a pattern that holds for all orders up to $32$: every triangulation whose degrees are all congruent to $1$ modulo
+$4$ has order $20$ or $28$, never $16$, $24$ or $32$ (Section~\ref{sec:computer}). This pattern, which would have
+given $\MP(n,5,3)=T_3(n)+1$ for all $n\equiv0\pmod8$, breaks at order $40$: there is a $\{5,9\}$-triangulation
+with $p_9=7$, so $\MP(40,5,3)=T_3(40)$. Similarly, for $n\equiv1\pmod8$ the orders $17$, $25$ and $33$ are
+exceptional, but $\MP(n,5,3)=T_3(n)$ for $n=41$ and $n=49$, attained by graphs with degrees $5^{33}6^{1}9^{7}$ and
+$5^{39}6^{1}9^{9}$. In each of these three graphs seven vertices of degree $9$ form one connected cluster. We
+expect the exceptions to stop at $33$.
 
-\begin{conjecture}\label{conj:mod8}
-If every vertex of a triangulation of the sphere has degree congruent to $1$ modulo $4$, then its order is
-congruent to $4$ modulo $8$.
-\end{conjecture}
-
-If all degrees are $d_v\equiv1\pmod4$, then \eqref{eq:euler} gives $5n-4\sum_v(d_v-1)/4=12$, so $n\equiv0\pmod4$,
-and Conjecture~\ref{conj:mod8} says that $\sum_v(d_v-1)/4$ is even. We checked it exhaustively for $n\le32$
-(Section~\ref{sec:computer}). By Theorem~\ref{thm:main}(c), it implies $\MP(n,5,3)=T_3(n)+1$ for all
-$n\equiv0\pmod8$. For $n\equiv1\pmod8$ the evidence points the other way: the orders $17$, $25$ and $33$ are
-exceptional, but $\MP(n,5,3)=T_3(n)$ for $n=41$ and $n=49$, attained by graphs with degrees $5^{33}6^19^7$ and
-$5^{39}6^19^9$, which have an odd number of vertices of degree $9$.
-
-\begin{conjecture}\label{conj:res1}
-$\MP(n,5,3)=T_3(n)$ for every $n\ge41$ with $n\equiv1\pmod8$.
+\begin{conjecture}\label{conj:all}
+$\MP(n,5,3)=T_3(n)+[n\in X]$ for every $n\ge12$, $n\ne13$. Equivalently, $\{5,9\}$-triangulations exist for every
+$p_9\ge6$, and $\MP(n,5,3)=T_3(n)$ for every $n\ge57$ with $n\equiv1\pmod 8$.
 \end{conjecture}
 
 Section~\ref{sec:lower} gives the lower bound and the degree conditions for equality. Section~\ref{sec:tubes}
@@ -157,7 +153,7 @@ $m\ge3$; we recall the statements and refer to \cite{K2paper} for the proofs. Fa
 and $\mathcal F(G)$ is the set of vertex sets of facial triangles of a maximal planar graph $G$.
 
 \begin{definition}
-A \emph{ring} is an $m$-tuple $R=(x_0,\dots,x_{m-1})$ of distinct vertices, indices modulo $m$. A \emph{band
+Let $m\ge3$. A \emph{ring} is an $m$-tuple $R=(x_0,\dots,x_{m-1})$ of distinct vertices, indices modulo $m$. A \emph{band
 pattern} $P$ of length $m$ is a set of triples over symbols $a_0,\dots,a_{m-1},b_0,\dots,b_{m-1}$, each of the form
 $a_ia_{i+1}b_j$ or $a_ib_jb_{j+1}$, such that each pair $a_ia_{i+1}$ and each pair $b_jb_{j+1}$ lies in exactly one
 triple, and for each $i$ the link of $a_i$ in $P$ is a path from $a_{i-1}$ to $a_{i+1}$ and the link of $b_i$ in
@@ -180,12 +176,13 @@ For instance $u_{P_8}(5)=6$ ($b_2,\dots,b_7$) and $d_{P_8}(0)=6$ ($a_0,a_1,a_2,a
 
 A maximal planar graph $G$ \emph{contains a $P$-tube} if there are rings $R_0,R_1,R_2$ with $3m$ distinct
 vertices such that $P(R_0,R_1)\cup P(R_1,R_2)\subseteq\mathcal F(G)$. For $t\ge0$, the graph $G_t$ is obtained by
-cutting $G$ along $R_2$ and inserting $t$ further copies of the band: with new rings $R_3,\dots,R_{2+t}$, the map
+cutting $G$ along $R_2$ and inserting $t$ further copies of the band: with new rings $R_3,\dots,R_{2+t}$, whose
+vertices are new and pairwise distinct, the map
 $\varphi_t$ that sends the vertices of $R_2$ to those of $R_{2+t}$ and fixes all other vertices, and the cap faces
 $\mathcal C=\mathcal F(G)\setminus(P(R_0,R_1)\cup P(R_1,R_2))$, the graph $G_t$ has face set
 $\varphi_t(\mathcal C)\cup\bigcup_{k=0}^{1+t}P(R_k,R_{k+1})$.
 
-\begin{lemma}[{Insertion, \cite[Lemma~5]{K2paper}}]\label{lem:insert}
+\begin{lemma}[{Insertion, \cite[Lemma~7]{K2paper}}]\label{lem:insert}
 If $G$ contains a $P$-tube, then for every $t\ge0$ the graph $G_t$ is maximal planar of order $|V(G)|+mt$, and
 its degree multiset is $\{\deg_Gv:v\in V(G)\}\uplus t\cdot\{\lambda_P(0),\dots,\lambda_P(m-1)\}$.
 \end{lemma}
@@ -200,7 +197,8 @@ the graph $G_t$ has order $n_0+8t$, minimum degree $5$, and $\spr(G_t,3)\le T_3(
 \end{corollary}
 
 \begin{proof}
-By Lemma~\ref{lem:insert}, $G_t$ arises from $G$ by adding $6t$ vertices of degree $5$ and $2t$ of degree $9$. A
+By Lemma~\ref{lem:insert}, $G_t$ is maximal planar and its degree multiset arises from that of $G$ by adding $6t$
+vertices of degree $5$ and $2t$ of degree $9$; in particular its minimum degree is still $5$. A
 window $\{d,\dots,d+3\}$ contains at most one of $5$ and $9$, so every window count grows by at most $6t$, and
 $\spr(G_t,3)\le T_3(n_0)+e+6t=T_3(n_0+8t)+e$.
 \end{proof}
@@ -235,7 +233,7 @@ $n$ & degrees & $e$ & $n$ & degrees & $e$ & $n$ & degrees & $e$\\
 22 & $5^{18}6^{2}9^{2}$ & 0 & 37 & $5^{30}6^{1}9^{6}$ & 0 & 52* & $5^{42}9^{10}$ & 0\\
 23 & $5^{18}6^{3}9^{2}$ & 0 & 38 & $5^{31}7^{1}9^{6}$ & 0 & 53* & $5^{42}6^{1}9^{10}$ & 0\\
 24 & $5^{18}6^{4}9^{2}$ & 1 & 39 & $5^{31}6^{2}9^{5}10^{1}$ & 0 & 54* & $5^{42}6^{2}9^{10}$ & 0\\
-25 & $5^{18}6^{5}9^{2}$ & 1 & 40 & $5^{30}6^{4}9^{6}$ & 1 & 58* & $5^{46}6^{1}9^{10}10^{1}$ & 0\\
+25 & $5^{18}6^{5}9^{2}$ & 1 & 40 & $5^{33}9^{7}$ & 0 & 58* & $5^{46}6^{1}9^{10}10^{1}$ & 0\\
 26 & $5^{18}6^{6}9^{2}$ & 1 & 41 & $5^{33}6^{1}9^{7}$ & 0 & & & \\
 27 & $5^{21}6^{3}9^{3}$ & 0 & 42 & $5^{34}6^{1}9^{6}10^{1}$ & 0 & & & \\
 \bottomrule
@@ -245,15 +243,17 @@ $n$ & degrees & $e$ & $n$ & degrees & $e$ & $n$ & degrees & $e$\\
 of order $49$ with degrees $5^{37}6^37^19^8$ and $e=1$ is in \texttt{data/base3x\_n49.json}.}\label{tab:wit}
 \end{table}
 
-The witnesses of orders $n\le28$ were found by the first search program described below, run on the listed degree
-sequence; the others by simulated annealing over edge flips, starting from a random stacked triangulation, with
-an energy that penalizes the cost $\sum_dc(d)n_d$ beyond $s(n)$ (\texttt{anneal.py}). The base graph of order
+The witnesses of orders $n\le28$ were found by a variant of the first search program described below
+(\texttt{tri\_init}, which stops at the first solution), run on the listed degree sequence; the witness of
+order $40$ by the second program, run on $5^{33}9^7$ until the first solution; the others by simulated annealing
+over edge flips, starting from a random stacked triangulation (\texttt{anneal.py}), with an energy that penalizes
+the cost $\sum_dc(d)n_d$ beyond $s(n)$ or, for some orders, that prescribes the number of vertices of degree $6$. The base graph of order
 $52$ was found by annealing only the two caps of a sphere in which the two bands of a $P_8$-tube were fixed
 (\texttt{anneal\_tube.py}), and the other base graphs by re-annealing one cap of it (\texttt{anneal\_capB.py}); in
 the base files the three rings of the tube are recorded explicitly. Base graphs of orders $55$, $59$ and $61$
 were also found but are not needed. These searches only produced the graphs; what the proofs use is checked
 directly. Each face list was checked by \texttt{checkwit3.py}, which verifies conditions (i)--(iii) of
-\cite[Lemma~2]{K2paper} (every link is a single cycle, the graph is connected, and Euler's formula holds), the
+\cite[Lemma~4]{K2paper} (every link is a single cycle, the graph is connected, and Euler's formula holds), the
 degree sequence, the minimum degree and $\spr(G,3)$. For each base graph, \texttt{verifybase3.py} checks that the
 recorded rings carry the bands of $P_8$ exactly as printed above, builds $G_t$ for $t\le30$ by the construction of
 Section~\ref{sec:tubes}, and checks each $G_t$ in the same way, including its degree multiset and
@@ -297,38 +297,41 @@ triangulation with the prescribed degree sequence triangle by triangle from the 
 degree, with rejection rules that are necessary conditions, and it was validated against the known numbers of
 triangulations with minimum degree $5$ for $n\le20$ \cite{BM2005,OEIS_A081621}. We ran it on every degree sequence
 with $\spr\le T_3(n)$ for $12\le n\le 28$ (\texttt{run\_small.sh}, output \path{data/small_k3.txt}) and on the
-sequences for $n=32,33$ (\path{data/exhaust_n32.txt}). For $n=32$ it visited about $5.3\cdot10^9$ nodes.
-\textbf{[n = 33 with the first program: running at the time of writing.]}
+sequences for $n=32,33$ (\path{data/exhaust_n32.txt}, \path{data/exhaust_n33.txt}). For $n=32$ it visited about
+$5.3\cdot10^9$ nodes and for $5^{28}9^410^1$ about $1.4\cdot10^{10}$. For the other sequence for $n=33$, $5^{27}6^19^5$, the run of the first program had not finished at the
+time of writing, so that case rests on the second program alone.
 
 \emph{Second program.} The program \texttt{vgen.c} (\path{../extension-k2/referee1/vgen.c}) was written by an AI
 checker for \cite{K2paper} without access to the first program; it closes the whole rotation of one vertex per
 step, and it reproduced the known numbers of triangulations with minimum degree $5$ for $n\le24$
 \cite[Section~4]{K2paper}. We ran it on every sequence that the first program reported unrealizable for $n\le28$,
-and on the sequences for $n=32,33$, both with and without its only non-local pruning rule (a planarity test of
-the partial complex); all were found unrealizable, and for the realizable sequence $5^{24}9^4$ it found the same
+and on the sequences for $n=32,33$; for all of these it was run without its only non-local pruning rule (a
+planarity test of the partial complex), and for $n=32,33$ also with it. All were found unrealizable, and for the realizable sequence $5^{24}9^4$ it found the same
 number ($39$) of labelled solutions as the first program (\path{data/vgen_k3.txt}).
 
-\emph{Conjecture~\ref{conj:mod8}.} With the second program we checked every degree sequence with minimum degree
-$5$ and all degrees $\equiv1\pmod4$ for $n\le32$; the first program confirmed
-five of the six sequences for $n=32$ and the cases $5^{15}9^1$ and $5^{21}9^3$ (Table~\ref{tab:exc}). For $n\in\{16,24,32\}$ none is realizable. For $n=20$ and $n=28$ exactly the sequences
-$5^{18}9^2$, $5^{24}9^4$ and $5^{26}13^2$ are realizable (\path{data/mod4.txt}).
+\emph{Degrees congruent to $1$ modulo $4$.} With the second program we checked every degree sequence with minimum
+degree $5$ and all degrees $\equiv1\pmod4$ for $n\le32$; the first program confirmed six of the seven sequences
+for $n=32$ and the cases $5^{15}9^1$ and $5^{21}9^3$ (Table~\ref{tab:exc}). For $n\in\{16,24,32\}$ none is
+realizable. For $n=20$ and $n=28$ exactly the sequences $5^{18}9^2$, $5^{24}9^4$ and $5^{26}13^2$ are realizable
+(\path{data/mod4.txt}). For $5^{33}9^7$ the second program found $21$ labelled solutions in a complete run without
+its planarity pruning (\path{data/vgen_k3.txt}); one of them is the witness of order $40$ in Table~\ref{tab:wit},
+which \texttt{checkwit3.py} checks to be a triangulation of the sphere.
 
 \section{Proofs}\label{sec:proofs}
 
 \emph{Proof of Theorem~\ref{thm:main}.} The lower bound $\MP(n,5,3)\ge T_3(n)$ is Lemma~\ref{lem:lower}, and for
 $n\in X$ Proposition~\ref{prop:exhaust} improves it to $T_3(n)+1$. For the upper bounds, Table~\ref{tab:wit} gives
-a graph with $\spr(G,3)=T_3(n)+[n\in X]$ for every $12\le n\le 46$ with $n\ne13,40$ and for $n=49,50$, and one
-with $\spr(G,3)=T_3(40)+1$. Every other $n\ge47$ is $n_0+8t$ with $t\ge0$ and $n_0\in\{47,48,49,51,52,53,54,58\}$, where
+a graph with $\spr(G,3)=T_3(n)+[n\in X]$ for every $12\le n\le 46$ with $n\ne13$ and for $n=49,50$. Every other $n\ge47$ is $n_0+8t$ with $t\ge0$ and $n_0\in\{47,48,49,51,52,53,54,58\}$, where
 $n_0\equiv n\pmod8$ (for $n\equiv2\pmod8$ we use $n_0=58$, which leaves only $n=50$, and for $n\equiv1\pmod 8$ we use the base graph
 of order $49$ with $e=1$ for $n\ge57$). The base graph of order $n_0$
 contains a $P_8$-tube and has $\spr=T_3(n_0)+e$ with $e=1$ for $n_0\in\{48,49\}$ and $e=0$ otherwise, so
 Corollary~\ref{cor:family} gives a graph of order $n$ with $\spr\le T_3(n)+e$. This proves (a) and (b): the orders
-for which only the bound $T_3(n)+1$ is obtained are those $\ge40$ with $n\equiv0\pmod 8$ and those $\ge57$ with
+for which only the bound $T_3(n)+1$ is obtained are those $\ge48$ with $n\equiv0\pmod 8$ and those $\ge57$ with
 $n\equiv1\pmod8$, that is, the set $U$. For (c), by Corollary~\ref{cor:eq} a graph with $\spr(G,3)=T_3(n)$ and $n\equiv0\pmod4$ is a
 $\{5,9\}$-triangulation, and conversely. \qed
 
 \emph{Proof of Corollary~\ref{cor:59}.} A $\{5,9\}$-triangulation with $p_9$ vertices of degree $9$ has order
-$12+4p_9$. The cases $p_9=0,2,4,6,8$ are the witnesses of orders $12,20,28,36,44$ in Table~\ref{tab:wit}. The base
+$12+4p_9$. The cases $p_9=0,2,4,6,7,8$ are the witnesses of orders $12,20,28,36,40,44$ in Table~\ref{tab:wit}. The base
 graph of order $52$ is a $\{5,9\}$-triangulation with $p_9=10$, and by Lemma~\ref{lem:insert} its graphs $G_t$ are
 $\{5,9\}$-triangulations with $p_9=10+2t$. The cases $p_9=1,3,5$ are excluded by Proposition~\ref{prop:exhaust}. \qed
 
@@ -336,20 +339,21 @@ $\{5,9\}$-triangulations with $p_9=10+2t$. The cases $p_9=1,3,5$ are excluded by
 
 Lemma~\ref{lem:lower} and Corollary~\ref{cor:eq} are elementary, and Lemma~\ref{lem:insert} is proved in
 \cite{K2paper}. The witnesses and the families $G_t$ were checked by the scripts named in
-Section~\ref{sec:computer}, and Proposition~\ref{prop:exhaust} rests on two separately written programs. The
-results of this draft have not been reviewed by an independent checker or by a human, and no part of it is
-formally verified in Lean.
+Section~\ref{sec:computer}, and Proposition~\ref{prop:exhaust} rests on two separately written programs (with the one exception noted in Section~\ref{sec:computer}). A
+separate AI instance rechecked the draft with its own scripts: every face list, the base graphs and their families
+for small $t$, the list of excluded sequences, and a sample of the searches (\path{referee1/}). No human has checked
+the results, and no part of the paper is formally verified in Lean.
 
 \section{Discussion}\label{sec:discussion}
 
-For $n\equiv1\pmod8$, the graphs of orders $41$ and $49$ show that the obstruction behind the exceptional orders
-$17,25,33$ disappears for larger orders; we did not find a base graph with a $P_8$-tube and $\spr=T_3(n_0)$ in this
-residue class, so we cannot yet extend it to all larger $n\equiv1\pmod 8$. For $n\equiv0\pmod8$ the question is
-Conjecture~\ref{conj:mod8}. A natural approach is through the monodromy of the octahedral colouring: when every
-degree is $\equiv1\pmod4$, going once around a vertex rotates a local map to the octahedron by a quarter turn, so
-each vertex contributes a rotation of order $4$, and a parity statement of the required kind could come from
-lifting these rotations to the binary octahedral group, in the spirit of Izmestiev's proofs \cite{Izm2015} of
-Fisk's theorem and its relatives. We have not been able to complete such an argument.
+The exceptional orders come in three blocks, $16$--$19$, $24$--$26$ and $32$--$33$, and in each block the reason is
+the same: there are no $\{5,9\}$-triangulations with $p_9=1,3,5$, and the neighbouring orders cannot absorb the
+missing vertex of degree $9$ cheaply enough. At order $40$ the obstruction is gone. We do not know a structural
+reason why small odd values of $p_9$ fail; in the three graphs with an odd number of vertices of degree $9$ that we
+know (orders $40$, $41$ and $49$) seven of them form one connected cluster, and such a cluster may need a minimum
+size. To settle Conjecture~\ref{conj:all} it would suffice to find, for $n\equiv0$ and for $n\equiv1\pmod 8$, a
+base graph with $\spr=T_3(n_0)$ that contains a $P_8$-tube, or a tube of another pattern whose band adds vertices
+of degrees $5$ and $9$ in the ratio $3:1$. None of the three graphs above contains a $P_8$-tube.
 
 \section*{Statement on the use of AI and computation}
 

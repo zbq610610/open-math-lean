@@ -1,0 +1,18 @@
+16 5:15 9:1 | vgen labelled_solutions=0 nodes=12 | vgen_ng labelled_solutions=0 nodes=12 | tri_seq labelled_solutions=0
+20 5:19 13:1 | vgen labelled_solutions=0 nodes=34 | vgen_ng labelled_solutions=0 nodes=34 | tri_seq labelled_solutions=0
+20 5:18 9:2 | vgen labelled_solutions=1 nodes=737 | vgen_ng labelled_solutions=1 nodes=737 | tri_seq labelled_solutions=1
+24 5:23 17:1 | vgen labelled_solutions=0 nodes=72 | vgen_ng labelled_solutions=0 nodes=72 | tri_seq labelled_solutions=0
+24 5:22 9:1 13:1 | vgen labelled_solutions=0 nodes=1792 | vgen_ng labelled_solutions=0 nodes=1792 | tri_seq labelled_solutions=0
+24 5:21 9:3 | vgen labelled_solutions=0 nodes=14759 | vgen_ng labelled_solutions=0 nodes=15039 | tri_seq labelled_solutions=0
+28 5:27 21:1 | vgen labelled_solutions=0 nodes=126 | vgen_ng labelled_solutions=0 nodes=126 | tri_seq labelled_solutions=0
+28 5:26 9:1 17:1 | vgen labelled_solutions=0 nodes=3507 | vgen_ng labelled_solutions=0 nodes=3507 | tri_seq labelled_solutions=0
+28 5:26 13:2 | vgen labelled_solutions=1 nodes=5865 | vgen_ng labelled_solutions=1 nodes=6513 | tri_seq labelled_solutions=1
+28 5:25 9:2 13:1 | vgen labelled_solutions=0 nodes=99932 | vgen_ng labelled_solutions=0 nodes=103280 | tri_seq labelled_solutions=0
+28 5:24 9:4 | vgen labelled_solutions=39 nodes=181571 | vgen_ng labelled_solutions=39 nodes=204880 | tri_seq labelled_solutions=39
+32 5:31 25:1 | vgen labelled_solutions=0 nodes=196 | vgen_ng labelled_solutions=0 nodes=196 | tri_seq skipped
+32 5:30 9:1 21:1 | vgen labelled_solutions=0 nodes=6171 | vgen_ng labelled_solutions=0 nodes=6171 | tri_seq skipped
+32 5:30 13:1 17:1 | vgen labelled_solutions=0 nodes=15374 | vgen_ng labelled_solutions=0 nodes=17742 | tri_seq skipped
+32 5:29 9:2 17:1 | vgen labelled_solutions=0 nodes=310435 | vgen_ng labelled_solutions=0 nodes=323929 | tri_seq skipped
+32 5:29 9:1 13:2 | vgen labelled_solutions=0 nodes=483442 | vgen_ng labelled_solutions=0 nodes=534287 | tri_seq skipped
+32 5:28 9:3 13:1 | vgen labelled_solutions=0 nodes=2357774 | vgen_ng labelled_solutions=0 nodes=2656942 | tri_seq skipped
+32 5:27 9:5 | vgen labelled_solutions=0 nodes=1928307 | vgen_ng labelled_solutions=0 nodes=2817497 | tri_seq skipped

@@ -1,0 +1,5 @@
+./vgen_ng 33 5:27 6:1 9:5 -s 5 => RESULT n=33 labelled_solutions=0 nodes=69600687 (27s)
+./vgen_ng 33 5:27 6:1 9:5 -s 6 => RESULT n=33 labelled_solutions=0 nodes=6297023 (3s)
+./vgen_ng 33 5:28 9:4 10:1 -s 5 => RESULT n=33 labelled_solutions=0 nodes=21482992 (9s)
+./vgen_ng 33 5:28 9:4 10:1 -s 10 => RESULT n=33 labelled_solutions=0 nodes=6015743 (2s)
+./tri_seq 32 5:27 9:5 => N=32 HI=9 NHI=0 nodes=5292506955 labelled_solutions=0 (2621s)

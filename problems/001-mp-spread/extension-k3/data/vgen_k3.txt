@@ -52,3 +52,10 @@
 # Start degree 5 (-s 5) instead of 9:
 32 5:27 9:5 => RESULT n=32 labelled_solutions=0 nodes=1833683
 # Sanity check (realizable): 28 5:24 9:4 => 39 labelled solutions, the same number as the first program.
+
+# n = 40, pure {5,9} with p9 = 7 (vgen_ng = vgen.c built with -DNOGENUS), complete run:
+$ ./vgen_ng 40 5:33 9:7
+RESULT n=40 labelled_solutions=21 nodes=931167706
+# first solution with faces (saved as data/witness3_n40.json):
+$ ./vgen_ng 40 5:33 9:7 -1 -f
+RESULT n=40 labelled_solutions=1 nodes=107462996 (stop at first)
