@@ -1,0 +1,11 @@
+15 5:14 8:1: RESULT n=15 labelled_solutions=0 nodes=9
+16 5:14 6:1 8:1: RESULT n=16 labelled_solutions=0 nodes=146
+16 5:15 9:1: RESULT n=16 labelled_solutions=0 nodes=12
+17 5:14 6:2 8:1: RESULT n=17 labelled_solutions=0 nodes=1203
+17 5:15 6:1 9:1: RESULT n=17 labelled_solutions=0 nodes=206
+17 5:15 7:1 8:1: RESULT n=17 labelled_solutions=0 nodes=250
+17 5:16 10:1: RESULT n=17 labelled_solutions=0 nodes=16
+19 5:16 6:1 8:2: RESULT n=19 labelled_solutions=0 nodes=6024
+19 5:17 8:1 9:1: RESULT n=19 labelled_solutions=0 nodes=525
+22 5:18 6:1 8:3: RESULT n=22 labelled_solutions=0 nodes=75208
+22 5:19 8:2 9:1: RESULT n=22 labelled_solutions=0 nodes=8848

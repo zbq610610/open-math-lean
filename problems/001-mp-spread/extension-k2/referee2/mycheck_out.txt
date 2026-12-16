@@ -1,0 +1,32 @@
+../data/base_n24.json n 24 faces 44 ok deg 5^20 8^4 mindeg 5 sp2 20 T 20 seqfield_match True
+   rings distinct True bands in F True #caps 20 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/base_n26.json n 26 faces 48 ok deg 5^20 6^2 8^4 mindeg 5 sp2 22 T 22 seqfield_match True
+   rings distinct True bands in F True #caps 24 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/base_n27.json n 27 faces 50 ok deg 5^22 8^5 mindeg 5 sp2 22 T 22 seqfield_match True
+   rings distinct True bands in F True #caps 26 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/base_n29.json n 29 faces 54 ok deg 5^22 6^2 8^5 mindeg 5 sp2 24 T 24 seqfield_match True
+   rings distinct True bands in F True #caps 30 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/base_n34.json n 34 faces 64 ok deg 5^27 8^6 9^1 mindeg 5 sp2 27 T 27 seqfield_match True
+   rings distinct True bands in F True #caps 40 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/base_n37.json n 37 faces 70 ok deg 5^29 8^7 9^1 mindeg 5 sp2 29 T 29 seqfield_match True
+   rings distinct True bands in F True #caps 46 caps meeting R0&R2 0 caps meeting R1 0 R1 degrees [8, 5, 5, 8, 5, 5] file pattern==paper P6 True
+   own G_t for t=0..12: bad 0
+../data/witness_n12.json n 12 faces 20 ok deg 5^12 mindeg 5 sp2 12 T 12 seqfield_match True
+../data/witness_n14.json n 14 faces 24 ok deg 5^12 6^2 mindeg 5 sp2 14 T 14 seqfield_match True
+../data/witness_n15.json n 15 faces 26 ok deg 5^12 6^3 mindeg 5 sp2 15 T 14 seqfield_match True
+../data/witness_n16.json n 16 faces 28 ok deg 5^12 6^4 mindeg 5 sp2 16 T 15 seqfield_match True
+../data/witness_n17.json n 17 faces 30 ok deg 5^12 6^5 mindeg 5 sp2 17 T 16 seqfield_match True
+../data/witness_n18.json n 18 faces 32 ok deg 5^16 8^2 mindeg 5 sp2 16 T 16 seqfield_match True
+../data/witness_n19.json n 19 faces 34 ok deg 5^14 6^4 8^1 mindeg 5 sp2 18 T 17 seqfield_match True
+../data/witness_n20.json n 20 faces 36 ok deg 5^16 6^2 8^2 mindeg 5 sp2 18 T 18 seqfield_match True
+../data/witness_n21.json n 21 faces 38 ok deg 5^18 8^3 mindeg 5 sp2 18 T 18 seqfield_match True
+../data/witness_n22.json n 22 faces 40 ok deg 5^16 6^4 8^2 mindeg 5 sp2 20 T 19 seqfield_match True
+../data/witness_n23.json n 23 faces 42 ok deg 5^18 6^2 8^3 mindeg 5 sp2 20 T 20 seqfield_match True
+../data/witness_n25.json n 25 faces 46 ok deg 5^21 8^3 9^1 mindeg 5 sp2 21 T 21 seqfield_match True
+../data/witness_n28.json n 28 faces 52 ok deg 5^23 8^4 9^1 mindeg 5 sp2 23 T 23 seqfield_match True
+../data/witness_n31.json n 31 faces 58 ok deg 5^25 8^5 9^1 mindeg 5 sp2 25 T 25 seqfield_match True

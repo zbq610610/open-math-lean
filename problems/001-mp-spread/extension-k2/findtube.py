@@ -1,7 +1,7 @@
 """Find P-tubes (rings R0,R1,R2 of length m, 3m distinct vertices, P(R0,R1) u P(R1,R2) faces of G) for
 band patterns P whose lambda multiset is a target, and verify the insertion family G_t for t<=TMAX by
 checking the face-set characterization directly (every edge in exactly two faces, every link one cycle,
-connected, Euler).  Input: lines "seq | a,b,c a,b,c ..." as printed by tri_seq with FACES=1.
+connected (checked by search since 2026-12-16), Euler).  Input: lines "seq | a,b,c a,b,c ..." as printed by tri_seq with FACES=1.
 Usage: python3 findtube.py m 5,5,8 TMAX < faces.txt"""
 import sys, os
 from collections import Counter, defaultdict
@@ -20,6 +20,14 @@ def charcheck(F):
         for x in f: L[x].append(tuple(sorted(f-{x})))
     if any(c!=2 for c in E.values()): return 'edge'
     if len(V)-len(E)+len(F)!=2: return 'euler'
+    adj0=defaultdict(set)
+    for a,b in E: adj0[a].add(b); adj0[b].add(a)
+    st=[next(iter(V))]; seen={st[0]}
+    while st:
+        x=st.pop()
+        for y in adj0[x]:
+            if y not in seen: seen.add(y); st.append(y)
+    if seen!=V: return 'disconnected'
     deg={}
     for x,ed in L.items():
         adj=defaultdict(list)

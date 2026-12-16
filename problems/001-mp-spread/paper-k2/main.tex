@@ -31,10 +31,12 @@ that for every $n\ge 12$ with $n\ne 13$,
 \]
 For $n\equiv0\pmod 3$ the bound is attained exactly when there is a triangulation of the sphere with $n$ vertices
 all of degree $5$ or $8$; such triangulations with $p_8$ vertices of degree $8$ exist if and only if $p_8\ne1$.
-The upper bounds for $n\ge24$ come from periodic tubes with rings of length $6$, inserted into six base graphs
-found by computer, using an insertion lemma for bands between cycles; smaller orders use explicit graphs. The
+The upper bounds come from explicit graphs for $n\le 23$ and $n\in\{25,28,31\}$, and for all other $n\ge24$ from
+periodic tubes with rings of length $6$, inserted into six base graphs found by computer, using an insertion lemma
+for bands between cycles. The
 lower bounds for the five exceptional orders come from exhaustive computer searches carried out with two
-separately written programs based on different methods.
+separately written programs based on different methods, both validated against the known numbers of
+triangulations with minimum degree $5$.
 \end{abstract}
 
 \maketitle
@@ -52,8 +54,8 @@ let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over maximal planar graphs o
 $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb \cite[Problem~2]{CLZ2019} asked for these values for
 $\delta\in\{3,4,5\}$. For $\delta=5$ and $k\ge1$, Caro, \v{S}krekovski and Zarb \cite[Theorem~12(i)]{CSZ2026planar}
 proved $\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Here we determine $\MP(n,5,2)$ for all $n\ge12$, $n\ne13$. A
-companion paper treats $k=1$ by the same method; we repeat the tube construction here so that the present paper
-is self-contained.
+companion paper \cite{K1paper} treats $k=1$ by the same method; we repeat the tube construction here so that the
+present paper is self-contained.
 
 There is no maximal planar graph of order $13$ with minimum degree $5$ \cite{BM2005,OEIS_A081621}, and none of
 order less than $12$. Let $T(n)=\lceil (2n+12)/3\rceil$ and $X=\{15,16,17,19,22\}$, and write $[S]$ for $1$ if
@@ -65,10 +67,12 @@ For every $n\ge 12$ with $n\neq 13$, $\MP(n,5,2)=T(n)+[n\in X]$.
 
 By a \emph{triangulation} we always mean a maximal planar graph. Degree sequences are written exponentially:
 $5^a6^b8^c$ means $a$ vertices of degree $5$, $b$ of degree $6$ and $c$ of degree~$8$. A triangulation is a
-\emph{$\{5,8\}$-triangulation} if all its degrees are $5$ or $8$; by \eqref{eq:euler} it then has $n_5=12+2n_8$.
+\emph{$\{5,8\}$-triangulation} if all its degrees are $5$ or $8$; by \eqref{eq:euler} it then has $n_5=12+2n_8$. We write $p_8=n_8$ for the number of vertices of degree $8$
+when we speak of $\{5,8\}$-triangulations.
 Its dual is a cubic polyhedral graph whose faces are $n_5$ pentagons and $n_8$ octagons, a $3$-connected
-$(\{5,8\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}, who studied
-$(\{5,b\},3)$-spheres with at most three faces of size $b$.
+$(\{5,8\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}. They studied
+$(\{5,b\},3)$-spheres with at most three faces of size $b$ (their spheres need not be $3$-connected), so for $b=8$
+the cases $p_8\le3$ fall under their work; we have not found the case $p_8\ge4$ in the literature.
 
 \begin{corollary}\label{cor:58}
 A $\{5,8\}$-triangulation with $p_8$ vertices of degree $8$ exists if and only if $p_8\ne1$.
@@ -80,6 +84,9 @@ graphs into infinite families. Section~\ref{sec:computer} lists the base graphs 
 the exhaustive searches that give the exceptional values.
 
 \section{The lower bound}\label{sec:lower}
+
+The inequality $\spr(G,2)\ge T(n)$ is the case $k=2$ of \cite[Theorem~12(i)]{CSZ2026planar}; we include a
+short proof because we need the equality case.
 
 \begin{lemma}\label{lem:lower}
 Let $G$ be a maximal planar graph of order $n$ with minimum degree $5$, and let $N_8$ be the number of vertices of
@@ -109,7 +116,8 @@ planar graph $G$ of order at least $4$, $\mathcal F(G)$ denotes the set of verte
 by Whitney's theorem it does not depend on the embedding, since $G$ is $3$-connected.
 
 \begin{lemma}\label{lem:char}
-A finite set $\mathcal F$ of $3$-element sets is the set of faces of a maximal planar graph (necessarily
+A finite set $\mathcal F$ of $3$-element sets is the set of faces of a maximal planar graph of order at least
+$4$ (necessarily
 $G_{\mathcal F}$) if and only if
 \textup{(i)} the link of every vertex of $V$ is a single cycle,
 \textup{(ii)} $G_{\mathcal F}$ is connected, and
@@ -147,7 +155,7 @@ P_6=\{&a_0a_1b_0,\ a_1a_2b_0,\ a_2b_0b_1,\ a_2a_3b_1,\ a_3b_1b_2,\ a_3b_2b_3,\\
 &a_3a_4b_3,\ a_4a_5b_3,\ a_5b_3b_4,\ a_0a_5b_4,\ a_0b_4b_5,\ a_0b_0b_5\}.
 \end{align*}
 Its defining properties are checked directly from the list, and $\lambda_{P_6}(0),\dots,\lambda_{P_6}(5)=8,5,5,8,5,5$.
-For instance $u_{P_6}(0)=3$ ($b_4,b_5,b_0$) and $d_{P_6}(0)=3$ ($a_5,a_0,a_1$), so $\lambda_{P_6}(0)=8$; and
+For instance $u_{P_6}(0)=3$ ($b_4,b_5,b_0$) and $d_{P_6}(0)=3$ ($a_0,a_1,a_2$), so $\lambda_{P_6}(0)=8$; and
 $u_{P_6}(1)=1$ ($b_0$), $d_{P_6}(1)=2$ ($a_2,a_3$), so $\lambda_{P_6}(1)=5$.
 
 For rings $R_0,R_1,\dots$ we write $R_k=(x_{k,0},\dots,x_{k,m-1})$.
@@ -170,7 +178,9 @@ single cycle containing this cycle, hence equal to it.
 
 We say that a maximal planar graph $G$ \emph{contains a $P$-tube} if there are rings $R_0,R_1,R_2$ with $3m$ distinct vertices such
 that $P(R_0,R_1)\cup P(R_1,R_2)\subseteq\mathcal F(G)$. Let
-$\mathcal C=\mathcal F(G)\setminus\bigl(P(R_0,R_1)\cup P(R_1,R_2)\bigr)$ be the set of \emph{cap faces}.
+$\mathcal C=\mathcal F(G)\setminus\bigl(P(R_0,R_1)\cup P(R_1,R_2)\bigr)$ be the set of \emph{cap faces}. We call
+$P(R_0,R_1)$ and $P(R_1,R_2)$ the \emph{bands} of the tube and $R_1$ its \emph{inner ring}; in $G_t$ below the
+rings $R_1,\dots,R_{1+t}$ are the inner rings.
 Fix $t\ge0$. For $t\ge1$ take new rings $R_3,\dots,R_{2+t}$, pairwise disjoint and disjoint from $V(G)$. Let
 $\varphi_t$ send $x_{2,i}$ to $x_{2+t,i}$ for each $i$ and fix all other vertices, and put
 \[
@@ -267,18 +277,21 @@ $n$ & degrees & $\spr(G,2)$ & $T(n)$ & $n$ & degrees & $\spr(G,2)$ & $T(n)$\\
 \texttt{data/witness\_n*.json} and \texttt{data/base\_n*.json}.}\label{tab:wit}
 \end{table}
 
-The graph of order $12$ is the icosahedron. All witnesses were found by the exhaustive search described below,
-run on the listed degree sequence: for the base graphs of orders $24,26,27,29$ we searched the solutions of that
-sequence for a $P_6$-tube (program \texttt{findtube.py}); for orders $34$ and $37$ the search was started from the
-$12$ triangles of $P_6(R_0,R_1)\cup P_6(R_1,R_2)$ instead of a wheel and stopped at the first completion
-(\texttt{tri\_init.c}, \texttt{tubesearch.py}); for the other orders it was stopped at the first solution. In the
-base files the three rings are recorded explicitly, no cap face meets both $R_0$ and $R_2$, and the bands are
-those of $P_6$.
+The graph of order $12$ is the icosahedron. All witnesses were found with the first search program described
+below, run on the listed degree sequence (each file records how in its field \texttt{found\_by}). For the base
+graphs of orders $24,26,27,29$ we searched all solutions of that sequence for a tube, trying every band pattern of
+length $6$ whose values $\lambda_P$ are four $5$'s and two $8$'s (there are $66$; program \texttt{findtube.py}),
+and found $P_6$-tubes. For orders $34$ and $37$ the search was started, for each of these $66$ patterns in turn,
+from the $12$ triangles of $P(R_0,R_1)\cup P(R_1,R_2)$ instead of a wheel, and stopped at the first completion
+(\texttt{tri\_init.c}, \texttt{tubesearch.py}); \texttt{findtube.py} then located a $P_6$-tube in the result. For the
+other orders the search was stopped at its first solution. In the base files the three rings of a $P_6$-tube are
+recorded explicitly, and no cap face meets both $R_0$ and $R_2$.
 
 Each face list was checked by \texttt{checkwit.py}, which verifies conditions (i)--(iii) of Lemma~\ref{lem:char},
-the minimum degree and $\spr(G,2)$, and independently by the program \texttt{check.py} of a second reviewer (see
-the end of the paper). \texttt{findtube.py} also builds $G_t$ for $t\le30$ from each base graph and checks it in the
-same way; the reviewer did so with its own code for $t\le20$.
+the minimum degree and $\spr(G,2)$, and independently by the program \texttt{check.py} of the AI checker C1
+described at the end of the paper. \texttt{findtube.py} also builds $G_t$ for $t\le30$ from each base graph and
+checks it in the same way; C1 did so with its own code for $t\le20$. The output of these runs is in
+\path{data/RUNS.md}.
 
 \begin{proposition}[computer-assisted]\label{prop:exhaust}
 For $n\in X$ there is no maximal planar graph of order $n$ with minimum degree $5$ and $\spr(G,2)\le T(n)$.
@@ -308,30 +321,35 @@ $n$ & $T(n)$ & degree sequences with $\spr\le T(n)$\\
 starts from the full wheel of a vertex of largest degree, with fixed labels. At each step it takes, among the
 vertices whose link is not yet closed, one with the most triangles (ties broken by larger current degree, then
 smallest label), takes the edge at it that lies in only one triangle and whose other end has the smallest label,
-and branches over all possible third vertices of the missing triangle: an existing vertex or a new one. It prunes
-when a vertex link closes with the wrong length, when the number of vertices of some degree exceeds what the
-prescribed sequence allows, or when the number of faces or edges exceeds $2n-4$ or $3n-6$. It is the program
-\texttt{tri\_seq.c} of the companion paper, where it was validated against the known numbers of triangulations
-with minimum degree $5$ for $n\le20$ \cite{BM2005,OEIS_A081621}. We ran it on every degree sequence with
+and branches over all possible third vertices of the missing triangle: an existing vertex or a new one. It rejects
+a triangle when it would close the link of a vertex into a cycle that is not the whole current link, or at a
+degree below $5$ or a degree whose prescribed count is already used up; when for some $k$ more vertices would
+have current degree at least $k$ than the sequence has vertices of degree at least $k$; and when the number of
+faces or edges would exceed $2n-4$ or $3n-6$. It is the search of the companion paper
+(\path{extension-k1/independent/tri_seq.c}), where it was validated against the known numbers of triangulations
+with minimum degree $5$ for $n\le20$ \cite{BM2005,OEIS_A081621}; \texttt{tri\_init.c} is the same program with an
+optional prescribed start and an option to stop at the first solution. We ran it on every degree sequence with
 $\spr\le T(n)$ for $12\le n\le 23$ and $n=25$ (\texttt{allseq\_k.py}); the results are in \path{data/small_k2.txt}.
 
-\emph{Second program.} A reviewer wrote \texttt{vgen.c} without access to the first program. It closes the whole
+\emph{Second program.} The AI checker C1 wrote \texttt{vgen.c} without access to the first program. It closes the whole
 rotation of one vertex per step: the state is a set of oriented triangles; it takes an incomplete vertex with the
 fewest missing neighbours and branches over the cyclic order of the paths in its current link and over the
 sequence of neighbours filling each gap (new vertices with degrees taken from the remaining multiset, or existing
-incomplete vertices). It reproduced the numbers $1,0,1,1,3,4,12,23,73$ of isomorphism classes of triangulations
-with minimum degree $5$ for $n=12,\dots,20$, found the sequences of Table~\ref{tab:exc} unrealizable for every
+incomplete vertices). It reproduced the numbers $1,0,1,1,3,4,12,23,73,192,651,2070,7290$ of isomorphism classes of
+triangulations with minimum degree $5$ for $n=12,\dots,24$, which agree with \cite{BM2005,OEIS_A081621}, found the sequences of Table~\ref{tab:exc} unrealizable for every
 choice of the starting degree and also with one pruning rule switched off, and found triangulations with
 $\spr(G,2)=T(n)+1$ for every $n\in X$ and with $\spr(G,2)=T(n)$ for $n=12,14,18,20,21,23,\dots,26$.
 
 \section{Proofs}
 
 \emph{Proof of Theorem~\ref{thm:main}.} The lower bound $\MP(n,5,2)\ge T(n)$ is Lemma~\ref{lem:lower}, and for
-$n\in X$ Proposition~\ref{prop:exhaust} improves it to $T(n)+1$. For the upper bound, Table~\ref{tab:wit} gives a
-witness for every $n\le 23$, $n\ne13$, and for $n\in\{25,28,31\}$. Every other $n\ge24$ is $n_0+6t$ with $t\ge0$ and
+$n\in X$ Proposition~\ref{prop:exhaust} improves it to $T(n)+1$. For the upper bound, Table~\ref{tab:wit} and
+Proposition~\ref{prop:witness} give a witness of minimum degree $5$ with $\spr(G,2)=T(n)+[n\in X]$ for every
+$n\le 23$, $n\ne13$, and for $n\in\{25,28,31\}$. Every other $n\ge24$ is $n_0+6t$ with $t\ge0$ and
 $n_0\in\{24,26,27,29,34,37\}$ chosen by the residue of $n$ modulo $6$ (namely $n_0\equiv n\pmod 6$, where for
 $n\equiv1\pmod6$ we use $n_0=37$, which leaves only $n=25,31$, and for $n\equiv4\pmod 6$ we use $n_0=34$, which
-leaves only $n=28$). The base graph $G$ of order $n_0$ has $\spr(G,2)=T(n_0)$, so Corollary~\ref{cor:family} gives
+leaves only $n=28$). By Proposition~\ref{prop:witness} the base graph $G$ of order $n_0$ has minimum degree $5$,
+contains a $P_6$-tube and has $\spr(G,2)=T(n_0)$, so Corollary~\ref{cor:family} gives a graph $G_t$ of order $n$ with
 $\spr(G_t,2)=T(n)$. \qed
 
 \emph{Proof of Corollary~\ref{cor:58}.} A $\{5,8\}$-triangulation with $p_8$ vertices of degree $8$ has order
@@ -339,35 +357,42 @@ $n=12+3p_8\equiv0\pmod3$. By Lemma~\ref{lem:lower} it exists if and only if $\MP
 Theorem~\ref{thm:main}, if and only if $n\notin X$. The only multiple of $3$ in $X$ is $15$, which corresponds to
 $p_8=1$. \qed
 
-For $p_8\ge4$ the triangulations come from the families of the base graphs of orders $24$ and $27$, which are
-$\{5,8\}$-triangulations, and the inserted rings again have degrees $5$ and $8$.
+Explicitly, the witnesses of orders $12$, $18$ and $21$ in Table~\ref{tab:wit} give $p_8=0,2,3$, and for $p_8\ge4$
+the triangulations come from the families of the base graphs of orders $24$ and $27$, which are
+$\{5,8\}$-triangulations; the inserted rings again have degrees $5$ and $8$.
 
 \section{How the results were checked}\label{sec:verification}
 
 Lemma~\ref{lem:lower} is elementary, and Lemmas~\ref{lem:char}, \ref{lem:ring} and~\ref{lem:insert} are proved
-in the text. The insertion was also carried out by computer for $t\le30$ (and by the reviewer for $t\le20$) on all
+in the text. The insertion was also carried out by computer for $t\le30$ (and by C1 for $t\le20$) on all
 six base graphs, and each resulting graph was confirmed to be a maximal planar graph of the predicted order with
-minimum degree $5$ and $\spr(G_t,2)=T(n)$. The reviewer also checked that the witnesses and the families together
+minimum degree $5$ and $\spr(G_t,2)=T(n)$. C1 also checked that the witnesses and the families together
 cover every order $n\ge12$, $n\ne13$. The results have not yet been checked by a human, and no part of this paper
 is formally verified in Lean.
 
 \section{Discussion}
 
-For general $k\ge1$ the bound $(kn+12)/(k+1)$ of \cite{CSZ2026planar} holds without rounding only if all degrees
-lie in $\{5,k+6\}$, as the argument of Lemma~\ref{lem:lower} shows with $N_{k+6}$ in place of $N_8$. A ring of length
-$k+1$ whose vertices have degrees $5^k(k+6)^1$ has average degree $6$, as the inner ring of a band pattern must,
-so tubes with ring degrees $5$ and $k+6$ are again the natural tool; for $k=1$ and $k=2$ the shortest such rings
-did not occur in our base graphs, and rings of twice that length were used. Determining $\MP(n,5,k)$ for $k\ge3$
-remains open.
+For general $k\ge1$ the bound $(kn+12)/(k+1)$ of \cite{CSZ2026planar} is attained without rounding only if all
+degrees lie in $\{5,k+6\}$, as the argument of Lemma~\ref{lem:lower} shows with the number of vertices of degree at
+least $k+6$ in place of $N_8$. The inner ring of a tube has average degree $6$: each pair $a_ib_j$ occurring in $P$
+lies in exactly two triples (it corresponds to an interior vertex of the path that is the link of $a_i$), every
+triple contains two such pairs, so there are $2m$ pairs, $\sum_i u_P(i)=\sum_i d_P(i)=2m$ and $\sum_i\lambda_P(i)=6m$.
+A ring of length $k+1$ with degrees $5^k(k+6)^1$ has average degree $6$, so tubes with ring degrees $5$ and $k+6$
+are the natural tool. For $k=2$ the shortest candidates, rings of length $3$ with degrees $5,5,8$, do not occur in
+our base graphs, and we used rings of length $6$; the companion paper used rings of length $4$ and $8$ with degrees
+$5$ and $7$. Determining $\MP(n,5,k)$ for $k\ge3$ remains open.
 
 \section*{Statement on the use of AI and computation}
 
 The research, the computer searches and the text were produced by an AI system (Claude, Anthropic) working in a
-public repository. A further AI instance, given the task of finding errors, wrote its own exhaustive generator
-(\texttt{vgen.c}) and checkers without access to the first program, re-derived the lower bound, and checked all
-data files and families (\path{extension-k2/referee1}); it found no mathematical error, and a wording problem it
-found has been corrected. The paper has not yet been reviewed; an independent recount with the program
-\texttt{plantri} of Brinkmann and McKay and checks of some bibliographic details remain to be done.
+public repository. Two further AI instances were given the task of finding errors. Before this paper was
+written, C1 wrote its own exhaustive generator (\texttt{vgen.c}) and checkers without access to the first program,
+re-derived the lower bound, and checked all data files and families (\path{extension-k2/referee1}); it found no
+mathematical error. C2 reviewed the first draft of this paper and re-ran the checks with its own scripts
+(\path{extension-k2/referee2}); it found no mathematical error, but it found false statements about the
+computations, a false remark in the Discussion and an incorrect example, which have been corrected. No human has
+checked the results. An independent recount with the program \texttt{plantri} of Brinkmann and McKay and checks of
+some bibliographic details remain to be done.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

@@ -1,0 +1,6 @@
+5^20 8^4 no tube
+5^20 6^2 8^4 no tube
+5^22 8^5 no tube
+5^22 6^2 8^5 no tube
+5^27 8^6 9^1 no tube
+5^29 8^7 9^1 no tube

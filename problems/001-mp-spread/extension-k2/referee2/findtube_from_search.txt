@@ -1,0 +1,36 @@
+== 24 5:20 8:4
+5^20 8^4 no tube
+5^20 8^4 tube [[8, 7, 6, 14, 21, 17], [0, 5, 13, 20, 10, 1], [4, 12, 11, 9, 2, 3]] lambda (8, 5, 5, 8, 5, 5) family t<=3 ok
+== 26 5:20 6:2 8:4
+5^20 6^2 8^4 no tube
+5^20 6^2 8^4 no tube
+5^20 6^2 8^4 no tube
+Traceback (most recent call last):
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k2/findtube.py", line 92, in <module>
+    if not h: print(seq.strip(),'no tube'); continue
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+== 27 5:22 8:5
+5^22 8^5 no tube
+5^22 8^5 no tube
+5^22 8^5 no tube
+Traceback (most recent call last):
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k2/findtube.py", line 92, in <module>
+    if not h: print(seq.strip(),'no tube'); continue
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+== 29 5:22 6:2 8:5
+5^22 6^2 8^5 no tube
+5^22 6^2 8^5 no tube
+5^22 6^2 8^5 no tube
+Traceback (most recent call last):
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k2/findtube.py", line 92, in <module>
+    if not h: print(seq.strip(),'no tube'); continue
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+== 26 5:20 6:2 8:4
+5^20 6^2 8^4 tube [[10, 20, 15, 6, 7, 8], [18, 14, 5, 0, 1, 9], [13, 4, 3, 2, 11, 12]] lambda (8, 5, 5, 8, 5, 5) family t<=3 ok
+== 27 5:22 8:5
+5^22 8^5 tube [[2, 3, 4, 13, 12, 11], [0, 5, 14, 20, 9, 1], [6, 15, 16, 10, 8, 7]] lambda (8, 5, 5, 8, 5, 5) family t<=3 ok
+== 29 5:22 6:2 8:5
+5^22 6^2 8^5 tube [[12, 11, 6, 7, 0, 1], [19, 18, 20, 8, 10, 24], [25, 22, 23, 21, 26, 27]] lambda (8, 5, 5, 8, 5, 5) family t<=3 ok
