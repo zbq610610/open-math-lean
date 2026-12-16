@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k4/verifyfamily4.py", line 10, in <module>
+    src=open('coverglue.py').read().split('# discs S of the icosahedron')[0]
+        ~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'coverglue.py'

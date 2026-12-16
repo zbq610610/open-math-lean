@@ -1,0 +1,53 @@
+readings in {0,2,3}: around 2 = sigma1? True  around 3 = sigma2? True
+readings in {1,5,10}: around 5 = sigma2? True  around 10 = sigma1? True
+G_1 n=12 {5: 12} sp4=12 T4=12 ok
+G_2 n=22 {5: 20, 10: 2} sp4=20 T4=20 ok
+G_3 n=32 {10: 4, 5: 28} sp4=28 T4=28 ok
+G_4 n=42 {5: 36, 10: 6} sp4=36 T4=36 ok
+G_30 n=302 {10: 58, 5: 244} sp4=244 T4=244 ok
+family4_mod0.json S boundary [6, 7, 8, 9, 11] |D| faces 39 interior vertices 18 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=30 5^24 6^2 7^2 10^1 12^1 sp4-T4=1 ok
+  d=2 n=40 5^32 6^2 7^2 10^3 12^1 sp4-T4=1 ok
+  d=3 n=50 5^40 6^2 7^2 10^5 12^1 sp4-T4=1 ok
+  d=30 n=320 5^256 6^2 7^2 10^59 12^1 sp4-T4=1 ok
+family4_mod1.json S boundary [6, 7, 8, 11] |D| faces 40 interior vertices 19 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=31 5^24 6^4 8^1 10^1 12^1 sp4-T4=1 ok
+  d=2 n=41 5^32 6^4 8^1 10^3 12^1 sp4-T4=1 ok
+  d=3 n=51 5^40 6^4 8^1 10^5 12^1 sp4-T4=1 ok
+  d=30 n=321 5^256 6^4 8^1 10^59 12^1 sp4-T4=1 ok
+family4_mod3.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 26 interior vertices 11 phi reversing chords of D -> [] clash with I-edge outside S: []
+  d=1 n=23 5^19 6^2 9^1 10^1 sp4-T4=1 ok
+  d=2 n=33 5^27 6^2 9^1 10^3 sp4-T4=1 ok
+  d=3 n=43 5^35 6^2 9^1 10^5 sp4-T4=1 ok
+  d=30 n=313 5^251 6^2 9^1 10^59 sp4-T4=1 ok
+family4_mod4.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 8 interior vertices 2 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=14 5^12 6^2 sp4-T4=0 ok
+  d=2 n=24 5^20 6^2 10^2 sp4-T4=0 ok
+  d=3 n=34 5^28 6^2 10^4 sp4-T4=0 ok
+  d=30 n=304 5^244 6^2 10^58 sp4-T4=0 ok
+family4_mod5.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 30 interior vertices 13 phi reversing chords of D -> [] clash with I-edge outside S: []
+  d=1 n=25 5^21 6^2 10^1 11^1 sp4-T4=0 ok
+  d=2 n=35 5^29 6^2 10^3 11^1 sp4-T4=0 ok
+  d=3 n=45 5^37 6^2 10^5 11^1 sp4-T4=0 ok
+  d=30 n=315 5^253 6^2 10^59 11^1 sp4-T4=0 ok
+family4_mod6.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 12 interior vertices 4 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=16 5^14 7^2 sp4-T4=0 ok
+  d=2 n=26 5^22 7^2 10^2 sp4-T4=0 ok
+  d=3 n=36 5^30 7^2 10^4 sp4-T4=0 ok
+  d=30 n=306 5^246 7^2 10^58 sp4-T4=0 ok
+family4_mod7.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 34 interior vertices 15 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=27 5^21 6^4 10^1 11^1 sp4-T4=1 ok
+  d=2 n=37 5^29 6^4 10^3 11^1 sp4-T4=1 ok
+  d=3 n=47 5^37 6^4 10^5 11^1 sp4-T4=1 ok
+  d=30 n=317 5^253 6^4 10^59 11^1 sp4-T4=1 ok
+family4_mod8.json S boundary [4, 8, 7, 6, 11, 9] |D| faces 16 interior vertices 6 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=18 5^16 8^2 sp4-T4=1 ok
+  d=2 n=28 5^24 8^2 10^2 sp4-T4=1 ok
+  d=3 n=38 5^32 8^2 10^4 sp4-T4=1 ok
+  d=30 n=308 5^248 8^2 10^58 sp4-T4=1 ok
+family4_mod9.json S boundary [6, 7, 8, 9, 11] |D| faces 37 interior vertices 17 phi preserving chords of D -> [] clash with I-edge outside S: []
+  d=1 n=29 5^22 6^4 7^1 10^1 11^1 sp4-T4=1 ok
+  d=2 n=39 5^30 6^4 7^1 10^3 11^1 sp4-T4=1 ok
+  d=3 n=49 5^38 6^4 7^1 10^5 11^1 sp4-T4=1 ok
+  d=30 n=319 5^254 6^4 7^1 10^59 11^1 sp4-T4=1 ok
+bad 0

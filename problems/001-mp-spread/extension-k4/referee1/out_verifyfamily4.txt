@@ -1,0 +1,35 @@
+cover d 1 n 12 {5: 12} ok
+cover d 2 n 22 {5: 20, 10: 2} ok
+cover d 3 n 32 {5: 28, 10: 4} ok
+cover d 4 n 42 {5: 36, 10: 6} ok
+cover d 5 n 52 {5: 44, 10: 8} ok
+cover d 6 n 62 {5: 52, 10: 10} ok
+cover d 7 n 72 {5: 60, 10: 12} ok
+cover d 8 n 82 {5: 68, 10: 14} ok
+cover d 9 n 92 {5: 76, 10: 16} ok
+cover d 10 n 102 {5: 84, 10: 18} ok
+cover d 11 n 112 {5: 92, 10: 20} ok
+cover d 12 n 122 {5: 100, 10: 22} ok
+data/family4_mod0.json d 3 n 50 5^40 6^2 7^2 10^5 12^1 sp4 44 T4 43 ok
+data/family4_mod0.json d 12 n 140 5^112 6^2 7^2 10^23 12^1 sp4 116 T4 115 ok
+data/family4_mod1.json d 3 n 51 5^40 6^4 8^1 10^5 12^1 sp4 45 T4 44 ok
+data/family4_mod1.json d 12 n 141 5^112 6^4 8^1 10^23 12^1 sp4 117 T4 116 ok
+data/family4_mod3.json d 3 n 43 5^35 6^2 9^1 10^5 sp4 38 T4 37 ok
+data/family4_mod3.json d 12 n 133 5^107 6^2 9^1 10^23 sp4 110 T4 109 ok
+data/family4_mod4.json d 3 n 34 5^28 6^2 10^4 sp4 30 T4 30 ok
+data/family4_mod4.json d 12 n 124 5^100 6^2 10^22 sp4 102 T4 102 ok
+data/family4_mod5.json d 3 n 45 5^37 6^2 10^5 11^1 sp4 39 T4 39 ok
+data/family4_mod5.json d 12 n 135 5^109 6^2 10^23 11^1 sp4 111 T4 111 ok
+data/family4_mod6.json d 3 n 36 5^30 7^2 10^4 sp4 32 T4 32 ok
+data/family4_mod6.json d 12 n 126 5^102 7^2 10^22 sp4 104 T4 104 ok
+data/family4_mod7.json d 3 n 47 5^37 6^4 10^5 11^1 sp4 41 T4 40 ok
+data/family4_mod7.json d 12 n 137 5^109 6^4 10^23 11^1 sp4 113 T4 112 ok
+data/family4_mod8.json d 3 n 38 5^32 8^2 10^4 sp4 34 T4 33 ok
+data/family4_mod8.json d 12 n 128 5^104 8^2 10^22 sp4 106 T4 105 ok
+data/family4_mod9.json d 3 n 49 5^38 6^4 7^1 10^5 11^1 sp4 43 T4 42 ok
+data/family4_mod9.json d 12 n 139 5^110 6^4 7^1 10^23 11^1 sp4 115 T4 114 ok
+bad 0
+
+real	0m0.188s
+user	0m0.184s
+sys	0m0.004s

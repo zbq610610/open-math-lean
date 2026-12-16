@@ -1,0 +1,5 @@
+{0: [False], 1: [False], 2: [True], 3: [False], 4: [True], 5: [True], 6: [True], 7: [False], 8: [False], 9: [False]}
+
+real	0m0.175s
+user	0m0.174s
+sys	0m0.000s

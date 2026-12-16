@@ -1,0 +1,33 @@
+witness4_n12.json n 12 5^12 sp-T4 0 table ok
+witness4_n14.json n 14 5^12 6^2 sp-T4 0 table ok
+witness4_n15.json n 15 5^12 6^3 sp-T4 0 table ok
+witness4_n16.json n 16 5^12 6^4 sp-T4 0 table ok
+witness4_n17.json n 17 5^12 6^5 sp-T4 1 table ok
+witness4_n18.json n 18 5^12 6^6 sp-T4 1 table ok
+witness4_n19.json n 19 5^12 6^7 sp-T4 1 table ok
+witness4_n20.json n 20 5^12 6^8 sp-T4 1 table ok
+witness4_n21.json n 21 5^12 6^9 sp-T4 1 table ok
+witness4_n22.json n 22 5^20 10^2 sp-T4 0 table ok
+witness4_n23.json n 23 5^19 6^2 9^1 10^1 sp-T4 1 table ok
+witness4_n24.json n 24 5^20 6^2 10^2 sp-T4 0 table ok
+witness4_n25.json n 25 5^20 6^3 10^2 sp-T4 0 table ok
+witness4_n26.json n 26 5^20 6^4 10^2 sp-T4 0 table ok
+witness4_n27.json n 27 5^20 6^5 10^2 sp-T4 1 table ok
+witness4_n28.json n 28 5^20 6^6 10^2 sp-T4 1 table ok
+witness4_n29.json n 29 5^20 6^7 10^2 sp-T4 1 table ok
+witness4_n30.json n 30 5^20 6^8 10^2 sp-T4 1 table ok
+witness4_n31.json n 31 5^20 6^9 10^2 sp-T4 1 table ok
+witness4_n32.json n 32 5^28 10^4 sp-T4 0 - ok
+witness4_n33.json n 33 5^27 6^2 9^1 10^3 sp-T4 1 table ok
+witness4_n35.json n 35 5^28 6^3 10^4 sp-T4 0 table ok
+witness4_n37.json n 37 5^29 6^3 7^1 10^4 sp-T4 1 table ok
+witness4_n39.json n 39 5^30 6^4 8^1 10^4 sp-T4 1 table ok
+witness4_n40.json n 40 5^28 6^8 10^4 sp-T4 1 table ok
+witness4_n41.json n 41 5^30 6^5 7^2 10^4 sp-T4 1 table ok
+witness4_n42.json n 42 5^36 10^6 sp-T4 0 - ok
+witness4_n52.json n 52 5^44 10^8 sp-T4 0 - ok
+witness4_n62.json n 62 5^52 10^10 sp-T4 0 - ok
+witness4_n72.json n 72 5^60 10^12 sp-T4 0 - ok
+witness4_n82.json n 82 5^68 10^14 sp-T4 0 - ok
+G_2 hubs adjacent: False  links disjoint and cover the rest: False
+bad 0

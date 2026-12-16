@@ -1,0 +1,2 @@
+distance between the two degree-10 vertices: 2  common neighbours: 4
+antiprism+apexes: degrees Counter({5: 20, 10: 2})  apex distance 2? common nbrs 0
