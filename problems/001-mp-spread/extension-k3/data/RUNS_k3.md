@@ -11,3 +11,8 @@ bad 0
 data/base3x_n48.json n0 48 seq 5^36 6^4 9^8 excess 1, tube ok, G_t ok for t<=30
 data/base3x_n49.json n0 49 seq 5^37 6^3 7^1 9^8 excess 1, tube ok, G_t ok for t<=30
 bad 0
+
+## 2026-12-16: glued base graphs (glue8.py), verifybase3.py 30
+data/base3_n64.json n0 64 seq 5^51 9^13 excess 0, tube ok, G_t ok for t<=30
+data/base3_n57.json n0 57 seq 5^45 6^1 9^11 excess 0, tube ok, G_t ok for t<=30
+bad 0

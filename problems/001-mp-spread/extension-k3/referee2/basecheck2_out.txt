@@ -1,0 +1,12 @@
+P8: u = [1, 1, 1, 2, 2, 6, 2, 1] d = [6, 2, 2, 1, 1, 1, 1, 2] lambda = [9, 5, 5, 5, 5, 9, 5, 5]
+base3_n47.json n0=47 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n51.json n0=51 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n52.json n0=52 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n53.json n0=53 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n54.json n0=54 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n55.json n0=55 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n58.json n0=58 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n59.json n0=59 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3_n61.json n0=61 e=0 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3x_n48.json n0=48 e=1 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True
+base3x_n49.json n0=49 e=1 file_pattern==P8: True file_lambda==lambda: True cap_meets_R1: False cap_faces_meeting_R0_and_R2: 0 G_t ok for t<=12: True

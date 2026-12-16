@@ -59,3 +59,14 @@ RESULT n=40 labelled_solutions=21 nodes=931167706
 # first solution with faces (saved as data/witness3_n40.json):
 $ ./vgen_ng 40 5:33 9:7 -1 -f
 RESULT n=40 labelled_solutions=1 nodes=107462996 (stop at first)
+
+# first solutions at larger orders (vgen.c with MAXN changed to 64, built with -DNOGENUS as vgen_ng64):
+$ ./vgen_ng64 48 5:39 9:9 -1 -f        -> data/witness3_n48.json
+RESULT n=48 labelled_solutions=1 nodes=5387474 (stop at first)
+$ ./vgen_ng64 56 5:45 9:11 -1 -f       -> data/witness3_n56.json
+RESULT n=56 labelled_solutions=1 nodes=23706106 (stop at first)
+$ ./vgen_ng64 57 5:45 6:1 9:11 -1 -f   -> data/witness3_n57.json
+RESULT n=57 labelled_solutions=1 nodes=5941347 (stop at first)
+# referee2 (referee2/vgen40_out.txt): the planarity-pruned build also gives 21 labelled solutions for 40 5:33 9:7
+# (310219188 nodes); all 42 solutions of both runs have the same canonical code, so the {5,9}-triangulation with
+# p9 = 7 is unique up to isomorphism (6 automorphisms).

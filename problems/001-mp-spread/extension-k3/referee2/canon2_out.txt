@@ -1,0 +1,3 @@
+BCDEFGHIJ.AJKLC.ABLMD.ACMNE.ADNOJPQRF.AERSTUVWG.AFWXH.AGXYI.AHYZU[\]J.AI]^PEOKB.BJO_L.BK_MC.CL_ND.DM_OE.EN_KJ.EJ^`aUbcQ.EPcdR.EQdSF.FRdeT.FSebU.FTbPa[IZV.FUZfW.FVfXG.GWfYH.HXfZI.IYfVU.IUag\.I[gh].I\h^J.J]h`P.KONML.P^hga.P`g[U.PUTec.PbedQ.QceSR.SdcbT.VZYXW.[a`h\.\g`^].
+distinct codes in file: 1 ; witness code among them: True
+automorphism group of witness3_n40 (incl. reflections) has order 6 (3 orientation-reversing). Consistency: rooted oriented starts = 7 deg-9 vertices x 9 first neighbours x 2 orientations = 126, and 126/6 = 21 labelled solutions.

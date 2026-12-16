@@ -1,0 +1,11 @@
+# referee2: own builds in /tmp/ref2k3 of ../extension-k2/referee1/vgen.c (unchanged, MAXN 40): gcc -O2 -DNOGENUS -> vgen_ng; gcc -O2 -> vgen
+$ time timeout 3600 ./vgen_ng 40 5:33 9:7 -c
+# canonical codes printed (one line per labelled solution), number of distinct codes: 1
+# count 21 BCDEFGHIJ.AJKLC.ABLMD.ACMNE.ADNOJPQRF.AERSTUVWG.AFWXH.AGXYI.AHYZU[\]J.AI]^PEOKB.BJO_L.BK_MC.CL_ND.DM_OE.EN_KJ.EJ^`aUbcQ.EPcdR.EQdSF.FRdeT.FSebU.FTbPa[IZV.FUZfW.FVfXG.GWfYH.HXfZI.IYfVU.IUag\.I[gh].I\h^J.J]h`P.KONML.P^hga.P`g[U.PUTec.PbedQ.QceSR.SdcbT.VZYXW.[a`h\.\g`^].
+RESULT n=40 labelled_solutions=21 nodes=931167706
+real	6m36.151s
+
+$ time timeout 3600 ./vgen 40 5:33 9:7 -c     # with the planarity (genus) pruning
+# distinct canonical codes: 1; identical to the NOGENUS code: yes
+RESULT n=40 labelled_solutions=21 nodes=310219188
+real	18m41.119s
