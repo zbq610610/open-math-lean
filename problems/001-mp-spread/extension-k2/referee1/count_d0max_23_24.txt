@@ -1,0 +1,135 @@
+n=23 5^12 6^11                    sp2=23 iso_classes=45 [RESULT n=23 labelled_solutions=4312 nodes=1975469] 4.9s
+n=23 5^13 6^9 7^1                 sp2=23 iso_classes=205 [RESULT n=23 labelled_solutions=2744 nodes=1878055] 4.8s
+n=23 5^14 6^8 8^1                 sp2=22 iso_classes=62 [RESULT n=23 labelled_solutions=840 nodes=1493068] 3.5s
+n=23 5^14 6^7 7^2                 sp2=23 iso_classes=430 [RESULT n=23 labelled_solutions=11026 nodes=9321094] 26.2s
+n=23 5^15 6^7 9^1                 sp2=22 iso_classes=5 [RESULT n=23 labelled_solutions=63 nodes=1078257] 2.9s
+n=23 5^15 6^6 7^1 8^1             sp2=22 iso_classes=239 [RESULT n=23 labelled_solutions=3696 nodes=6366413] 17.0s
+n=23 5^15 6^5 7^3                 sp2=23 iso_classes=352 [RESULT n=23 labelled_solutions=14175 nodes=13584480] 38.7s
+n=23 5^16 6^6 10^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=721484] 2.4s
+n=23 5^16 6^5 7^1 9^1             sp2=22 iso_classes=39 [RESULT n=23 labelled_solutions=630 nodes=3806367] 10.3s
+n=23 5^16 6^5 8^2                 sp2=21 iso_classes=60 [RESULT n=23 labelled_solutions=1512 nodes=3154441] 8.4s
+n=23 5^16 6^4 7^2 8^1             sp2=22 iso_classes=252 [RESULT n=23 labelled_solutions=3840 nodes=7136462] 19.2s
+n=23 5^16 6^3 7^4                 sp2=23 iso_classes=100 [RESULT n=23 labelled_solutions=4830 nodes=6535004] 18.8s
+n=23 5^17 6^5 11^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=406147] 1.0s
+n=23 5^17 6^4 7^1 10^1            sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1901892] 5.2s
+n=23 5^17 6^4 8^1 9^1             sp2=21 iso_classes=31 [RESULT n=23 labelled_solutions=513 nodes=1713768] 4.9s
+n=23 5^17 6^3 7^2 9^1             sp2=22 iso_classes=38 [RESULT n=23 labelled_solutions=630 nodes=3098022] 8.4s
+n=23 5^17 6^3 7^1 8^2             sp2=21 iso_classes=72 [RESULT n=23 labelled_solutions=2160 nodes=4671625] 11.5s
+n=23 5^17 6^2 7^3 8^1             sp2=22 iso_classes=54 [RESULT n=23 labelled_solutions=792 nodes=2199545] 6.5s
+n=23 5^17 6^1 7^5                 sp2=23 iso_classes=6 [RESULT n=23 labelled_solutions=315 nodes=741906] 2.1s
+n=23 5^18 6^4 12^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=175875] 0.5s
+n=23 5^18 6^3 7^1 11^1            sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=708090] 2.0s
+n=23 5^18 6^3 8^1 10^1            sp2=21 iso_classes=6 [RESULT n=23 labelled_solutions=90 nodes=696657] 1.9s
+n=23 5^18 6^2 7^2 10^1            sp2=22 iso_classes=6 [RESULT n=23 labelled_solutions=50 nodes=978285] 2.3s
+n=23 5^18 6^3 9^2                 sp2=21 iso_classes=9 [RESULT n=23 labelled_solutions=207 nodes=570060] 1.4s
+n=23 5^18 6^2 7^1 8^1 9^1         sp2=21 iso_classes=21 [RESULT n=23 labelled_solutions=351 nodes=1632207] 3.7s
+n=23 5^18 6^1 7^3 9^1             sp2=22 iso_classes=6 [RESULT n=23 labelled_solutions=84 nodes=508251] 1.2s
+n=23 5^18 6^2 8^3                 sp2=20 iso_classes=9 [RESULT n=23 labelled_solutions=220 nodes=581204] 1.3s
+n=23 5^18 6^1 7^2 8^2             sp2=21 iso_classes=4 [RESULT n=23 labelled_solutions=72 nodes=1100580] 2.4s
+n=23 5^18 7^4 8^1                 sp2=22 iso_classes=6 [RESULT n=23 labelled_solutions=60 nodes=88775] 0.2s
+n=23 5^19 6^3 13^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=53317] 0.1s
+n=23 5^19 6^2 7^1 12^1            sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=175052] 0.4s
+n=23 5^19 6^2 8^1 11^1            sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=181289] 0.4s
+n=23 5^19 6^1 7^2 11^1            sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=178893] 0.4s
+n=23 5^19 6^2 9^1 10^1            sp2=21 iso_classes=5 [RESULT n=23 labelled_solutions=80 nodes=169167] 0.4s
+n=23 5^19 6^1 7^1 8^1 10^1        sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=347096] 0.8s
+n=23 5^19 7^3 10^1                sp2=22 iso_classes=3 [RESULT n=23 labelled_solutions=30 nodes=54791] 0.1s
+n=23 5^19 6^1 7^1 9^2             sp2=21 iso_classes=2 [RESULT n=23 labelled_solutions=36 nodes=266775] 0.6s
+n=23 5^19 6^1 8^2 9^1             sp2=20 iso_classes=1 [RESULT n=23 labelled_solutions=9 nodes=141068] 0.3s
+n=23 5^19 7^2 8^1 9^1             sp2=21 iso_classes=2 [RESULT n=23 labelled_solutions=27 nodes=133153] 0.3s
+n=23 5^19 7^1 8^3                 sp2=20 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=93695] 0.2s
+n=23 5^20 6^2 14^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=10383] 0.0s
+n=23 5^20 6^1 7^1 13^1            sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=24252] 0.1s
+n=23 5^20 6^1 8^1 12^1            sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=26054] 0.1s
+n=23 5^20 7^2 12^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=13776] 0.0s
+n=23 5^20 6^1 9^1 11^1            sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=25487] 0.1s
+n=23 5^20 7^1 8^1 11^1            sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=30093] 0.1s
+n=23 5^20 6^1 10^2                sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=23488] 0.1s
+n=23 5^20 7^1 9^1 10^1            sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=26812] 0.1s
+n=23 5^20 8^2 10^1                sp2=20 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=14684] 0.0s
+n=23 5^20 8^1 9^2                 sp2=20 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=22526] 0.1s
+n=23 5^21 6^1 15^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1179] 0.0s
+n=23 5^21 7^1 14^1                sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1403] 0.0s
+n=23 5^21 8^1 13^1                sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1462] 0.0s
+n=23 5^21 9^1 12^1                sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1489] 0.0s
+n=23 5^21 10^1 11^1               sp2=21 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=1719] 0.0s
+n=23 5^22 16^1                    sp2=22 iso_classes=0 [RESULT n=23 labelled_solutions=0 nodes=61] 0.0s
+n=24 5^12 6^12                    sp2=24 iso_classes=89 [RESULT n=24 labelled_solutions=8616 nodes=3874426] 8.2s
+n=24 5^13 6^10 7^1                sp2=24 iso_classes=406 [RESULT n=24 labelled_solutions=5432 nodes=3993540] 8.8s
+n=24 5^14 6^9 8^1                 sp2=23 iso_classes=124 [RESULT n=24 labelled_solutions=1784 nodes=3418869] 7.8s
+n=24 5^14 6^8 7^2                 sp2=24 iso_classes=1162 [RESULT n=24 labelled_solutions=29953 nodes=23926695] 54.5s
+n=24 5^15 6^8 9^1                 sp2=23 iso_classes=19 [RESULT n=24 labelled_solutions=297 nodes=2670559] 6.6s
+n=24 5^15 6^7 7^1 8^1             sp2=23 iso_classes=757 [RESULT n=24 labelled_solutions=11872 nodes=17818001] 43.3s
+n=24 5^15 6^6 7^3                 sp2=24 iso_classes=1150 [RESULT n=24 labelled_solutions=46963 nodes=44886887] 104.9s
+n=24 5^16 6^7 10^1                sp2=23 iso_classes=3 [RESULT n=24 labelled_solutions=15 nodes=1967313] 5.7s
+n=24 5^16 6^6 7^1 9^1             sp2=23 iso_classes=139 [RESULT n=24 labelled_solutions=2403 nodes=11843225] 29.2s
+n=24 5^16 6^6 8^2                 sp2=22 iso_classes=247 [RESULT n=24 labelled_solutions=6624 nodes=9741335] 22.7s
+n=24 5^16 6^5 7^2 8^1             sp2=23 iso_classes=971 [RESULT n=24 labelled_solutions=15212 nodes=26584302] 62.7s
+n=24 5^16 6^4 7^4                 sp2=24 iso_classes=549 [RESULT n=24 labelled_solutions=26796 nodes=31097216] 73.8s
+n=24 5^17 6^6 11^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1282784] 3.2s
+n=24 5^17 6^5 7^1 10^1            sp2=23 iso_classes=15 [RESULT n=24 labelled_solutions=240 nodes=6888351] 16.6s
+n=24 5^17 6^5 8^1 9^1             sp2=22 iso_classes=128 [RESULT n=24 labelled_solutions=2196 nodes=6111260] 14.2s
+n=24 5^17 6^4 7^2 9^1             sp2=23 iso_classes=201 [RESULT n=24 labelled_solutions=3465 nodes=13635353] 31.7s
+n=24 5^17 6^4 7^1 8^2             sp2=22 iso_classes=269 [RESULT n=24 labelled_solutions=8272 nodes=20541944] 49.4s
+n=24 5^17 6^3 7^3 8^1             sp2=23 iso_classes=404 [RESULT n=24 labelled_solutions=6296 nodes=12903852] 31.3s
+n=24 5^17 6^2 7^5                 sp2=24 iso_classes=70 [RESULT n=24 labelled_solutions=4480 nodes=6759408] 16.6s
+n=24 5^18 6^5 12^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=685081] 1.7s
+n=24 5^18 6^4 7^1 11^1            sp2=23 iso_classes=2 [RESULT n=24 labelled_solutions=33 nodes=3242398] 8.5s
+n=24 5^18 6^4 8^1 10^1            sp2=22 iso_classes=17 [RESULT n=24 labelled_solutions=270 nodes=3070423] 8.7s
+n=24 5^18 6^3 7^2 10^1            sp2=23 iso_classes=28 [RESULT n=24 labelled_solutions=510 nodes=5613619] 14.0s
+n=24 5^18 6^4 9^2                 sp2=22 iso_classes=50 [RESULT n=24 labelled_solutions=1170 nodes=2492737] 6.4s
+n=24 5^18 6^3 7^1 8^1 9^1         sp2=22 iso_classes=123 [RESULT n=24 labelled_solutions=2205 nodes=9141865] 22.5s
+n=24 5^18 6^2 7^3 9^1             sp2=23 iso_classes=58 [RESULT n=24 labelled_solutions=954 nodes=4239448] 10.3s
+n=24 5^18 6^3 8^3                 sp2=21 iso_classes=18 [RESULT n=24 labelled_solutions=628 nodes=3209102] 7.7s
+n=24 5^18 6^2 7^2 8^2             sp2=22 iso_classes=133 [RESULT n=24 labelled_solutions=3512 nodes=9137558] 22.1s
+n=24 5^18 6^1 7^4 8^1             sp2=23 iso_classes=17 [RESULT n=24 labelled_solutions=232 nodes=1476090] 3.8s
+n=24 5^18 7^6                     sp2=24 iso_classes=13 [RESULT n=24 labelled_solutions=357 nodes=206023] 0.5s
+n=24 5^19 6^4 13^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=274132] 0.7s
+n=24 5^19 6^3 7^1 12^1            sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1125052] 2.9s
+n=24 5^19 6^3 8^1 11^1            sp2=22 iso_classes=1 [RESULT n=24 labelled_solutions=22 nodes=1130098] 3.1s
+n=24 5^19 6^2 7^2 11^1            sp2=23 iso_classes=3 [RESULT n=24 labelled_solutions=55 nodes=1615295] 4.4s
+n=24 5^19 6^3 9^1 10^1            sp2=22 iso_classes=15 [RESULT n=24 labelled_solutions=260 nodes=999623] 2.6s
+n=24 5^19 6^2 7^1 8^1 10^1        sp2=22 iso_classes=30 [RESULT n=24 labelled_solutions=580 nodes=2929484] 7.3s
+n=24 5^19 6^1 7^3 10^1            sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=913212] 2.4s
+n=24 5^19 6^2 7^1 9^2             sp2=22 iso_classes=16 [RESULT n=24 labelled_solutions=450 nodes=2209157] 5.5s
+n=24 5^19 6^2 8^2 9^1             sp2=21 iso_classes=10 [RESULT n=24 labelled_solutions=153 nodes=1143574] 2.8s
+n=24 5^19 6^1 7^2 8^1 9^1         sp2=22 iso_classes=20 [RESULT n=24 labelled_solutions=333 nodes=2144082] 5.1s
+n=24 5^19 7^4 9^1                 sp2=23 iso_classes=4 [RESULT n=24 labelled_solutions=36 nodes=170613] 0.4s
+n=24 5^19 6^1 7^1 8^3             sp2=21 iso_classes=12 [RESULT n=24 labelled_solutions=432 nodes=1477529] 3.5s
+n=24 5^19 7^3 8^2                 sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=475494] 1.2s
+n=24 5^20 6^3 14^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=76409] 0.2s
+n=24 5^20 6^2 7^1 13^1            sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=254669] 0.7s
+n=24 5^20 6^2 8^1 12^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=268741] 0.7s
+n=24 5^20 6^1 7^2 12^1            sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=269624] 0.7s
+n=24 5^20 6^2 9^1 11^1            sp2=22 iso_classes=2 [RESULT n=24 labelled_solutions=22 nodes=259940] 0.6s
+n=24 5^20 6^1 7^1 8^1 11^1        sp2=22 iso_classes=2 [RESULT n=24 labelled_solutions=44 nodes=555257] 1.5s
+n=24 5^20 7^3 11^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=88223] 0.2s
+n=24 5^20 6^2 10^2                sp2=22 iso_classes=7 [RESULT n=24 labelled_solutions=140 nodes=208846] 0.6s
+n=24 5^20 6^1 7^1 9^1 10^1        sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=465791] 1.2s
+n=24 5^20 6^1 8^2 10^1            sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=249068] 0.6s
+n=24 5^20 7^2 8^1 10^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=235304] 0.6s
+n=24 5^20 6^1 8^1 9^2             sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=367439] 0.8s
+n=24 5^20 7^2 9^2                 sp2=22 iso_classes=2 [RESULT n=24 labelled_solutions=36 nodes=171212] 0.4s
+n=24 5^20 7^1 8^2 9^1             sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=182822] 0.5s
+n=24 5^20 8^4                     sp2=20 iso_classes=2 [RESULT n=24 labelled_solutions=24 nodes=41084] 0.1s
+n=24 5^21 6^2 15^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=13790] 0.0s
+n=24 5^21 6^1 7^1 14^1            sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=32154] 0.1s
+n=24 5^21 6^1 8^1 13^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=35139] 0.1s
+n=24 5^21 7^2 13^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=18798] 0.1s
+n=24 5^21 6^1 9^1 12^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=34115] 0.1s
+n=24 5^21 7^1 8^1 12^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=42701] 0.1s
+n=24 5^21 6^1 10^1 11^1           sp2=22 iso_classes=1 [RESULT n=24 labelled_solutions=11 nodes=34389] 0.1s
+n=24 5^21 7^1 9^1 11^1            sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=41567] 0.1s
+n=24 5^21 8^2 11^1                sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=22920] 0.1s
+n=24 5^21 7^1 10^2                sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=33233] 0.1s
+n=24 5^21 8^1 9^1 10^1            sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=38384] 0.1s
+n=24 5^21 9^3                     sp2=21 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=14759] 0.0s
+n=24 5^22 6^1 16^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1474] 0.0s
+n=24 5^22 7^1 15^1                sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1722] 0.0s
+n=24 5^22 8^1 14^1                sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1760] 0.0s
+n=24 5^22 9^1 13^1                sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1792] 0.0s
+n=24 5^22 10^1 12^1               sp2=22 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=1739] 0.0s
+n=24 5^22 11^2                    sp2=22 iso_classes=1 [RESULT n=24 labelled_solutions=1 nodes=2028] 0.0s
+n=24 5^23 17^1                    sp2=23 iso_classes=0 [RESULT n=24 labelled_solutions=0 nodes=72] 0.0s
+TOTAL n=23 triangulations with min degree >=5: 2070
+TOTAL n=24 triangulations with min degree >=5: 7290

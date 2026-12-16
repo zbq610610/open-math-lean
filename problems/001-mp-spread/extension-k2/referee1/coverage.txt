@@ -1,0 +1,40 @@
+witnesses: [(12, 12), (14, 14), (15, 15), (16, 16), (17, 17), (18, 16), (19, 18), (20, 18), (21, 18), (22, 20), (23, 20), (25, 21), (28, 23), (31, 25)]
+bases (n, sp2): [(24, 20), (26, 22), (27, 22), (29, 24), (34, 27), (37, 29)]
+uncovered n in [12,5000] (n != 13): []
+12 12 witness_n12
+14 14 witness_n14
+15 15 witness_n15
+16 16 witness_n16
+17 17 witness_n17
+18 16 witness_n18
+19 18 witness_n19
+20 18 witness_n20
+21 18 witness_n21
+22 20 witness_n22
+23 20 witness_n23
+24 20 base_n24+6t
+25 21 witness_n25
+26 22 base_n26+6t
+27 22 base_n27+6t
+28 23 witness_n28
+29 24 base_n29+6t
+30 24 base_n24+6t
+31 25 witness_n31
+32 26 base_n26+6t
+33 26 base_n27+6t
+34 27 base_n34+6t
+35 28 base_n29+6t
+36 28 base_n24+6t
+37 29 base_n37+6t
+38 30 base_n26+6t
+39 30 base_n27+6t
+40 31 base_n34+6t
+41 32 base_n29+6t
+42 32 base_n24+6t
+43 33 base_n37+6t
+44 34 base_n26+6t
+45 34 base_n27+6t
+46 35 base_n34+6t
+47 36 base_n29+6t
+48 36 base_n24+6t
+49 37 base_n37+6t
