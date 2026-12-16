@@ -1,0 +1,27 @@
+# Conjecture A check: all degree sequences with every degree = 1 (mod 4), min degree 5, order n.
+# Second program: vgen_ng = ../extension-k2/referee1/vgen.c compiled with -O2 -DNOGENUS (no planarity pruning).
+# First program (tri_seq) results for n=32 from mod4enum.py are listed after.
+# n   sequence            vgen_ng result
+16 5:15 9:1           labelled_solutions=0 nodes=12
+20 5:18 9:2           labelled_solutions=1 nodes=737
+20 5:19 13:1          labelled_solutions=0 nodes=34
+24 5:21 9:3           labelled_solutions=0 nodes=15039
+24 5:22 9:1 13:1      labelled_solutions=0 nodes=1792
+24 5:23 17:1          labelled_solutions=0 nodes=72
+28 5:24 9:4           labelled_solutions=39 nodes=204880
+28 5:26 13:2          labelled_solutions=1 nodes=6513
+28 5:27 21:1          labelled_solutions=0 nodes=126
+28 5:26 9:1 17:1      labelled_solutions=0 nodes=3507
+28 5:25 9:2 13:1      labelled_solutions=0 nodes=103280
+32 5:27 9:5           labelled_solutions=0 nodes=2817497
+32 5:28 9:3 13:1      labelled_solutions=0 nodes=2656942
+32 5:29 9:1 13:2      labelled_solutions=0 nodes=534287
+32 5:29 9:2 17:1      labelled_solutions=0 nodes=323929
+32 5:30 13:1 17:1     labelled_solutions=0 nodes=17742
+32 5:30 9:1 21:1      labelled_solutions=0 nodes=6171
+# tri_seq (first program), n=32:
+32 5:30 13:1 17:1     labelled_solutions=0
+32 5:30 9:1 21:1      labelled_solutions=0
+32 5:29 9:1 13:2      labelled_solutions=0
+32 5:29 9:2 17:1      labelled_solutions=0
+32 5:27 9:5           labelled_solutions=0 (data/exhaust_n32.txt)
