@@ -1,0 +1,22 @@
+12 T 12 mine ['5:12'] | small_k2.txt same
+13 T 13 mine ['5:12 6:1'] | small_k2.txt same
+14 T 14 mine ['5:12 6:2', '5:13 7:1'] | small_k2.txt same
+15 T 14 mine ['5:14 8:1'] | small_k2.txt same
+16 T 15 mine ['5:14 6:1 8:1', '5:15 9:1'] | small_k2.txt same
+17 T 16 mine ['5:14 6:2 8:1', '5:15 6:1 9:1', '5:15 7:1 8:1', '5:16 10:1'] | small_k2.txt same
+18 T 16 mine ['5:16 8:2'] | small_k2.txt same
+19 T 17 mine ['5:16 6:1 8:2', '5:17 8:1 9:1'] | small_k2.txt same
+20 T 18 mine ['5:16 6:2 8:2', '5:17 6:1 8:1 9:1', '5:17 7:1 8:2', '5:18 8:1 10:1', '5:18 9:2'] | small_k2.txt same
+21 T 18 mine ['5:18 8:3'] | small_k2.txt same
+22 T 19 mine ['5:18 6:1 8:3', '5:19 8:2 9:1'] | small_k2.txt same
+23 T 20 mine ['5:18 6:2 8:3', '5:19 6:1 8:2 9:1', '5:19 7:1 8:3', '5:20 8:1 9:2', '5:20 8:2 10:1'] | small_k2.txt same
+24 T 20 mine ['5:20 8:4'] | small_k2.txt not run
+25 T 21 mine ['5:20 6:1 8:4', '5:21 8:3 9:1'] | small_k2.txt same
+26 T 22 mine ['5:20 6:2 8:4', '5:21 6:1 8:3 9:1', '5:21 7:1 8:4', '5:22 8:2 9:2', '5:22 8:3 10:1'] | small_k2.txt not run
+base_n24.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+base_n26.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+base_n27.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+base_n29.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+base_n34.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+base_n37.json faces meeting both R0 and R2: 0 (includes band faces? R0 and R2 never share a band face)
+uncovered n in [12,20000]: []

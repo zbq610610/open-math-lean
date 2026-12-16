@@ -1,0 +1,22 @@
+patterns 6
+5^12 none
+5^12 6^2 none
+5^12 6^3 none
+5^12 6^4 none
+5^12 6^5 none
+5^16 8^2 none
+5^14 6^4 8^1 none
+5^16 6^2 8^2 none
+5^18 8^3 none
+5^16 6^4 8^2 none
+5^18 6^2 8^3 none
+5^21 8^3 9^1 none
+5^23 8^4 9^1 none
+5^25 8^5 9^1 none
+5^20 8^4 none
+5^20 6^2 8^4 none
+5^22 8^5 none
+5^22 6^2 8^5 none
+5^27 8^6 9^1 none
+5^29 8^7 9^1 none
+graphs 20

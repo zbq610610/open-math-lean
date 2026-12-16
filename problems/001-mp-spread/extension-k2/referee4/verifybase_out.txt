@@ -1,0 +1,12 @@
+data/base_n24.json stored rings [[14, 21, 17, 8, 7, 6], [20, 10, 1, 0, 5, 13], [9, 2, 3, 4, 12, 11]] P6 bands present and G_t ok for t<=30
+data/base_n26.json stored rings [[10, 20, 15, 6, 7, 8], [18, 14, 5, 0, 1, 9], [13, 4, 3, 2, 11, 12]] P6 bands present and G_t ok for t<=30
+data/base_n27.json stored rings [[6, 5, 4, 12, 13, 14], [0, 3, 11, 20, 15, 7], [2, 9, 10, 16, 8, 1]] P6 bands present and G_t ok for t<=30
+data/base_n29.json stored rings [[25, 27, 26, 21, 23, 22], [19, 24, 10, 8, 20, 18], [12, 1, 0, 7, 6, 11]] P6 bands present and G_t ok for t<=30
+data/base_n34.json stored rings [[5, 4, 3, 7, 2, 1], [9, 8, 12, 6, 0, 10], [13, 17, 16, 11, 15, 14]] P6 bands present and G_t ok for t<=30
+data/base_n37.json stored rings [[3, 4, 5, 0, 1, 2], [9, 10, 11, 6, 7, 8], [15, 16, 17, 12, 13, 14]] P6 bands present and G_t ok for t<=30
+bad 0
+
+real	0m0.571s
+user	0m0.548s
+sys	0m0.002s
+exit 0

@@ -1,0 +1,11 @@
+n 15 5^12 6^3 start 6 labelled 3 classes 1 nodes 2009
+n 18 5^16 8^2 start 8 labelled 1 classes 1 nodes 1201
+n 20 5^18 9^2 start 9 labelled 1 classes 1 nodes 2332
+n 21 5^18 8^3 start 8 labelled 4 classes 1 nodes 11182
+n 22 5^16 6^4 8^2 start 8 labelled 588 classes 29 nodes 2118749
+n 23 5^18 6^2 8^3 start 8 labelled 220 classes 9 nodes 1200719
+n 23 5^19 6^1 8^2 9^1 start 9 labelled 9 classes 1 nodes 268565
+n 23 5^19 7^1 8^3 start 8 labelled 0 classes 0 nodes 188690
+n 23 5^20 8^1 9^2 start 9 labelled 0 classes 0 nodes 45170
+n 23 5^20 8^2 10^1 start 10 labelled 0 classes 0 nodes 27235
+n 24 5^20 8^4 start 8 labelled 24 classes 2 nodes 76659

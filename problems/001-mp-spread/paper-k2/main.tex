@@ -34,9 +34,9 @@ all of degree $5$ or $8$; such triangulations with $p_8$ vertices of degree $8$ 
 The upper bounds come from explicit graphs for $n\le 23$ and $n\in\{25,28,31\}$, and for all other $n\ge24$ from
 periodic tubes with rings of length $6$, inserted into six base graphs found by computer, using an insertion lemma
 for bands between cycles. The
-lower bounds for the five exceptional orders come from exhaustive computer searches carried out with two
-separately written programs based on different methods, validated against the known numbers of
-triangulations with minimum degree $5$ for $n\le20$ and $n\le24$, respectively.
+lower bounds for the five exceptional orders come from exhaustive computer searches carried out with three
+separately written programs based on different methods, each validated against the known numbers of
+triangulations with minimum degree $5$ for small orders.
 \end{abstract}
 
 \maketitle
@@ -49,7 +49,7 @@ triangulation of the sphere; it is $3$-connected, has $3n-6$ edges, and so
 \sum_{v}(6-\deg v)=12 .
 \end{equation}
 Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of
-vertices whose degrees lie in an integer interval $[d,d+k]$, so that $\spr(G,2)=\max_d(n_d+n_{d+1}+n_{d+2})$, and
+vertices whose degrees lie in an integer interval $[d,d+k]$ (the \emph{$k$-spread} of $G$), so that $\spr(G,2)=\max_d(n_d+n_{d+1}+n_{d+2})$, and
 let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over maximal planar graphs of order $n$ and minimum degree
 $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb \cite[Problem~2]{CLZ2019} asked for these values for
 $\delta\in\{3,4,5\}$. For $\delta=5$ and $k\ge1$, Caro, \v{S}krekovski and Zarb \cite[Theorem~12(i)]{CSZ2026planar}
@@ -73,8 +73,16 @@ The dual of a $\{5,8\}$-triangulation is a cubic polyhedral graph whose faces ar
 $(\{5,8\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}. They studied
 $(\{a,b\},k)$-spheres with $p_b\le3$ faces of size $b$; their spheres need not be $3$-connected. Their Theorem~1
 says that there is none with $p_b=1$, which gives a computer-free proof of the case $p_8=1$ of
-Corollary~\ref{cor:58} below and of the exclusion of $5^{14}8^1$ in Proposition~\ref{prop:exhaust}; their
-Theorems~2 and~3 treat $p_b=2$ and $p_b=3$. We have not found the case $p_8\ge4$ in the literature.
+Corollary~\ref{cor:58} below and of the exclusion of $5^{14}8^1$ in Proposition~\ref{prop:exhaust}; the case
+$p_8=1$ also follows from the nonexistence of $1$-nearly Platonic graphs \cite{KFK2018,KFK2018corr,KM2019}. By
+their Theorem~2, a sphere with $p_b=2$ is the snub $b$-gonal prism unless $b/a$ is an integer; as $8/5$ is not an
+integer, for $p_8=2$ only the snub octagonal prism remains, consistent with our finding that the degree
+sequence $5^{16}8^2$ has exactly one realization up to isomorphism. For $p_b=3$ their list of spheres
+(\cite[Fig.~7]{DDS2011}) contains a $3$-connected $(\{5,8\},3)$-sphere with three octagons, consistent with our
+witness of order $21$; the congruence condition for $a=5$ in the printed statement of their Theorem~3 appears to
+need correcting, and we use only our own witness. The new part of Corollary~\ref{cor:58} is the case $p_8\ge4$. We
+did not find it in \cite{DDS2011}, which stops at $p_b=3$, or in Eberhard-type results such as \cite{DGMS2009},
+which concern pentagons and heptagons.
 
 \begin{corollary}\label{cor:58}
 A $\{5,8\}$-triangulation with $p_8$ vertices of degree $8$ exists if and only if $p_8\ne1$.
@@ -82,8 +90,10 @@ A $\{5,8\}$-triangulation with $p_8$ vertices of degree $8$ exists if and only i
 
 Section~\ref{sec:lower} gives the lower bound and reduces equality to the existence of graphs with restricted
 degrees. Section~\ref{sec:tubes} proves an insertion lemma for periodic tubes, which turns finitely many base
-graphs into infinite families. Section~\ref{sec:computer} lists the base graphs and small graphs and describes
-the exhaustive searches that give the exceptional values.
+graphs into infinite families. Section~\ref{sec:computer} gives the degree sequences of the base graphs and the
+small graphs (their face lists are in the repository), describes how they were checked, and describes the
+exhaustive searches that give the exceptional values. Section~\ref{sec:proofs} proves the theorem and the
+corollary, and Section~\ref{sec:discussion} discusses other values of $k$.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -282,7 +292,7 @@ $n$ & degrees & $\spr(G,2)$ & $T(n)$ & $n$ & degrees & $\spr(G,2)$ & $T(n)$\\
 The graph of order $12$ is the icosahedron. All witnesses were found with the first search program described
 below, run on the listed degree sequence (each file records how in its field \texttt{found\_by}). For the base
 graphs of orders $24,26,27,29$ the program \texttt{findtube.py} went through the solutions of that sequence and,
-for each, through the $66$ band patterns of length $6$ with values $\lambda_P$ four $5$'s and two $8$'s in which the
+for each, through the $66$ band patterns of length $6$ whose $\lambda_P$-values are four $5$'s and two $8$'s and in which the
 two rings are traversed in the same cyclic direction (with both directions allowed there are $96$); it stopped at
 the first solution containing a tube, which in each case was a $P_6$-tube. For orders $34$ and $37$ the search was
 started, for these $66$ patterns in turn and with a time limit per pattern, from the $24$ triangles of
@@ -297,15 +307,19 @@ the minimum degree and $\spr(G,2)$. For each base graph, \texttt{verifybase.py} 
 the bands of $P_6$ exactly as printed above, builds $G_t$ for $t\le30$ by the construction of Section~\ref{sec:tubes},
 and checks each $G_t$ in the same way, including its degree multiset and $\spr(G_t,2)=T(|V(G_t)|)$; the output is in
 \path{data/RUNS.md}. The AI checkers C1, C2 and C3 described at the end of the paper repeated these checks with their
-own code ($G_t$ for $t\le20$, $12$ and $15$ respectively).
+own code ($G_t$ for $t\le20$, $12$ and $15$ respectively), and C4 re-ran both scripts on the final files. That the
+witnesses and the families together cover every order $n\ge12$, $n\ne13$, is the residue argument in the proof of
+Theorem~\ref{thm:main}; it was also checked numerically, by C1 for $n\le5000$ and by C4 for $n\le20000$.
 
 \begin{proposition}[computer-assisted]\label{prop:exhaust}
 For $n\in X$ there is no maximal planar graph of order $n$ with minimum degree $5$ and $\spr(G,2)\le T(n)$.
 \end{proposition}
 
-By \eqref{eq:euler}, the degree sequences with minimum degree $5$, $n$ vertices and $\max_d(n_d+n_{d+1}+n_{d+2})\le
-T(n)$ for $n\in X$ are those of Table~\ref{tab:exc}; the proposition says that none of them is the degree sequence
-of a triangulation.
+For $n\in X$ the degree sequences with minimum degree $5$, $n$ vertices, degree sum $6n-12$ (by
+\eqref{eq:euler}) and $\max_d(n_d+n_{d+1}+n_{d+2})\le T(n)$ are those of Table~\ref{tab:exc}. This is a finite
+enumeration (\texttt{allseq\_k.py}, repeated independently by C1, C3 and C4); it can also be done by hand, since
+$n-N_8\le T(n)$ and the proof of Lemma~\ref{lem:lower} give $n_6+2n_7+\sum_{d\ge8}(d-8)n_d\le 3T(n)-2n-12\le2$.
+The proposition says that none of these sequences is the degree sequence of a triangulation.
 
 \begin{table}[htbp]
 \centering\small
@@ -328,14 +342,22 @@ starts from the full wheel of a vertex of largest degree, with fixed labels. At 
 vertices whose link is not yet closed, one with the most triangles (ties broken by larger current degree, then
 smallest label), takes the edge at it that lies in only one triangle and whose other end has the smallest label,
 and branches over all possible third vertices of the missing triangle: an existing vertex or a new one. It rejects
-a triangle when it would close the link of a vertex into a cycle that is not the whole current link, or at a
-degree below $5$ or a degree whose prescribed count is already used up; when for some $k$ more vertices would
-have current degree at least $k$ than the sequence has vertices of degree at least $k$; and when the number of
-faces or edges would exceed $2n-4$ or $3n-6$. It is the search of the companion paper
-(\path{extension-k1/independent/tri_seq.c}), where it was validated against the known numbers of triangulations
+a triangle that already exists; one that would put an edge into a third triangle or add a triangle at a vertex
+whose link is already closed; one that would close the link of a vertex into a cycle that is not the whole
+current link, or at a degree below $5$ or a degree whose prescribed count is already used up; one that would
+give a vertex a degree above the largest prescribed degree, or make more vertices have current degree at least
+$k$, for some $k$, than the sequence has vertices of degree at least $k$; and one that would make the number of
+faces or edges exceed $2n-4$ or $3n-6$. Each rejection rule states a property that every partial subcomplex of a
+triangulation with the prescribed degrees has, so no triangulation is cut off; and since the triangle at the
+chosen edge is always among the branches, every labelled triangulation that contains the start wheel is reached.
+Conversely, a completed complex has all links single cycles, and the face and edge counts give Euler
+characteristic $2$, so by Lemma~\ref{lem:char} it is a triangulation when it is connected (which holds since it
+grows from the wheel by gluing along edges). It is the search of the companion paper
+(\path{problems/001-mp-spread/extension-k1/independent/tri_seq.c}), where it was validated against the known numbers of triangulations
 with minimum degree $5$ for $n\le20$ \cite{BM2005,OEIS_A081621}; \texttt{tri\_init.c} is the same program with an
 optional prescribed start and an option to stop at the first solution. We ran it on every degree sequence with
-$\spr\le T(n)$ for $12\le n\le 23$ and $n=25$ (\texttt{allseq\_k.py}); the results are in \path{data/small_k2.txt}.
+$\spr\le T(n)$ for $12\le n\le 23$ and $n=25$ (\texttt{allseq\_k.py}); the results are in \path{data/small_k2.txt}
+(paths without a prefix are relative to the directory \path{problems/001-mp-spread/extension-k2}).
 
 \emph{Second program.} The AI checker C1 wrote \texttt{vgen.c} without access to the first program. It closes the whole
 rotation of one vertex per step: the state is a set of oriented triangles; it takes an incomplete vertex with the
@@ -343,15 +365,27 @@ fewest missing neighbours and branches over the cyclic order of the paths in its
 sequence of neighbours filling each gap (new vertices with degrees taken from the remaining multiset, or existing
 incomplete vertices). It reproduced the numbers $1,0,1,1,3,4,12,23,73,192,651,2070,7290$ of isomorphism classes of
 triangulations with minimum degree $5$ for $n=12,\dots,24$, which agree with \cite{BM2005,OEIS_A081621}, found the sequences of Table~\ref{tab:exc} unrealizable for every
-choice of the starting degree and also with one pruning rule switched off, and found triangulations with
-$\spr(G,2)=T(n)+1$ for every $n\in X$ and with $\spr(G,2)=T(n)$ for $n=12,14,18,20,21,23,\dots,26$.
+choice of the starting degree and also with its only non-local pruning rule (a test that the partial complex is
+planar) switched off, and found triangulations with
+$\spr(G,2)=T(n)+1$ for every $n\in X$ and with $\spr(G,2)=T(n)$ for $n=12,14,18,20,21,23,\dots,26$. Its other
+rules (no vertex gets more neighbours than its prescribed degree; a closed link is one cycle of the prescribed
+length) are necessary conditions, and since the true rotation of the chosen vertex is always among its branches,
+every triangulation is reached.
 
-\section{Proofs}
+\emph{Third program.} The AI checker C4 wrote \texttt{holefill.py} without using the other two programs. It starts
+from the closed wheel of a vertex, keeps the unfilled part of the sphere as a list of discs bounded by simple
+cycles, and at each step adds the triangle on one boundary edge, whose third vertex is a new vertex or another
+vertex of the same disc (then the disc splits in two). It reproduced the numbers $1,0,1,1,3,4,12,23,73,192$ for
+$n=12,\dots,21$ and agreed with the first program on the number of labelled solutions of seven realizable
+sequences, and it found none of the sequences of Table~\ref{tab:exc} for every choice of the starting degree
+(\path{referee4/}).
+
+\section{Proofs}\label{sec:proofs}
 
 \emph{Proof of Theorem~\ref{thm:main}.} The lower bound $\MP(n,5,2)\ge T(n)$ is Lemma~\ref{lem:lower}, and for
 $n\in X$ Proposition~\ref{prop:exhaust} improves it to $T(n)+1$. For the upper bound, Table~\ref{tab:wit} and
 Proposition~\ref{prop:witness} give a witness of minimum degree $5$ with $\spr(G,2)=T(n)+[n\in X]$ for every
-$n\le 23$, $n\ne13$, and for $n\in\{25,28,31\}$. Every other $n\ge24$ is $n_0+6t$ with $t\ge0$ and
+$12\le n\le 23$, $n\ne13$, and for $n\in\{25,28,31\}$. Every other $n\ge24$ is $n_0+6t$ with $t\ge0$ and
 $n_0\in\{24,26,27,29,34,37\}$ chosen by the residue of $n$ modulo $6$ (namely $n_0\equiv n\pmod 6$, where for
 $n\equiv1\pmod6$ we use $n_0=37$, which leaves only $n=25,31$, and for $n\equiv4\pmod 6$ we use $n_0=34$, which
 leaves only $n=28$). By Proposition~\ref{prop:witness} the base graph $G$ of order $n_0$ has minimum degree $5$,
@@ -370,13 +404,12 @@ $\{5,8\}$-triangulations; the inserted rings again have degrees $5$ and $8$.
 \section{How the results were checked}\label{sec:verification}
 
 Lemma~\ref{lem:lower} is elementary, and Lemmas~\ref{lem:char}, \ref{lem:ring} and~\ref{lem:insert} are proved
-in the text. The insertion was also carried out by computer for $t\le30$ (and by C1 for $t\le20$) on all
-six base graphs, and each resulting graph was confirmed to be a maximal planar graph of the predicted order with
-minimum degree $5$ and $\spr(G_t,2)=T(n)$. That the witnesses and the families together cover every order $n\ge12$, $n\ne13$, is the residue argument in
-the proof of Theorem~\ref{thm:main}; C1 also checked it numerically for $n\le5000$. The results have not yet been checked by a human, and no part of this paper
-is formally verified in Lean.
+in the text. The computer checks are described in Section~\ref{sec:computer}: the witnesses and the families
+$G_t$ were checked by our scripts and by the checkers C1--C4, and Proposition~\ref{prop:exhaust} rests on three
+separately written programs. The results have not yet been checked by a human, and no part of this paper is
+formally verified in Lean.
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
 For general $k\ge1$ the bound $(kn+12)/(k+1)$ of \cite{CSZ2026planar} is attained without rounding only if all
 degrees lie in $\{5,k+6\}$, which forces $n\equiv12\pmod{k+1}$, as the argument of Lemma~\ref{lem:lower} shows with the number of vertices of degree at
@@ -384,22 +417,23 @@ least $k+6$ in place of $N_8$. The inner ring of a tube has average degree $6$: 
 lies in exactly two triples (it corresponds to an interior vertex of the path that is the link of $a_i$), every
 triple contains two such pairs, so there are $2m$ pairs, $\sum_i u_P(i)=\sum_i d_P(i)=2m$ and $\sum_i\lambda_P(i)=6m$.
 A ring of length $k+1$ with degrees $5^k(k+6)^1$ has average degree $6$, so tubes with ring degrees $5$ and $k+6$
-are the natural tool. For $k=2$ the shortest candidates, rings of length $3$ with degrees $5,5,8$, do not occur (in
-either orientation) in any of our $20$ graphs, and we used rings of length $6$; the companion paper used rings of length $4$ and $8$ with degrees
+are the natural tool. For $k=2$ the shortest candidates are rings of length $3$ with degrees $5,5,8$; none of the $6$ band patterns of
+length $3$ with these values occurs as a tube in any of our $20$ graphs (\path{data/m3_tubes.txt}), and we used rings of length $6$; the companion paper used rings of length $4$ and $8$ with degrees
 $5$ and $7$. Determining $\MP(n,5,k)$ for $k\ge3$ remains open.
 
 \section*{Statement on the use of AI and computation}
 
 The research, the computer searches and the text were produced by an AI system (Claude, Anthropic) working in a
-public repository. Two further AI instances were given the task of finding errors. Before this paper was
+public repository. Four further AI instances, C1--C4, were given the task of finding errors. Before this paper was
 written, C1 wrote its own exhaustive generator (\texttt{vgen.c}) and checkers without access to the first program,
 re-derived the lower bound, and checked all data files and families (\path{extension-k2/referee1}); it found no
-mathematical error. C2 and C3 reviewed the first draft and the first revision of this paper and re-ran the checks
-with their own scripts (\path{extension-k2/referee2}, \path{referee3}); neither found a mathematical error, but
-they found false statements about the computations, a false remark in the Discussion and an incorrect example,
-which have been corrected. No human has
-checked the results. An independent recount with the program \texttt{plantri} of Brinkmann and McKay and checks of
-some bibliographic details remain to be done.
+mathematical error. C2, C3 and C4 reviewed the first draft, the first revision and the second revision of this
+paper, respectively, and re-ran the checks with their own scripts (\path{extension-k2/referee2},
+\path{extension-k2/referee3}, \path{extension-k2/referee4}); C4 also wrote the third program. None of them found
+a mathematical error, but they found false statements about the computations, a false remark in the Discussion,
+an incorrect example and gaps in the description of the programs and the literature, which have been corrected.
+No human has checked the results. An independent recount with the program \texttt{plantri} \cite{BM2007} and
+checks of some bibliographic details remain to be done.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

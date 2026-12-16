@@ -1,0 +1,14 @@
+m 6 patterns (definition) 5472 {'same': 2736, 'opposite': 2736}
+with lambda multiset [5, 5, 5, 5, 8, 8] : 96 {'same': 66, 'opposite': 30}
+bandpatterns.py gives 66 ; equal to the same-direction set: True
+P6 (as printed) satisfies the definition: True ((8, 5, 5, 8, 5, 5), 'same')
+
+real	0m6.685s
+user	0m6.554s
+sys	0m0.060s
+m 3 patterns (definition) 42 {'same': 21, 'opposite': 21}
+with lambda multiset [5, 5, 8] : 6 {'same': 6}
+bandpatterns.py gives 6 ; equal to the same-direction set: True
+m 4 patterns (definition) 248 {'same': 124, 'opposite': 124}
+with lambda multiset [5, 5, 7, 7] : 48 {'same': 24, 'opposite': 24}
+bandpatterns.py gives 24 ; equal to the same-direction set: True

@@ -1,0 +1,14 @@
+n 12 sequences 1 iso classes 1
+n 13 sequences 1 iso classes 0
+n 14 sequences 2 iso classes 1
+n 15 sequences 3 iso classes 1
+n 16 sequences 5 iso classes 3
+n 17 sequences 7 iso classes 4
+n 18 sequences 11 iso classes 12
+n 19 sequences 15 iso classes 23
+n 20 sequences 22 iso classes 73
+
+real	0m44.491s
+user	0m43.959s
+sys	0m0.008s
+(n=21: 30 sequences, 192 iso classes, run separately, 2m51s)

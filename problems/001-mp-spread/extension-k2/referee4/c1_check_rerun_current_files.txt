@@ -1,0 +1,39 @@
+base_n24.json: n=24 faces=44 sphere triangulation OK, degrees 5^20 8^4 (file: 5^20 8^4), min deg 5, sp2=20, T(n)=20, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 24..144
+  cap faces meeting both R0 and R2: 0
+base_n26.json: n=26 faces=48 sphere triangulation OK, degrees 5^20 6^2 8^4 (file: 5^20 6^2 8^4), min deg 5, sp2=22, T(n)=22, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 26..146
+  cap faces meeting both R0 and R2: 0
+base_n27.json: n=27 faces=50 sphere triangulation OK, degrees 5^22 8^5 (file: 5^22 8^5), min deg 5, sp2=22, T(n)=22, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 27..147
+  cap faces meeting both R0 and R2: 0
+base_n29.json: n=29 faces=54 sphere triangulation OK, degrees 5^22 6^2 8^5 (file: 5^22 6^2 8^5), min deg 5, sp2=24, T(n)=24, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 29..149
+  cap faces meeting both R0 and R2: 0
+base_n34.json: n=34 faces=64 sphere triangulation OK, degrees 5^27 8^6 9^1 (file: 5^27 8^6 9^1), min deg 5, sp2=27, T(n)=27, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 34..154
+  cap faces meeting both R0 and R2: 0
+base_n37.json: n=37 faces=70 sphere triangulation OK, degrees 5^29 8^7 9^1 (file: 5^29 8^7 9^1), min deg 5, sp2=29, T(n)=29, sp2-T=0
+  pattern valid, m=6, 12 triples, lambda=[8, 5, 5, 8, 5, 5] (file says [8, 5, 5, 8, 5, 5])
+  G_t for t=0..20: all sphere triangulations, min deg 5, degree multiset = base + t*lambda, sp2(G_t)=T(n+6t); orders 37..157
+  cap faces meeting both R0 and R2: 0
+witness_n12.json: n=12 faces=20 sphere triangulation OK, degrees 5^12 (file: 5^12), min deg 5, sp2=12, T(n)=12, sp2-T=0
+witness_n14.json: n=14 faces=24 sphere triangulation OK, degrees 5^12 6^2 (file: 5^12 6^2), min deg 5, sp2=14, T(n)=14, sp2-T=0
+witness_n15.json: n=15 faces=26 sphere triangulation OK, degrees 5^12 6^3 (file: 5^12 6^3), min deg 5, sp2=15, T(n)=14, sp2-T=1
+witness_n16.json: n=16 faces=28 sphere triangulation OK, degrees 5^12 6^4 (file: 5^12 6^4), min deg 5, sp2=16, T(n)=15, sp2-T=1
+witness_n17.json: n=17 faces=30 sphere triangulation OK, degrees 5^12 6^5 (file: 5^12 6^5), min deg 5, sp2=17, T(n)=16, sp2-T=1
+witness_n18.json: n=18 faces=32 sphere triangulation OK, degrees 5^16 8^2 (file: 5^16 8^2), min deg 5, sp2=16, T(n)=16, sp2-T=0
+witness_n19.json: n=19 faces=34 sphere triangulation OK, degrees 5^14 6^4 8^1 (file: 5^14 6^4 8^1), min deg 5, sp2=18, T(n)=17, sp2-T=1
+witness_n20.json: n=20 faces=36 sphere triangulation OK, degrees 5^16 6^2 8^2 (file: 5^16 6^2 8^2), min deg 5, sp2=18, T(n)=18, sp2-T=0
+witness_n21.json: n=21 faces=38 sphere triangulation OK, degrees 5^18 8^3 (file: 5^18 8^3), min deg 5, sp2=18, T(n)=18, sp2-T=0
+witness_n22.json: n=22 faces=40 sphere triangulation OK, degrees 5^16 6^4 8^2 (file: 5^16 6^4 8^2), min deg 5, sp2=20, T(n)=19, sp2-T=1
+witness_n23.json: n=23 faces=42 sphere triangulation OK, degrees 5^18 6^2 8^3 (file: 5^18 6^2 8^3), min deg 5, sp2=20, T(n)=20, sp2-T=0
+witness_n25.json: n=25 faces=46 sphere triangulation OK, degrees 5^21 8^3 9^1 (file: 5^21 8^3 9^1), min deg 5, sp2=21, T(n)=21, sp2-T=0
+witness_n28.json: n=28 faces=52 sphere triangulation OK, degrees 5^23 8^4 9^1 (file: 5^23 8^4 9^1), min deg 5, sp2=23, T(n)=23, sp2-T=0
+witness_n31.json: n=31 faces=58 sphere triangulation OK, degrees 5^25 8^5 9^1 (file: 5^25 8^5 9^1), min deg 5, sp2=25, T(n)=25, sp2-T=0
+ALL OK

@@ -1,0 +1,19 @@
+witness_n12.json ['12', '5:12'] identical face list
+witness_n14.json ['14', '5:12', '6:2'] identical face list
+witness_n15.json ['15', '5:12', '6:3'] identical face list
+witness_n16.json ['16', '5:12', '6:4'] identical face list
+witness_n17.json ['17', '5:12', '6:5'] identical face list
+witness_n18.json ['18', '5:16', '8:2'] identical face list
+witness_n19.json ['19', '5:14', '6:4', '8:1'] identical face list
+witness_n20.json ['20', '5:16', '6:2', '8:2'] identical face list
+witness_n21.json ['21', '5:18', '8:3'] identical face list
+witness_n22.json ['22', '5:16', '6:4', '8:2'] identical face list
+witness_n23.json ['23', '5:18', '6:2', '8:3'] identical face list
+witness_n25.json ['25', '5:21', '8:3', '9:1'] identical face list
+witness_n28.json ['28', '5:23', '8:4', '9:1'] identical face list
+witness_n31.json ['31', '5:25', '8:5', '9:1'] timeout 300s
+n31 first solution of tri_init 31 5:25 8:5 9:1 after 5m40s: identical face list
+
+real	5m39.548s
+user	5m38.009s
+sys	0m0.010s

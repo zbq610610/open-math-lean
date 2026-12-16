@@ -1,0 +1,30 @@
+n 15 5^14 8^1 start 5 labelled 0 classes 0 nodes 282
+n 15 5^14 8^1 start 8 labelled 0 classes 0 nodes 49
+n 16 5^14 6^1 8^1 start 5 labelled 0 classes 0 nodes 2838
+n 16 5^14 6^1 8^1 start 6 labelled 0 classes 0 nodes 489
+n 16 5^14 6^1 8^1 start 8 labelled 0 classes 0 nodes 692
+n 16 5^15 9^1 start 5 labelled 0 classes 0 nodes 328
+n 16 5^15 9^1 start 9 labelled 0 classes 0 nodes 64
+n 17 5^14 6^2 8^1 start 5 labelled 0 classes 0 nodes 16213
+n 17 5^14 6^2 8^1 start 6 labelled 0 classes 0 nodes 5528
+n 17 5^14 6^2 8^1 start 8 labelled 0 classes 0 nodes 4881
+n 17 5^15 6^1 9^1 start 5 labelled 0 classes 0 nodes 3271
+n 17 5^15 6^1 9^1 start 6 labelled 0 classes 0 nodes 605
+n 17 5^15 6^1 9^1 start 9 labelled 0 classes 0 nodes 973
+n 17 5^15 7^1 8^1 start 5 labelled 0 classes 0 nodes 3301
+n 17 5^15 7^1 8^1 start 7 labelled 0 classes 0 nodes 792
+n 17 5^15 7^1 8^1 start 8 labelled 0 classes 0 nodes 901
+n 17 5^16 10^1 start 5 labelled 0 classes 0 nodes 384
+n 17 5^16 10^1 start 10 labelled 0 classes 0 nodes 81
+n 19 5^16 6^1 8^2 start 5 labelled 0 classes 0 nodes 23535
+n 19 5^16 6^1 8^2 start 6 labelled 0 classes 0 nodes 3765
+n 19 5^16 6^1 8^2 start 8 labelled 0 classes 0 nodes 16150
+n 19 5^17 8^1 9^1 start 5 labelled 0 classes 0 nodes 4342
+n 19 5^17 8^1 9^1 start 8 labelled 0 classes 0 nodes 1584
+n 19 5^17 8^1 9^1 start 9 labelled 0 classes 0 nodes 1677
+n 22 5^18 6^1 8^3 start 5 labelled 0 classes 0 nodes 195944
+n 22 5^18 6^1 8^3 start 6 labelled 0 classes 0 nodes 23403
+n 22 5^18 6^1 8^3 start 8 labelled 0 classes 0 nodes 157917
+n 22 5^19 8^2 9^1 start 5 labelled 0 classes 0 nodes 43649
+n 22 5^19 8^2 9^1 start 8 labelled 0 classes 0 nodes 27799
+n 22 5^19 8^2 9^1 start 9 labelled 0 classes 0 nodes 17822
