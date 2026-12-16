@@ -1,6 +1,6 @@
 """k=3: check single witness files data/witness3_n*.json ({"seq","faces"}): the faces form a triangulation of the
 sphere (charcheck from findtube.py: every edge in exactly two faces, every vertex link one cycle, Euler, connected),
-the degree multiset equals "seq", minimum degree >= 5, and sp_3 = ceil((3n+12)/4).  Exits nonzero on failure.
+the degree multiset equals "seq", minimum degree >= 5, and sp_3 = ceil((3n+12)/4) + excess (field "excess", default 0).  Exits nonzero on failure.
 Usage: python3 checkwit3.py data/witness3_n*.json"""
 import sys, json
 from collections import Counter
@@ -17,7 +17,7 @@ for fn in files:
     seq=' '.join(f'{k}^{c[k]}' for k in sorted(c))
     sp3=max(sum(c.get(d+j,0) for j in range(4)) for d in range(3,max(c)+1))
     T3=-(-(3*n+12)//4)
-    good = ok and seq==d['seq'] and min(c)>=5 and sp3==T3
+    good = ok and seq==d['seq'] and min(c)>=5 and sp3==T3+d.get('excess',0)
     bad+= not good
-    print(fn,'n',n,seq,'sp3',sp3,'T3',T3,'ok' if good else 'BAD')
+    print(fn,'n',n,seq,'sp3',sp3,'T3',T3,'excess',d.get('excess',0),'ok' if good else 'BAD')
 print('files',len(files),'bad',bad); sys.exit(1 if bad else 0)

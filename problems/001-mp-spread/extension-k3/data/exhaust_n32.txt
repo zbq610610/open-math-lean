@@ -1,0 +1,5 @@
+# k=3, n=32: T3 = 27, slack 4*T3-3n-12 = 0, so sp3 <= T3 would need the {5,9}-triangulation 5^27 9^5.
+# Exhaustive search with the k=1 program tri_seq (extension-k1/independent/tri_seq.c), run 2026-12-16, ~45 min:
+$ ./tri_seq 32 5:27 9:5
+N=32 HI=9 NHI=0 nodes=5292506955 labelled_solutions=0
+# => no triangulation with degree sequence 5^27 9^5; MP(32,5,3) >= 28 (given the window lemma).
