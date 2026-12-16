@@ -62,7 +62,7 @@ def attempt():
     for (x,y) in nxt: A[x].add(y)
     deg=[len(a) for a in A]
     edges=[(x,y) for (x,y) in nxt if x<y and frozenset((x,y,nxt[(x,y)])) not in fixedset and frozenset((x,y,nxt[(y,x)])) not in fixedset]
-    E=sum(cost(g) for g in deg); goal=4*(-(-(3*n+12)//4))-3*n-12; T=2.0
+    E=sum(cost(g) for g in deg); goal=4*(-(-(3*n+12)//4))-3*n-12+int(os.environ.get("EXTRA","0")); T=2.0
     for step in range(MAXS):
         if E<=goal and min(deg)>=5: return n,nxt
         if step%10000==0: T=max(0.05,T*0.9)

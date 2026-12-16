@@ -8,3 +8,6 @@ data/base3_n58.json n0 58 seq 5^46 6^1 9^10 10^1 tube ok, G_t ok for t<=30
 data/base3_n59.json n0 59 seq 5^45 6^3 9^11 tube ok, G_t ok for t<=30
 data/base3_n61.json n0 61 seq 5^48 6^1 9^12 tube ok, G_t ok for t<=30
 bad 0
+data/base3x_n48.json n0 48 seq 5^36 6^4 9^8 excess 1, tube ok, G_t ok for t<=30
+data/base3x_n49.json n0 49 seq 5^37 6^3 7^1 9^8 excess 1, tube ok, G_t ok for t<=30
+bad 0
