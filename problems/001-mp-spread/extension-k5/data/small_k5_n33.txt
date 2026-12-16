@@ -1,0 +1,11 @@
+== n 33 T5 30
+30 5:27 6:3 11:3 labelled_solutions= 0
+30 5:29 8:1 11:3 labelled_solutions= 0
+30 5:28 6:1 7:1 11:3 labelled_solutions= 0
+30 5:30 12:3 labelled_solutions= 0
+30 5:29 6:1 11:1 12:2 labelled_solutions= 0
+30 5:28 6:2 11:2 12:1 labelled_solutions= 0
+30 5:29 7:1 11:2 12:1 labelled_solutions= 0
+30 5:30 11:1 12:1 13:1 labelled_solutions= 0
+30 5:29 6:1 11:2 13:1 labelled_solutions= 0
+30 5:30 11:2 14:1 labelled_solutions= 0
