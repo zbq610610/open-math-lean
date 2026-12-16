@@ -2,14 +2,18 @@
 with simulated annealing.  Start: random stacked triangulation on n vertices.  A flip of edge xy (faces xyz, xyw)
 replaces it by zw when z,w are not adjacent and deg x, deg y >= 4.  Energy = sum over vertices of the distance of
 its degree to the target set (degrees < 5 cost extra).  Prints each solution as "seq | faces" (tri_seq format).
+Env N6=k: also require exactly k vertices of degree 6 (target set should contain 6).
 Usage: python3 anneal.py n SEED NSOL [targets e.g. 5,9] [maxsteps]"""
-import sys, random, math
+import sys, os, random, math
 from collections import Counter
 n=int(sys.argv[1]); seed=int(sys.argv[2]); NSOL=int(sys.argv[3])
 TG=sorted(map(int,sys.argv[4].split(','))) if len(sys.argv)>4 else [5,9]
 MAXS=int(sys.argv[5]) if len(sys.argv)>5 else 2000000
 rng=random.Random(seed)
+SLACKMODE=(TG==[0])   # '0': k=3 slack mode, cost d-5 (d<=8) / d-9 (d>=9); success when total <= 4*T3-3n-12
+GOAL=(4*(-(-(3*n+12)//4))-3*n-12) if SLACKMODE else 0
 def cost(d):
+    if SLACKMODE: return (d-5 if d<=8 else d-9)+(10*(5-d) if d<5 else 0)
     c=min(abs(d-t) for t in TG)
     return c+ (3*(5-d) if d<5 else 0)
 def build():
@@ -30,17 +34,21 @@ def run():
     for (x,y) in nxt: adj[x].add(y)
     deg=[len(a) for a in adj]
     E=sum(cost(d) for d in deg)
+    N6=int(os.environ['N6']) if os.environ.get('N6') else None   # optional: require exactly N6 vertices of degree 6
+    def pen(c6): return 0 if N6 is None else 2*abs(c6-N6)
+    c6=deg.count(6); E+=pen(c6)
     edges=[(x,y) for (x,y) in nxt if x<y]
     T=2.0
     for step in range(MAXS):
-        if E==0: return nxt,deg
+        if E<=GOAL+pen(c6)-pen(c6) and min(deg)>=5 and pen(c6)==0: return nxt,deg
         if step%20000==0: T=max(0.05,T*0.9)
         x,y=edges[rng.randrange(len(edges))]
         z=nxt[(x,y)]; w=nxt[(y,x)]
         if z==w or w in adj[z] or deg[x]<=3 or deg[y]<=3: continue
         old=cost(deg[x])+cost(deg[y])+cost(deg[z])+cost(deg[w])
         new=cost(deg[x]-1)+cost(deg[y]-1)+cost(deg[z]+1)+cost(deg[w]+1)
-        dE=new-old
+        nc6=c6-sum(deg[v]==6 for v in (x,y,z,w))+(deg[x]==7)+(deg[y]==7)+(deg[z]==5)+(deg[w]==5)
+        dE=new-old+pen(nc6)-pen(c6)
         if dE>0 and rng.random()>math.exp(-dE/T): continue
         # faces (x,y,z),(y,x,w) -> (z,w,y)?? orientation: (x,y,z) and (y,x,w) become (w,z,x)... do it carefully
         # ccw faces xyz and yxw. New faces: z,x,w (ccw) and w,y,z (ccw).
@@ -49,7 +57,7 @@ def run():
         nxt[(w,y)]=z; nxt[(y,z)]=w; nxt[(z,w)]=y
         adj[x].discard(y); adj[y].discard(x); adj[z].add(w); adj[w].add(z)
         deg[x]-=1; deg[y]-=1; deg[z]+=1; deg[w]+=1
-        E+=dE
+        E+=dE; c6=nc6
         i=edges.index((x,y)) if (x,y) in edges else edges.index((y,x))
         edges[i]=(min(z,w),max(z,w))
     return None,None
