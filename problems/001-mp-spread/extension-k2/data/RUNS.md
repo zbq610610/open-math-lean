@@ -1,4 +1,6 @@
-# Runs (2026-12-16)
+# Runs (2026-12-16, rerun after review C3)
+
+The base files were last rewritten on 2026-12-16 only to add the field `found_by`; faces and rings are unchanged.
 
 ## python3 checkwit.py data/*.json
 ```
@@ -25,12 +27,13 @@ data/witness_n31.json n 31 degrees 5^25 8^5 9^1 sp2 25 want 25 ok
 files 20 bad 0
 ```
 
-## findtube.py on each base file (t <= 30)
+## python3 verifybase.py 30 data/base_n*.json  (stored rings, P6 as printed in the paper)
 ```
-5^20 8^4 tube [[19, 18, 16, 15, 22, 23], [8, 7, 6, 14, 21, 17], [0, 5, 13, 20, 10, 1]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
-5^20 6^2 8^4 tube [[6, 7, 8, 10, 20, 15], [0, 1, 9, 18, 14, 5], [2, 11, 12, 13, 4, 3]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
-5^22 8^5 tube [[5, 4, 3, 11, 12, 13], [0, 2, 9, 20, 14, 6], [1, 10, 16, 15, 7, 8]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
-5^22 6^2 8^5 tube [[20, 22, 23, 26, 27, 25], [8, 21, 24, 19, 18, 7], [10, 12, 11, 6, 0, 1]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
-5^27 8^6 9^1 tube [[12, 17, 16, 15, 14, 13], [6, 11, 10, 9, 8, 7], [0, 5, 4, 3, 2, 1]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
-5^29 8^7 9^1 tube [[1, 2, 7, 8, 3, 4], [6, 12, 13, 9, 5, 0], [17, 14, 15, 10, 11, 16]] lambda (8, 5, 5, 8, 5, 5) family t<=30 ok
+data/base_n24.json stored rings [[14, 21, 17, 8, 7, 6], [20, 10, 1, 0, 5, 13], [9, 2, 3, 4, 12, 11]] P6 bands present and G_t ok for t<=30
+data/base_n26.json stored rings [[10, 20, 15, 6, 7, 8], [18, 14, 5, 0, 1, 9], [13, 4, 3, 2, 11, 12]] P6 bands present and G_t ok for t<=30
+data/base_n27.json stored rings [[6, 5, 4, 12, 13, 14], [0, 3, 11, 20, 15, 7], [2, 9, 10, 16, 8, 1]] P6 bands present and G_t ok for t<=30
+data/base_n29.json stored rings [[25, 27, 26, 21, 23, 22], [19, 24, 10, 8, 20, 18], [12, 1, 0, 7, 6, 11]] P6 bands present and G_t ok for t<=30
+data/base_n34.json stored rings [[5, 4, 3, 7, 2, 1], [9, 8, 12, 6, 0, 10], [13, 17, 16, 11, 15, 14]] P6 bands present and G_t ok for t<=30
+data/base_n37.json stored rings [[3, 4, 5, 0, 1, 2], [9, 10, 11, 6, 7, 8], [15, 16, 17, 12, 13, 14]] P6 bands present and G_t ok for t<=30
+bad 0
 ```

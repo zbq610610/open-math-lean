@@ -35,8 +35,8 @@ The upper bounds come from explicit graphs for $n\le 23$ and $n\in\{25,28,31\}$,
 periodic tubes with rings of length $6$, inserted into six base graphs found by computer, using an insertion lemma
 for bands between cycles. The
 lower bounds for the five exceptional orders come from exhaustive computer searches carried out with two
-separately written programs based on different methods, both validated against the known numbers of
-triangulations with minimum degree $5$.
+separately written programs based on different methods, validated against the known numbers of
+triangulations with minimum degree $5$ for $n\le20$ and $n\le24$, respectively.
 \end{abstract}
 
 \maketitle
@@ -69,10 +69,12 @@ By a \emph{triangulation} we always mean a maximal planar graph. Degree sequence
 $5^a6^b8^c$ means $a$ vertices of degree $5$, $b$ of degree $6$ and $c$ of degree~$8$. A triangulation is a
 \emph{$\{5,8\}$-triangulation} if all its degrees are $5$ or $8$; by \eqref{eq:euler} it then has $n_5=12+2n_8$. We write $p_8=n_8$ for the number of vertices of degree $8$
 when we speak of $\{5,8\}$-triangulations.
-Its dual is a cubic polyhedral graph whose faces are $n_5$ pentagons and $n_8$ octagons, a $3$-connected
+The dual of a $\{5,8\}$-triangulation is a cubic polyhedral graph whose faces are $n_5$ pentagons and $n_8$ octagons, a $3$-connected
 $(\{5,8\},3)$-sphere in the language of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}. They studied
-$(\{5,b\},3)$-spheres with at most three faces of size $b$ (their spheres need not be $3$-connected), so for $b=8$
-the cases $p_8\le3$ fall under their work; we have not found the case $p_8\ge4$ in the literature.
+$(\{a,b\},k)$-spheres with $p_b\le3$ faces of size $b$; their spheres need not be $3$-connected. Their Theorem~1
+says that there is none with $p_b=1$, which gives a computer-free proof of the case $p_8=1$ of
+Corollary~\ref{cor:58} below and of the exclusion of $5^{14}8^1$ in Proposition~\ref{prop:exhaust}; their
+Theorems~2 and~3 treat $p_b=2$ and $p_b=3$. We have not found the case $p_8\ge4$ in the literature.
 
 \begin{corollary}\label{cor:58}
 A $\{5,8\}$-triangulation with $p_8$ vertices of degree $8$ exists if and only if $p_8\ne1$.
@@ -155,8 +157,8 @@ P_6=\{&a_0a_1b_0,\ a_1a_2b_0,\ a_2b_0b_1,\ a_2a_3b_1,\ a_3b_1b_2,\ a_3b_2b_3,\\
 &a_3a_4b_3,\ a_4a_5b_3,\ a_5b_3b_4,\ a_0a_5b_4,\ a_0b_4b_5,\ a_0b_0b_5\}.
 \end{align*}
 Its defining properties are checked directly from the list, and $\lambda_{P_6}(0),\dots,\lambda_{P_6}(5)=8,5,5,8,5,5$.
-For instance $u_{P_6}(0)=3$ ($b_4,b_5,b_0$) and $d_{P_6}(0)=3$ ($a_0,a_1,a_2$), so $\lambda_{P_6}(0)=8$; and
-$u_{P_6}(1)=1$ ($b_0$), $d_{P_6}(1)=2$ ($a_2,a_3$), so $\lambda_{P_6}(1)=5$.
+Indeed $(u_{P_6}(i))_{i=0}^5=(3,1,2,3,1,2)$ and $(d_{P_6}(i))_{i=0}^5=(3,2,1,3,2,1)$; for instance $u_{P_6}(0)=3$
+($b_4,b_5,b_0$) and $d_{P_6}(0)=3$ ($a_0,a_1,a_2$).
 
 For rings $R_0,R_1,\dots$ we write $R_k=(x_{k,0},\dots,x_{k,m-1})$.
 
@@ -279,19 +281,23 @@ $n$ & degrees & $\spr(G,2)$ & $T(n)$ & $n$ & degrees & $\spr(G,2)$ & $T(n)$\\
 
 The graph of order $12$ is the icosahedron. All witnesses were found with the first search program described
 below, run on the listed degree sequence (each file records how in its field \texttt{found\_by}). For the base
-graphs of orders $24,26,27,29$ we searched all solutions of that sequence for a tube, trying every band pattern of
-length $6$ whose values $\lambda_P$ are four $5$'s and two $8$'s (there are $66$; program \texttt{findtube.py}),
-and found $P_6$-tubes. For orders $34$ and $37$ the search was started, for each of these $66$ patterns in turn,
-from the $12$ triangles of $P(R_0,R_1)\cup P(R_1,R_2)$ instead of a wheel, and stopped at the first completion
-(\texttt{tri\_init.c}, \texttt{tubesearch.py}); \texttt{findtube.py} then located a $P_6$-tube in the result. For the
-other orders the search was stopped at its first solution. In the base files the three rings of a $P_6$-tube are
+graphs of orders $24,26,27,29$ the program \texttt{findtube.py} went through the solutions of that sequence and,
+for each, through the $66$ band patterns of length $6$ with values $\lambda_P$ four $5$'s and two $8$'s in which the
+two rings are traversed in the same cyclic direction (with both directions allowed there are $96$); it stopped at
+the first solution containing a tube, which in each case was a $P_6$-tube. For orders $34$ and $37$ the search was
+started, for these $66$ patterns in turn and with a time limit per pattern, from the $24$ triangles of
+$P(R_0,R_1)\cup P(R_1,R_2)$ instead of a wheel, and stopped at the first completion (\texttt{tri\_init.c},
+\texttt{tubesearch.py}); \texttt{findtube.py} then located a $P_6$-tube in the result. For the other orders the search
+was stopped at its first solution. These searches only produced the witnesses; what the proofs use is checked
+directly, as described next. In the base files the three rings of a $P_6$-tube are
 recorded explicitly, and no cap face meets both $R_0$ and $R_2$.
 
 Each face list was checked by \texttt{checkwit.py}, which verifies conditions (i)--(iii) of Lemma~\ref{lem:char},
-the minimum degree and $\spr(G,2)$, and independently by the program \texttt{check.py} of the AI checker C1
-described at the end of the paper. \texttt{findtube.py} also builds $G_t$ for $t\le30$ from each base graph and
-checks it in the same way; C1 did so with its own code for $t\le20$. The output of these runs is in
-\path{data/RUNS.md}.
+the minimum degree and $\spr(G,2)$. For each base graph, \texttt{verifybase.py} checks that the recorded rings carry
+the bands of $P_6$ exactly as printed above, builds $G_t$ for $t\le30$ by the construction of Section~\ref{sec:tubes},
+and checks each $G_t$ in the same way, including its degree multiset and $\spr(G_t,2)=T(|V(G_t)|)$; the output is in
+\path{data/RUNS.md}. The AI checkers C1, C2 and C3 described at the end of the paper repeated these checks with their
+own code ($G_t$ for $t\le20$, $12$ and $15$ respectively).
 
 \begin{proposition}[computer-assisted]\label{prop:exhaust}
 For $n\in X$ there is no maximal planar graph of order $n$ with minimum degree $5$ and $\spr(G,2)\le T(n)$.
@@ -366,20 +372,20 @@ $\{5,8\}$-triangulations; the inserted rings again have degrees $5$ and $8$.
 Lemma~\ref{lem:lower} is elementary, and Lemmas~\ref{lem:char}, \ref{lem:ring} and~\ref{lem:insert} are proved
 in the text. The insertion was also carried out by computer for $t\le30$ (and by C1 for $t\le20$) on all
 six base graphs, and each resulting graph was confirmed to be a maximal planar graph of the predicted order with
-minimum degree $5$ and $\spr(G_t,2)=T(n)$. C1 also checked that the witnesses and the families together
-cover every order $n\ge12$, $n\ne13$. The results have not yet been checked by a human, and no part of this paper
+minimum degree $5$ and $\spr(G_t,2)=T(n)$. That the witnesses and the families together cover every order $n\ge12$, $n\ne13$, is the residue argument in
+the proof of Theorem~\ref{thm:main}; C1 also checked it numerically for $n\le5000$. The results have not yet been checked by a human, and no part of this paper
 is formally verified in Lean.
 
 \section{Discussion}
 
 For general $k\ge1$ the bound $(kn+12)/(k+1)$ of \cite{CSZ2026planar} is attained without rounding only if all
-degrees lie in $\{5,k+6\}$, as the argument of Lemma~\ref{lem:lower} shows with the number of vertices of degree at
+degrees lie in $\{5,k+6\}$, which forces $n\equiv12\pmod{k+1}$, as the argument of Lemma~\ref{lem:lower} shows with the number of vertices of degree at
 least $k+6$ in place of $N_8$. The inner ring of a tube has average degree $6$: each pair $a_ib_j$ occurring in $P$
 lies in exactly two triples (it corresponds to an interior vertex of the path that is the link of $a_i$), every
 triple contains two such pairs, so there are $2m$ pairs, $\sum_i u_P(i)=\sum_i d_P(i)=2m$ and $\sum_i\lambda_P(i)=6m$.
 A ring of length $k+1$ with degrees $5^k(k+6)^1$ has average degree $6$, so tubes with ring degrees $5$ and $k+6$
-are the natural tool. For $k=2$ the shortest candidates, rings of length $3$ with degrees $5,5,8$, do not occur in
-our base graphs, and we used rings of length $6$; the companion paper used rings of length $4$ and $8$ with degrees
+are the natural tool. For $k=2$ the shortest candidates, rings of length $3$ with degrees $5,5,8$, do not occur (in
+either orientation) in any of our $20$ graphs, and we used rings of length $6$; the companion paper used rings of length $4$ and $8$ with degrees
 $5$ and $7$. Determining $\MP(n,5,k)$ for $k\ge3$ remains open.
 
 \section*{Statement on the use of AI and computation}
@@ -388,9 +394,10 @@ The research, the computer searches and the text were produced by an AI system (
 public repository. Two further AI instances were given the task of finding errors. Before this paper was
 written, C1 wrote its own exhaustive generator (\texttt{vgen.c}) and checkers without access to the first program,
 re-derived the lower bound, and checked all data files and families (\path{extension-k2/referee1}); it found no
-mathematical error. C2 reviewed the first draft of this paper and re-ran the checks with its own scripts
-(\path{extension-k2/referee2}); it found no mathematical error, but it found false statements about the
-computations, a false remark in the Discussion and an incorrect example, which have been corrected. No human has
+mathematical error. C2 and C3 reviewed the first draft and the first revision of this paper and re-ran the checks
+with their own scripts (\path{extension-k2/referee2}, \path{referee3}); neither found a mathematical error, but
+they found false statements about the computations, a false remark in the Discussion and an incorrect example,
+which have been corrected. No human has
 checked the results. An independent recount with the program \texttt{plantri} of Brinkmann and McKay and checks of
 some bibliographic details remain to be done.
 

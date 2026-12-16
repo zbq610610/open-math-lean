@@ -1,0 +1,13 @@
+15 5:14 8:1: N=15 HI=8 NHI=0 nodes=53 labelled_solutions=0
+16 5:14 6:1 8:1: N=16 HI=8 NHI=0 nodes=572 labelled_solutions=0
+16 5:15 9:1: N=16 HI=9 NHI=0 nodes=71 labelled_solutions=0
+17 5:14 6:2 8:1: N=17 HI=8 NHI=0 nodes=2619 labelled_solutions=0
+17 5:15 6:1 9:1: N=17 HI=9 NHI=0 nodes=869 labelled_solutions=0
+17 5:15 7:1 8:1: N=17 HI=8 NHI=0 nodes=1738 labelled_solutions=0
+17 5:16 10:1: N=17 HI=10 NHI=0 nodes=89 labelled_solutions=0
+19 5:16 6:1 8:2: N=19 HI=8 NHI=0 nodes=35429 labelled_solutions=0
+19 5:17 8:1 9:1: N=19 HI=9 NHI=0 nodes=7458 labelled_solutions=0
+22 5:18 6:1 8:3: N=22 HI=8 NHI=0 nodes=1132856 labelled_solutions=0
+22 5:19 8:2 9:1: N=22 HI=9 NHI=0 nodes=214094 labelled_solutions=0
+21 5:18 8:3: N=21 HI=8 NHI=0 nodes=103554 labelled_solutions=4
+24 5:20 8:4: N=24 HI=8 NHI=0 nodes=2411856 labelled_solutions=24

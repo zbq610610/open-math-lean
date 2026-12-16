@@ -1,0 +1,3 @@
+theirs subset of mine: True 2736 5472
+extra 2736 all extra are b-reflections of theirs: True
+extra with 5^4 8^2: 30

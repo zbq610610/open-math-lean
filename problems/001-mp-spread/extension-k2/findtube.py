@@ -105,7 +105,7 @@ for line in sys.stdin:
         if isinstance(d,str) or Counter(d.values())!=base+Counter({x:t*c for x,c in Counter(lam).items()}): ok=False; print('FAIL t',t,d if isinstance(d,str) else ''); break
         c=Counter(d.values()); nn=len(d); K=int(os.environ.get('K','2'))
         spt=max(sum(c[a+j] for j in range(K+1)) for a in c)
-        if spt!=-(-(K*nn+12)//(K+1)): print('n',nn,'sp%d'%K,spt,'not at bound')
+        if spt!=-(-(K*nn+12)//(K+1)): print('n',nn,'sp%d'%K,spt,'not at bound'); ok=False; break
     import os, json
     if os.environ.get('SAVE') and ok:
         json.dump({'seq':seq.strip(),'faces':[list(f) for f in F],'rings':[[asg[(k,i)] for i in range(m)] for k in range(3)],
