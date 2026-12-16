@@ -1,0 +1,16 @@
+pattern 16 none
+pattern 20 none
+pattern 30 none
+pattern 32 none
+pattern 35 none
+pattern 36 none
+pattern 46 none
+pattern 50 none
+pattern 55 none
+pattern 66 none
+pattern 71 none
+pattern 73 none
+pattern 80 none
+pattern 81 none
+pattern 85 none
+pattern 86 none

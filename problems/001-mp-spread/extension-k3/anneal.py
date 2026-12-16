@@ -1,0 +1,66 @@
+"""Random search for sphere triangulations whose degrees all lie in a target set (default {5,9}) by edge flips
+with simulated annealing.  Start: random stacked triangulation on n vertices.  A flip of edge xy (faces xyz, xyw)
+replaces it by zw when z,w are not adjacent and deg x, deg y >= 4.  Energy = sum over vertices of the distance of
+its degree to the target set (degrees < 5 cost extra).  Prints each solution as "seq | faces" (tri_seq format).
+Usage: python3 anneal.py n SEED NSOL [targets e.g. 5,9] [maxsteps]"""
+import sys, random, math
+from collections import Counter
+n=int(sys.argv[1]); seed=int(sys.argv[2]); NSOL=int(sys.argv[3])
+TG=sorted(map(int,sys.argv[4].split(','))) if len(sys.argv)>4 else [5,9]
+MAXS=int(sys.argv[5]) if len(sys.argv)>5 else 2000000
+rng=random.Random(seed)
+def cost(d):
+    c=min(abs(d-t) for t in TG)
+    return c+ (3*(5-d) if d<5 else 0)
+def build():
+    # stacked triangulation
+    faces={(0,1,2),(0,2,1)}  # placeholder
+    F=[[0,1,2],[0,2,3],[0,3,1],[1,3,2]]
+    for v in range(4,n):
+        i=rng.randrange(len(F)); a,b,c=F[i]
+        F[i]=[a,b,v]; F.append([b,c,v]); F.append([c,a,v])
+    return F
+def run():
+    F=build()
+    # oriented face storage: map directed edge (x,y) -> third vertex z with face (x,y,z) in ccw order
+    nxt={}
+    for a,b,c in F:
+        nxt[(a,b)]=c; nxt[(b,c)]=a; nxt[(c,a)]=b
+    adj=[set() for _ in range(n)]
+    for (x,y) in nxt: adj[x].add(y)
+    deg=[len(a) for a in adj]
+    E=sum(cost(d) for d in deg)
+    edges=[(x,y) for (x,y) in nxt if x<y]
+    T=2.0
+    for step in range(MAXS):
+        if E==0: return nxt,deg
+        if step%20000==0: T=max(0.05,T*0.9)
+        x,y=edges[rng.randrange(len(edges))]
+        z=nxt[(x,y)]; w=nxt[(y,x)]
+        if z==w or w in adj[z] or deg[x]<=3 or deg[y]<=3: continue
+        old=cost(deg[x])+cost(deg[y])+cost(deg[z])+cost(deg[w])
+        new=cost(deg[x]-1)+cost(deg[y]-1)+cost(deg[z]+1)+cost(deg[w]+1)
+        dE=new-old
+        if dE>0 and rng.random()>math.exp(-dE/T): continue
+        # faces (x,y,z),(y,x,w) -> (z,w,y)?? orientation: (x,y,z) and (y,x,w) become (w,z,x)... do it carefully
+        # ccw faces xyz and yxw. New faces: z,x,w (ccw) and w,y,z (ccw).
+        for e in ((x,y),(y,z),(z,x),(y,x),(x,w),(w,y)): del nxt[e]
+        nxt[(z,x)]=w; nxt[(x,w)]=z; nxt[(w,z)]=x
+        nxt[(w,y)]=z; nxt[(y,z)]=w; nxt[(z,w)]=y
+        adj[x].discard(y); adj[y].discard(x); adj[z].add(w); adj[w].add(z)
+        deg[x]-=1; deg[y]-=1; deg[z]+=1; deg[w]+=1
+        E+=dE
+        i=edges.index((x,y)) if (x,y) in edges else edges.index((y,x))
+        edges[i]=(min(z,w),max(z,w))
+    return None,None
+sols=0; tries=0
+while sols<NSOL:
+    tries+=1
+    nxt,deg=run()
+    if nxt is None: continue
+    faces=set()
+    for (x,y),z in nxt.items(): faces.add(tuple(sorted((x,y,z))))
+    c=Counter(deg)
+    print(' '.join('%d^%d'%(d,k) for d,k in sorted(c.items())),'|',' '.join(','.join(map(str,f)) for f in sorted(faces)),flush=True)
+    sols+=1
+print('tries',tries,file=sys.stderr)
