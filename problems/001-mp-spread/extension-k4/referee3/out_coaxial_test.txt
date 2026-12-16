@@ -1,0 +1,39 @@
+5^12 6^2             dist=1  equality=True  coaxial-feasible=True
+5^20 6^2 10^2        dist=1  equality=True  coaxial-feasible=True
+5^19 6^2 9 10        dist=6/5  equality=False  coaxial-feasible=n/a
+5^27 9^5             dist=1  equality=True  coaxial-feasible=False
+5^12 (icosahedron)   dist=1  equality=True  coaxial-feasible=True
+5^20 10^2 (G_2)      dist=1  equality=True  coaxial-feasible=True
+  excluded by coaxial argument (non-realisable): ((5, 17), (6, 1), (8, 1), (9, 1))
+  excluded by coaxial argument (non-realisable): ((5, 19), (8, 2), (9, 1))
+  excluded by coaxial argument (non-realisable): ((5, 19), (7, 1), (9, 2))
+  excluded by coaxial argument (non-realisable): ((5, 19), (6, 1), (9, 1), (10, 1))
+  excluded by coaxial argument (non-realisable): ((5, 20), (9, 1), (11, 1))
+  excluded by coaxial argument (non-realisable): ((5, 21), (6, 2), (9, 3))
+  excluded by coaxial argument (non-realisable): ((5, 22), (7, 1), (9, 3))
+  excluded by coaxial argument (non-realisable): ((5, 25), (9, 2), (13, 1))
+  excluded by coaxial argument (non-realisable): ((5, 27), (9, 5))
+  excluded by coaxial argument (non-realisable): ((5, 28), (9, 3), (13, 1))
+  excluded by coaxial argument (non-realisable): ((5, 29), (9, 1), (13, 2))
+  excluded by coaxial argument (non-realisable): ((5, 29), (9, 2), (17, 1))
+  excluded by coaxial argument (non-realisable): ((5, 30), (13, 1), (17, 1))
+  excluded by coaxial argument (non-realisable): ((5, 30), (9, 1), (21, 1))
+  excluded by coaxial argument (non-realisable): ((5, 13), (6, 2), (7, 1))
+  excluded by coaxial argument (non-realisable): ((5, 23), (7, 1), (11, 2))
+  excluded by coaxial argument (non-realisable): ((5, 22), (6, 1), (7, 1), (10, 1), (11, 1))
+  excluded by coaxial argument (non-realisable): ((5, 23), (6, 1), (11, 1), (12, 1))
+  excluded by coaxial argument (non-realisable): ((3, 1), (5, 10), (7, 1))
+  excluded by coaxial argument (non-realisable): ((4, 1), (5, 10), (6, 1))
+  excluded by coaxial argument (non-realisable): ((3, 1), (5, 16), (13, 1))
+  excluded by coaxial argument (non-realisable): ((4, 1), (5, 18), (14, 1))
+  excluded by coaxial argument (non-realisable): ((3, 1), (5, 19), (10, 1), (12, 1))
+  excluded by coaxial argument (non-realisable): ((3, 1), (5, 20), (17, 1))
+  excluded by coaxial argument (non-realisable): ((4, 1), (5, 19), (10, 1), (11, 1))
+  excluded by coaxial argument (non-realisable): ((4, 1), (5, 20), (16, 1))
+  excluded by coaxial argument (non-realisable): ((5, 20), (6, 1), (14, 1))
+  excluded by coaxial argument (non-realisable): ((5, 19), (7, 1), (8, 1), (10, 1))
+  excluded by coaxial argument (non-realisable): ((5, 20), (7, 1), (13, 1))
+  excluded by coaxial argument (non-realisable): ((5, 20), (8, 1), (12, 1))
+distinct sequences 247
+equality cases: realisable 23 (coaxial argument contradicts 0 ) ; non-realisable 36 (coaxial argument excludes 30 )
+simple counting rule (no residue step): excludes 13 non-realisable equality cases; 5^27 9^5 excluded: True

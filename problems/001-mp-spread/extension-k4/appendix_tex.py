@@ -14,9 +14,9 @@ out.append(r'''The source triangulations $H_{14}$, $H_{23}$, $H_{24}$ (files \te
 for n in srcs:
     F = json.load(open(DATA + 'witness4_n%s.json' % n))['faces']
     seq = json.load(open(DATA + 'witness4_n%s.json' % n))['seq']
-    out.append(r'\medskip\noindent $H_{%s}$ (degrees $%s$):' % (n, ' '.join(re.sub(r'\^1$', '', t).replace('^', '^{') + ('}' if '^' in re.sub(r'\^1$', '', t) else '') for t in seq.split()).replace(' ', r'\,')))
+    out.append(r'\par\medskip\noindent $H_{%s}$ (degrees $%s$):' % (n, ' '.join(re.sub(r'\^1$', '', t).replace('^', '^{') + ('}' if '^' in re.sub(r'\^1$', '', t) else '') for t in seq.split()).replace(' ', r'\,')))
     out.append(r'{\small ' + ', '.join('%d\\,%d\\,%d' % tuple(f) for f in F) + '.}')
-out.append(r'''\medskip For each residue $r$ the table gives the cycle $C$ of $H$, the faces of the complementary disc
+out.append(r'''\par\medskip\noindent For each residue $r$ the table gives the cycle $C$ of $H$, the faces of the complementary disc
 $H\setminus D$ (so $D$ consists of all other faces of $H$), and $\varphi$ as the list of images of the vertices of $C$
 in $\partial S$.''')
 out.append(r'\begin{center}\small\begin{tabular}{clll}\toprule')
