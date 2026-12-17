@@ -1,0 +1,5 @@
+caps 91900
+bottom-compatible 827776 top-compatible 827776
+BASE n 61 n%8 5 5^55 13^5 14^1 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n44.json /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n62.json
+BASE n 77 n%8 5 5^69 13^7 14^1 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n62.json /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n60.json
+BASE n 93 n%8 5 5^83 13^9 14^1 t 2 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n60.json /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n63.json
