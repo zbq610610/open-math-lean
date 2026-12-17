@@ -33,9 +33,9 @@ $n\ge45$ with $n\not\equiv6\pmod{12}$, and we determine $\MP(n,5,5)$ for all $n\
 the lower bound is attained exactly when there is a triangulation all of whose degrees are $5$ and $11$ with an odd
 number $(n-12)/6$ of vertices of degree $11$; dually, a $3$-connected trivalent sphere with only pentagonal and hendecagonal faces
 and an odd number of hendecagons. Such spheres do not exist with $1$, $3$ or $5$ hendecagons, by the angle constraints
-of Mondello and Panov for spherical cone metrics, and they exist for every even number of hendecagons. Whether an
-odd number at least $7$ is possible is left open; for the analogous spheres with heptagons or with $9$-gons the first
-odd number not excluded by these constraints is realised.
+of Mondello and Panov for spherical cone metrics, and they exist for every even number of hendecagons. Whether an odd number at least $7$ is possible is left open; for the analogous spheres with $9$-gons the first odd
+number not excluded by these constraints is realised, and with heptagons nine are possible although one, three,
+five and seven are not. The values for $19\le n\le23$ and $31\le n\le33$ and the order $44$ rest on computer search.
 \end{abstract}
 
 \maketitle
@@ -67,7 +67,7 @@ Its dual is a $3$-connected trivalent sphere whose faces are $12+5p$ pentagons a
 $(\{5,11\},3)$-sphere in the terminology of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}; conversely the dual
 of a $3$-connected $(\{5,11\},3)$-sphere is a $\{5,11\}$-triangulation.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[computer-assisted]\label{thm:main}
 Let $n\ge12$, $n\ne13$. Then $T_5(n)\le\MP(n,5,5)\le T_5(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,5)=T_5(n)+1$ for $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42\}$;
@@ -78,8 +78,7 @@ $n$, that is, one with $(n-12)/6$ vertices of degree $11$.
 \end{enumerate}
 \end{theorem}
 
-The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Theorem~\ref{thm:main} leaves out only the order
-$43$, where $\MP(43,5,5)\in\{38,39\}$.
+The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Apart from part~(3), Theorem~\ref{thm:main} leaves out only the order $43$, where $\MP(43,5,5)\in\{38,39\}$.
 \textbf{[Draft note: one of the two degree sequences allowed by Lemma~\ref{lem:window} has been excluded by
 exhaustive search; the search for the other one, $5^{37}6\,11^5$, is running.]}
 
@@ -217,7 +216,8 @@ by \texttt{vgen} over \emph{all} degree sequences (files \texttt{extension-k2/re
 number of triangulations with minimum degree $5$ in \cite{OEIS_A081621}, and the sequences of Table~\ref{tab:small}
 for $18\le n\le23$ have no solutions there. For $31\le n\le33$ we repeated the search for all $17$ degree
 sequences with $\spr\le T_5(n)$ of these orders with \texttt{vgen} compiled without its genus test (option
-\texttt{-DNOGENUS}), which therefore explores a larger search tree; again no sequence has a solution
+\texttt{-DNOGENUS}), which therefore explores a larger search tree (this is the same program, so it checks the pruning step
+rather than giving an independent search); again no sequence has a solution
 (\texttt{data/vgen31\_33\_nogenus.txt}).
 
 \begin{table}[ht]
@@ -365,7 +365,7 @@ $5^{22}6^{n-24}11^2$ for $n=30,\dots,33$, and graphs with $\spr=T_5$ for the oth
 a vertex of the bases of orders $41$ and $53$ gives graphs of orders $42$ and $54$ with $\spr=T_5+1$ that are again
 bases in the sense of Lemma~\ref{lem:insert} (with the difference $\spr-T_5=1$); splitting the one of order $42$ once
 and twice gives orders $43$ and $44$. The remaining orders $n\ge35$ are covered by Table~\ref{tab:families} with
-Lemma~\ref{lem:insert}, except $45$, $46$ and $57$, which have the witnesses above.
+Lemma~\ref{lem:insert}, except $45$, $46$, $55$ and $57$, which have the witnesses above.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -408,8 +408,7 @@ $q=3$ no vertex is fixed, so $3\mid p$; for $q=5$ no vertex of degree $11$ is fi
 two vertices of degree $11$ are fixed, so $p\equiv0,1,2\pmod{11}$; and for any other prime $q$ there is no
 possible fixed point.
 \item Degrees $5$ and $7$: the triangulations $5^{12+b}7^b$ do not exist for $b=1,3,5,7$ and exist for
-$b=2,4,6,8$ \cite{K1paper}, which suggests a parity rule; but $5^{21}7^9$ exists (\texttt{vgen}, file
-\texttt{data/coprime6\_seqs.txt}). Likewise $5^{33}9^7$ exists \cite{K3paper}, although the same arguments exclude $5^{15}9$, $5^{21}9^3$ and
+$b=2,4,6,8$ \cite{K1paper}, which suggests a parity rule; but $5^{21}7^9$ exists (\texttt{vgen}, file \texttt{wit/q\_n30\_5-21\_7-9.json}). Likewise $5^{33}9^7$ exists \cite{K3paper}, although the same arguments exclude $5^{15}9$, $5^{21}9^3$ and
 $5^{27}9^5$ (Section~\ref{sec:intro}). For degree $15$, \cite{DDS2011} shows that $(\{5,15\},3)$-spheres with three
 faces of size $15$ exist. We know no reason why the number of vertices of degree $11$ should be even.
 \item None of the $366$ labelled $\{5,11\}$-triangulations with $p=4$ and $p=6$ found by \texttt{vgen} (files
@@ -435,7 +434,12 @@ one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,5)=T_5(n)$: 
 \item \texttt{splitbase5.py} and \texttt{SLACK=1 verifybase5.py}: the bases with $\spr=T_5+1$ of
 Proposition~\ref{prop:plus1}, $36$ graphs, no failure (\texttt{data/verifybase5\_plus1\_out.txt}).
 \item \texttt{mpcheck.py}, \texttt{obstruct5.py}, \texttt{holo2i.py}: the tests of Section~\ref{sec:lower} and
-Remark~\ref{rem:57} applied to all sequences decided by exhaustive search.
+Remark~\ref{rem:57} applied to all sequences decided by exhaustive search (\texttt{data/lowerbound\_checks.txt}).
+\item \texttt{vgen64.c} (the generator of \texttt{extension-k2} with maximal order $64$, built with
+\texttt{cc -O2 -o vgen64 vgen64.c}, and with \texttt{-DNOGENUS} for \texttt{data/vgen31\_33\_nogenus.txt}) and
+\texttt{vgensplit.c} (the same search split into parts): \texttt{data/vgen43}, \texttt{data/vgen44}.
+\item \texttt{wit/*.json}: the witnesses, each with its degree sequence and source; they are checked by
+\texttt{referee1/wit\_check.py} and by \texttt{../extension-k6/wit2json.py} with \texttt{KWIN=5}.
 \end{itemize}
 \end{sloppypar}
 The lower bound for $n=18,30,42$ uses no computation; for the other orders in part~(1) it rests on the exhaustive
