@@ -77,3 +77,9 @@ MP(n,5,5) = T5(n) + [n ∈ E]，E ⊇ {18–23, 30–33, 42}，可能还有 43�
 - `data/pure511_n36_faces.txt`、`data/pure511_n48_faces.txt`：vgen 找到的 p=4（66 个）和 p=6（300 个）带标号的例子。
 - `vgen64.c`（只把 MAXN 从 40 改成 64）和 `vgensplit.c`（加 `-p RES MOD D`，在深度 D 按序号分块，分块结果相加等于整体）。
 - n=43 的两个序列和 p=7（n=54）用 vgensplit 分块穷举，结果写到 `data/vgen43/` 和 `data/vgen54/`；n=44 的分块输出在 `data/vgen44/`。
+
+## n=43 settled (2026-12-17)
+Both sequences allowed at T5(43)=38 have no realisation: 5^38 11^4 12 (vgen64, data/vgen43/n43_5-38_11-4_12-1.txt)
+and 5^37 6 11^5 (vgensplit, 64 parts at depth 3, all labelled_solutions=0, ~2.26e9 nodes;
+data/vgen43/n43_5-37_6-1_11-5/). Hence MP(43,5,5)=T5+1=39 (upper bound from the split base of order 43).
+Remaining open: n ≡ 6 mod 12, n >= 54 (odd p >= 7 {5,11}-triangulations); p=7 (n=54) run resumed.

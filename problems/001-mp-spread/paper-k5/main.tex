@@ -29,13 +29,13 @@ For a graph $G$ let $\spr(G,5)$ be the largest number of vertices of $G$ whose d
 $\{d,\dots,d+5\}$, and let $\MP(n,5,5)$ be the minimum of $\spr(G,5)$ over all maximal planar graphs of order $n$
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,5)\ge T_5(n):=\lceil(5n+12)/6\rceil$. We show
 that $\MP(n,5,5)\le T_5(n)+1$ for every $n\ge12$, $n\ne13$, that equality $\MP(n,5,5)=T_5(n)$ holds for $n=44$ and every
-$n\ge45$ with $n\not\equiv6\pmod{12}$, and we determine $\MP(n,5,5)$ for all $n\le42$. For $n\equiv 6\pmod{12}$
+$n\ge45$ with $n\not\equiv6\pmod{12}$, and we determine $\MP(n,5,5)$ for all $n\le44$. For $n\equiv 6\pmod{12}$
 the lower bound is attained exactly when there is a triangulation all of whose degrees are $5$ and $11$ with an odd
 number $(n-12)/6$ of vertices of degree $11$; dually, a $3$-connected trivalent sphere with only pentagonal and hendecagonal faces
 and an odd number of hendecagons. Such spheres do not exist with $1$, $3$ or $5$ hendecagons, by the angle constraints
 of Mondello and Panov for spherical cone metrics, and they exist for every even number of hendecagons. Whether an odd number at least $7$ is possible is left open; for the analogous spheres with $9$-gons the first odd
 number not excluded by these constraints is realised, and with heptagons nine are possible although one, three,
-five and seven are not. The values for $19\le n\le23$ and $31\le n\le33$ and the order $44$ rest on computer search.
+five and seven are not. The values for $19\le n\le23$, $31\le n\le33$, $43$ and $44$ rest on computer search.
 \end{abstract}
 
 \maketitle
@@ -70,7 +70,7 @@ of a $3$-connected $(\{5,11\},3)$-sphere is a $\{5,11\}$-triangulation.
 \begin{theorem}[computer-assisted]\label{thm:main}
 Let $n\ge12$, $n\ne13$. Then $T_5(n)\le\MP(n,5,5)\le T_5(n)+1$, and
 \begin{enumerate}
-\item $\MP(n,5,5)=T_5(n)+1$ for $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42\}$;
+\item $\MP(n,5,5)=T_5(n)+1$ for $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42,43\}$;
 \item $\MP(n,5,5)=T_5(n)$ for $n\in\{12,14,\dots,17\}\cup\{24,\dots,29\}\cup\{34,\dots,41\}\cup\{44\}$ and for every
 $n\ge45$ with $n\not\equiv 6\pmod{12}$;
 \item if $n\equiv6\pmod{12}$, then $\MP(n,5,5)=T_5(n)$ if and only if there is a $\{5,11\}$-triangulation of order
@@ -78,9 +78,8 @@ $n$, that is, one with $(n-12)/6$ vertices of degree $11$.
 \end{enumerate}
 \end{theorem}
 
-The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Apart from part~(3), Theorem~\ref{thm:main} leaves out only the order $43$, where $\MP(43,5,5)\in\{38,39\}$.
-\textbf{[Draft note: one of the two degree sequences allowed by Lemma~\ref{lem:window} has been excluded by
-exhaustive search; the search for the other one, $5^{37}6\,11^5$, is running.]}
+The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). So Theorem~\ref{thm:main} determines $\MP(n,5,5)$ for every $n$ except $n\equiv6\pmod{12}$, $n\ge54$, where
+part~(3) reduces it to the existence of $\{5,11\}$-triangulations.
 
 Part~(3) turns the remaining case into a question about $(\{5,11\},3)$-spheres.
 
@@ -231,7 +230,7 @@ $n$ & $T_5(n)$ & sequences & result\\
 30--33 & 27--30 & 1, 2, 5, 10 & none realisable\\
 34 & 31 & 19 & 8 realisable\\
 42 & 37 & 1 ($5^{37}11^5$) & none (also Proposition~\ref{prop:135})\\
-43 & 38 & 2 & $5^{38}11^412$ none (\texttt{data/vgen43}); $5^{37}6\,11^5$ \textbf{[running]}\\
+43 & 38 & 2 & none (\texttt{data/vgen43})\\
 44 & 39 & 5 & $5^{38}7\,11^5$ realisable\\
 \bottomrule
 \end{tabular}
@@ -242,13 +241,13 @@ $\{5,11\}$-triangulation with $p=1$ resp.\ $3$, excluded by Proposition~\ref{pro
 \end{table}
 
 \begin{proposition}\label{prop:small}
-For $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42\}$ every triangulation of order $n$ with minimum degree $5$
+For $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42,43\}$ every triangulation of order $n$ with minimum degree $5$
 has $\spr(G,5)\ge T_5(n)+1$.
 \end{proposition}
 
 \begin{proof}
-For $n=18,30,42$ this is Corollary~\ref{cor:res0} with Proposition~\ref{prop:135}. For the others it is the
-exhaustive search of Table~\ref{tab:small}.
+For $n=18,30,42$ this is Corollary~\ref{cor:res0} with Proposition~\ref{prop:135}. For the others it is the exhaustive search of Table~\ref{tab:small}; for $n=43$ the sequence $5^{37}6\,11^5$ was
+searched in $64$ parts with \texttt{vgensplit} (about $2.3\cdot10^9$ search nodes, no solution).
 \end{proof}
 
 \section{The upper bound}\label{sec:upper}
