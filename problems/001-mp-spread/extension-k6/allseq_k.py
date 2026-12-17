@@ -23,7 +23,11 @@ def spk(s): return max(sum(s.get(d+j,0) for j in range(k+1)) for d in range(5,n+
 for s in sorted(seqs(n), key=lambda s:(spk(s),max(s))):
     if spk(s)>B: continue
     args=[exe,str(n)]+['%d:%d'%(d,c) for d,c in sorted(s.items())]
-    r=subprocess.run(args,capture_output=True,text=True,timeout=3000)
-    import re; m=re.search(r"labelled_solutions=(\d+)", r.stdout+r.stderr); cnt=m.group(1) if m else "ERR"
+    import re, os
+    try:
+        r=subprocess.run(args,capture_output=True,text=True,timeout=int(os.environ.get('SEQ_TIMEOUT','3000')))
+        m=re.search(r"labelled_solutions=(\d+)", r.stdout+r.stderr); cnt=m.group(1) if m else "ERR"
+    except subprocess.TimeoutExpired:
+        cnt="TIMEOUT"
     print(spk(s), ' '.join(args[2:]), 'labelled_solutions=', cnt, flush=True)
-    if first and cnt.strip()!='0': break
+    if first and cnt.strip() not in ('0','TIMEOUT'): break
