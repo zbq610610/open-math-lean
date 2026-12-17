@@ -178,7 +178,7 @@ $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at 
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
 $\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^8,14\}$. There are $218709$ band patterns of ring length $9$
 (\texttt{bandpatterns.py}), and $1134$ of them lie on directed cycles of $\Gamma$ (\texttt{lib\_k.py} with
-\texttt{KWIN=8}). Of these, $1116$ lie on cycles of length $2$, and $18$ carry loops, which would give tubes of period $9$; all bases below use closed walks of length $2$. The pattern graph is cached in \texttt{extension-k6/pg8.pkl}.
+\texttt{KWIN=8}). Of these, $1116$ lie on cycles of length $2$, and $18$ carry loops, which would give tubes of period $9$; all bases below use closed walks of length $2$. \texttt{lib\_k.py} computes the pattern graph and caches it in \texttt{extension-k6/pg8.pkl} (not stored in the repository).
 
 \begin{lemma}\label{lem:insert}
 Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $9$-cycles $R^0,R^1$ such
