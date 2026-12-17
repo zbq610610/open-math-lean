@@ -30,7 +30,7 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,8)\ge T_8(
 show that $\MP(n,5,8)=T_8(n)+1$ for $21\le n\le26$ and $\MP(n,5,8)=T_8(n)$ for every other $n\ge12$, $n\ne13$.
 On the way we show that a triangulation whose degrees are all $5$ and $14$, with $p$ vertices of degree $14$,
 exists if and only if $p\ne1$. In contrast to $k=5$ and $k=7$, where the analogous question for an odd number
-of large vertices is open, here the first odd case $p=3$ is realised. The proofs are
+of large vertices is open, here every odd $p\ge3$ is realised. The proofs are
 computer-assisted: the lower bounds for $21\le n\le26$ rest on exhaustive search, and the upper bounds on
 constructed graphs checked by computer.
 \end{abstract}
@@ -117,13 +117,14 @@ both degrees.
 Make every face of a $\{5,14\}$-triangulation with $p\ge1$ a face of the regular icosahedron projected to the unit
 sphere. This gives a spherical metric with $p$ cone points of angle $2\pi\cdot\frac{14}{5}$. Mondello and Panov
 \cite[Theorem~A]{MP2016} showed that the angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of the cone points of a
-spherical metric on the sphere with non-coaxial holonomy satisfy $\dist(\vartheta-\mathbf 1,\mathbb
-Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors with odd coordinate sum). Here
+spherical metric on the sphere satisfy $\dist(\vartheta-\mathbf 1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance
+to the integer vectors with odd coordinate sum), with equality only if the holonomy is coaxial. Here
 $\vartheta_i-1=9/5$; the nearest integer vector is $(2,\dots,2)$, at distance $p/5$, and its coordinate sum is even,
-so one coordinate has to move to $1$, at extra cost $3/5$. The condition reads $(p+3)/5\ge1$, that is $p\ge2$. So
-these constraints exclude only $p=1$, which also follows directly: with one cone point the monodromy is trivial,
-so the developing map extends over the sphere minus the cone point, and the cone angle would be an integer
-multiple of $2\pi$.
+so one coordinate has to move to $1$, at extra cost $3/5$. The condition reads $(p+3)/5\ge1$: it excludes exactly
+$p=1$, and for $p=2$ equality holds, so the holonomy is coaxial, which is consistent because with two cone points
+the monodromy group is cyclic. The case $p=1$ also follows directly: with one cone point the monodromy is trivial,
+so the developing map extends over the sphere minus the cone point and the cone angle is an integer multiple of
+$2\pi$, which $2\pi\cdot\frac{14}{5}$ is not.
 \end{remark}
 
 \subsection{Small orders}\label{sec:small}
@@ -141,7 +142,7 @@ $n$ & $T_8(n)$ & sequences & realisable\\
 \midrule
 12, 14--20 & 12, 14--20 & 1, 2, 3, 5, 7, 11, 15, 22 & 1, 1, 1, 2, 2, 4, 7, 9\\
 21--26 & 20--25 & 1, 2, 4, 7, 12, 19 & none\\
-27--29 & 26--28 & 30, 45, 14 & 3, 10, 6\\
+27--29 & 26--28 & 30, 45, 67 & 3, 10, 20\\
 30--33 & 28--31 & 1, 2, 5, 9 & 1, 1, 2, 3\\
 \bottomrule
 \end{tabular}
@@ -156,8 +157,7 @@ For $21\le n\le26$ every triangulation of order $n$ with minimum degree $5$ has 
 \end{proposition}
 
 \begin{proof}
-This is the exhaustive search of Table~\ref{tab:small}; for $n=21$ it is also Corollary~\ref{cor:res3} with the
-case $p=1$ of Theorem~\ref{thm:514}.
+This is the exhaustive search of Table~\ref{tab:small}; for $n=21$ it is also Corollary~\ref{cor:res3} with the case $p=1$ of Theorem~\ref{thm:514}. A second run with the genus pruning step of \texttt{vgen} switched off also finds no realisation (\texttt{data/small\_k8\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
 \end{proof}
 
 \section{The upper bound}\label{sec:upper}
@@ -179,7 +179,7 @@ $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at 
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
 $\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^8,14\}$. There are $218709$ band patterns of ring length $9$
 (\texttt{bandpatterns.py}), and $1134$ of them lie on directed cycles of $\Gamma$ (\texttt{lib\_k.py} with
-\texttt{KWIN=8}). All bases below use cycles of length $2$.
+\texttt{KWIN=8}). Some of them carry loops, which would give tubes of period $9$, but all bases below use cycles of length $2$.
 
 \begin{lemma}\label{lem:insert}
 Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $9$-cycles $R^0,R^1$ such
@@ -261,7 +261,7 @@ The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}, or the sear
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The lower bound $T_8(n)$ is Lemma~\ref{lem:window}, and $T_8(n)+1$ for $21\le n\le26$ is
+The lower bound $T_8(n)$ is \eqref{eq:window}, and $T_8(n)+1$ for $21\le n\le26$ is
 Proposition~\ref{prop:small}; the upper bounds are Proposition~\ref{prop:upper}.
 \end{proof}
 
