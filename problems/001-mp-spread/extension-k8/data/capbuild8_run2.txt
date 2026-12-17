@@ -1,0 +1,16 @@
+caps 46412
+bottom-compatible 1135782 top-compatible 1135782
+BASE n 58 n%9 4 5^52 6^1 14^5 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n44.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json
+BASE n 59 n%9 5 5^52 6^2 14^5 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n44.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n45.json
+BASE n 60 n%9 6 5^52 6^3 14^5 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n44.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json
+BASE n 76 n%9 4 5^68 6^1 14^7 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n55.json
+BASE n 77 n%9 5 5^68 6^2 14^7 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n55.json
+BASE n 78 n%9 6 5^69 6^2 14^6 15^1 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n49.json
+BASE n 57 n%9 3 5^52 14^5 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n42.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n44.json
+BASE n 75 n%9 3 5^68 14^7 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k7/bases/capbase7_n42.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+BASE n 95 n%9 5 5^85 6^1 14^8 15^1 t 1 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n53.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+BASE n 94 n%9 4 5^84 6^1 14^9 t 2 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+BASE n 96 n%9 6 5^84 6^3 14^9 t 2 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n43.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+BASE n 93 n%9 3 5^84 14^9 t 2 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n44.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+BASE n 111 n%9 3 5^100 14^11 t 2 caps from /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json /home/user/open-math-lean/problems/001-mp-spread/extension-k8/bases/capbase8_n56.json
+found n: [57, 58, 59, 60, 75, 76, 77, 78, 93, 94, 95, 96, 111]
