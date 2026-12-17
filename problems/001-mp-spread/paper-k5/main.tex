@@ -35,7 +35,7 @@ number $(n-12)/6$ of vertices of degree $11$; dually, a $3$-connected trivalent 
 and an odd number of hendecagons. Such spheres do not exist with $1$, $3$ or $5$ hendecagons, by the angle constraints
 of Mondello and Panov for spherical cone metrics, and they exist for every even number of hendecagons. Whether an odd number at least $7$ is possible is left open; for the analogous spheres with $9$-gons the first odd
 number not excluded by these constraints is realised, and with heptagons nine are possible although one, three,
-five and seven are not. The values for $19\le n\le23$, $31\le n\le33$, $43$ and $44$ rest on computer search.
+five and seven are not. The lower bounds for $19\le n\le23$, $31\le n\le33$ and $n=43$ rest on exhaustive computer search.
 \end{abstract}
 
 \maketitle
@@ -78,7 +78,7 @@ $n$, that is, one with $(n-12)/6$ vertices of degree $11$.
 \end{enumerate}
 \end{theorem}
 
-The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). So Theorem~\ref{thm:main} determines $\MP(n,5,5)$ for every $n$ except $n\equiv6\pmod{12}$, $n\ge54$, where
+The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). So Theorem~\ref{thm:main} determines $\MP(n,5,5)$ for every $n\ge12$, $n\ne13$, except $n\equiv6\pmod{12}$, $n\ge54$, where
 part~(3) reduces it to the existence of $\{5,11\}$-triangulations.
 
 Part~(3) turns the remaining case into a question about $(\{5,11\},3)$-spheres.
@@ -247,7 +247,8 @@ has $\spr(G,5)\ge T_5(n)+1$.
 
 \begin{proof}
 For $n=18,30,42$ this is Corollary~\ref{cor:res0} with Proposition~\ref{prop:135}. For the others it is the exhaustive search of Table~\ref{tab:small}; for $n=43$ the sequence $5^{37}6\,11^5$ was
-searched in $64$ parts with \texttt{vgensplit} (about $2.3\cdot10^9$ search nodes, no solution).
+searched in $64$ parts with \texttt{vgensplit} (about $2.3\cdot10^9$ search nodes, no solution), and
+$5^{38}11^412$ with \texttt{vgen64} (about $1.6\cdot10^8$ nodes, no solution).
 \end{proof}
 
 \section{The upper bound}\label{sec:upper}
@@ -363,8 +364,9 @@ $5^{12}6^{n-12}$ for $n\le23$ (duals of fullerenes, which exist for $n\ge12$, $n
 $5^{22}6^{n-24}11^2$ for $n=30,\dots,33$, and graphs with $\spr=T_5$ for the other orders. Splitting
 a vertex of the bases of orders $41$ and $53$ gives graphs of orders $42$ and $54$ with $\spr=T_5+1$ that are again
 bases in the sense of Lemma~\ref{lem:insert} (with the difference $\spr-T_5=1$); splitting the one of order $42$ once
-and twice gives orders $43$ and $44$. The remaining orders $n\ge35$ are covered by Table~\ref{tab:families} with
-Lemma~\ref{lem:insert}, except $45$, $46$, $55$ and $57$, which have the witnesses above.
+and twice gives orders $43$ and $44$. The orders $n\equiv6\pmod{12}$, $n\ge66$, are covered by the family of the split base of order $54$. The remaining
+orders $n\ge35$ are covered by Table~\ref{tab:families} with Lemma~\ref{lem:insert}, except $45$, $46$, $55$ and
+$57$, which have the witnesses above.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -407,7 +409,7 @@ $q=3$ no vertex is fixed, so $3\mid p$; for $q=5$ no vertex of degree $11$ is fi
 two vertices of degree $11$ are fixed, so $p\equiv0,1,2\pmod{11}$; and for any other prime $q$ there is no
 possible fixed point.
 \item Degrees $5$ and $7$: the triangulations $5^{12+b}7^b$ do not exist for $b=1,3,5,7$ and exist for
-$b=2,4,6,8$ \cite{K1paper}, which suggests a parity rule; but $5^{21}7^9$ exists (\texttt{vgen}, file \texttt{wit/q\_n30\_5-21\_7-9.json}). Likewise $5^{33}9^7$ exists \cite{K3paper}, although the same arguments exclude $5^{15}9$, $5^{21}9^3$ and
+$b=2,4,6,8$ \cite{K1paper}, which suggests a parity rule; but $5^{21}7^9$ exists \cite{K1paper} (a graph is stored in \texttt{wit/q\_n30\_5-21\_7-9.json}). Likewise $5^{33}9^7$ exists \cite{K3paper}, although the same arguments exclude $5^{15}9$, $5^{21}9^3$ and
 $5^{27}9^5$ (Section~\ref{sec:intro}). For degree $15$, \cite{DDS2011} shows that $(\{5,15\},3)$-spheres with three
 faces of size $15$ exist. We know no reason why the number of vertices of degree $11$ should be even.
 \item None of the $366$ labelled $\{5,11\}$-triangulations with $p=4$ and $p=6$ found by \texttt{vgen} (files
@@ -433,7 +435,7 @@ one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,5)=T_5(n)$: 
 \item \texttt{splitbase5.py} and \texttt{SLACK=1 verifybase5.py}: the bases with $\spr=T_5+1$ of
 Proposition~\ref{prop:plus1}, $36$ graphs, no failure (\texttt{data/verifybase5\_plus1\_out.txt}).
 \item \texttt{mpcheck.py}, \texttt{obstruct5.py}, \texttt{holo2i.py}: the tests of Section~\ref{sec:lower} and
-Remark~\ref{rem:57} applied to all sequences decided by exhaustive search (\texttt{data/lowerbound\_checks.txt}).
+Remark~\ref{rem:57} applied to all sequences with $n\le34$ decided by exhaustive search (\texttt{data/lowerbound\_checks.txt}).
 \item \texttt{vgen64.c} (the generator of \texttt{extension-k2} with maximal order $64$, built with
 \texttt{cc -O2 -o vgen64 vgen64.c}, and with \texttt{-DNOGENUS} for \texttt{data/vgen31\_33\_nogenus.txt}) and
 \texttt{vgensplit.c} (the same search split into parts): \texttt{data/vgen43}, \texttt{data/vgen44}.

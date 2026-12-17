@@ -1,4 +1,5 @@
-q_n44_5-38_6-1_11-4_12-1.json EMPTY FILE (0 bytes)
+q_n30_5-21_7-9.json                      n=30 seq 5^21 7^9                     mindeg 5 sp5-T5=3 name/seq agrees True
+q_n44_5-38_7-1_11-5.json                 n=44 seq 5^38 7 11^5                  mindeg 5 sp5-T5=0 name/seq agrees True
 q_n45_5-37_6-3_11-5.json                 n=45 seq 5^37 6^3 11^5                mindeg 5 sp5-T5=0 name/seq agrees True
 q_n45_5-38_6-1_7-1_11-5.json             n=45 seq 5^38 6 7 11^5                mindeg 5 sp5-T5=0 name/seq agrees True
 q_n45_5-39_8-1_11-5.json                 n=45 seq 5^39 8 11^5                  mindeg 5 sp5-T5=0 name/seq agrees True
