@@ -32,8 +32,7 @@ that $\MP(n,5,7)\le T_7(n)+1$ for every $n\ge12$, $n\ne13$, determine $\MP(n,5,7
 $\MP(n,5,7)=T_7(n)$ for every $n\ge40$ with $n\not\equiv4\pmod{16}$. For $n\equiv4\pmod{16}$ the lower bound is
 attained exactly when there is a triangulation whose degrees are all $5$ and $13$ with an odd number $(n-12)/8$ of
 vertices of degree $13$. Such triangulations exist for every even number of vertices of degree $13$ and do not
-exist for one or three; the smallest open case is five. The lower bounds for the exceptional orders up to $39$ rest
-on exhaustive computer search.
+exist for one or three; the smallest open case is five. The proofs are computer-assisted: the lower bounds for the exceptional orders up to $39$ rest on exhaustive search, and the upper bounds on constructed graphs checked by computer.
 \end{abstract}
 
 \maketitle
@@ -54,7 +53,7 @@ $\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,6$
 \cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper}. Here we treat $k=7$. There is no triangulation of order $13$
 with minimum degree $5$, and none of order less than $12$ \cite{BM2005,OEIS_A081621}. Put
 \[
-T_7(n)=\Bigl\lceil\frac{7n+12}{8}\Bigr\rceil,\qquad X_7=\{20,21,22,23,24,25,29,36\}\ \textbf{[Draft: $n\le34$ final; $35$--$39$ running]}.
+T_7(n)=\Bigl\lceil\frac{7n+12}{8}\Bigr\rceil,\qquad X_7=\{20,21,22,23,24,25,29,36\}.
 \]
 
 \begin{theorem}[computer-assisted]\label{thm:main}
@@ -152,7 +151,9 @@ $n$ & $T_7(n)$ & sequences & realisable\\
 26--28 & 25, 26, 26 & 30, 45, 1 & 4, 9, 1\\
 29 & 27 & 2 & none\\
 30--34 & 28--32 & 5, 9, 17, 28, 47 & 2, 4, 7, 11, 22\\
-35--39 & 33--37 & \textbf{[running]} & \\
+35 & 33 & 73 & 40\\
+36 & 33 & 1 & none\\
+37--39 & 34--36 & 2, 5, 10 & 1, 2, 6\\
 \bottomrule
 \end{tabular}
 \caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window} (files
@@ -161,7 +162,7 @@ $\{5,13\}$-triangulation with $p=1$, $2$, $3$.}
 \label{tab:small}
 \end{table}
 
-\begin{proposition}\label{prop:small}
+\begin{proposition}[computer-assisted]\label{prop:small}
 For $n\in X_7$ every triangulation of order $n$ with minimum degree $5$ has $\spr(G,7)\ge T_7(n)+1$.
 \end{proposition}
 
@@ -222,8 +223,7 @@ orders
 No order $\equiv4\pmod{16}$ occurs, as it must not: by Corollary~\ref{cor:res4} a base of such an order would be a
 $\{5,13\}$-triangulation with odd $p$. For these orders we use bases with $\spr(G,7)=T_7(n)+1$: splitting a vertex
 away from the first band of the bases of orders $35$, $51$, $67$ and $83$ (\texttt{splitbase\_k.py}) gives
-triangulations of orders $36$, $52$, $68$, $84$ with $\spr=T_7+1$, to which Lemma~\ref{lem:insert} applies in the
-same way.
+triangulations of orders $36$, $52$, $68$, $84$ with $\spr=T_7+1$. For them $W=T_7(n)+1$ as well (for example $5^{29}6^3\,7\,8\,13^2$ at order $36$ has $W=34$), so the window $[5,12]$ attains the spread and Lemma~\ref{lem:insert} applies in the same way.
 
 \begin{table}[ht]
 \centering
@@ -250,7 +250,7 @@ $n\bmod16$ & order & degrees & $n\bmod16$ & order & degrees\\
 The order $45$ is settled directly by \texttt{vgen}: there are triangulations with degree sequences
 $5^{40}6\,13^4$ and $5^{41}13^3\,14$, both with $\spr(G,7)=T_7(45)$ (files \texttt{extension-k7/wit/w7\_n45\_*.json}).
 
-\begin{proposition}\label{prop:upper}
+\begin{proposition}[computer-assisted]\label{prop:upper}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
 $\spr(G,7)\le T_7(n)+1$, with equality for $n\in X_7$ and for $n\equiv4\pmod{16}$, $n\ge52$, and with
 $\spr(G,7)=T_7(n)$ otherwise.
@@ -258,15 +258,14 @@ $\spr(G,7)=T_7(n)$ otherwise.
 
 \begin{proof}
 For $n\le19$ every triangulation has $\spr(G,7)\le n=T_7(n)$, and for $20\le n\le25$ every one has
-$\spr(G,7)\le n=T_7(n)+1$; such triangulations exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
+$\spr(G,7)\le n=T_7(n)+1$, with equality by Proposition~\ref{prop:small}; such triangulations exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
 $26\le n\le39$ the search of Section~\ref{sec:small} found graphs with $\spr=T_7$ for $n\notin X_7$ and with
 $\spr=T_7+1$ for $n=29$ ($5^{19}6^913$); the order $36$ is the split base. The graphs for $26\le n\le31$ and $37\le n\le39$ are stored in \texttt{wit/}, and the orders $32$--$35$ are bases (the list above). For $n\ge40$ Table~\ref{tab:families} covers every $n$ except $45$, which has the graphs above.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:513}]
 For $p=0$ take the icosahedron. For $p=2$ the search found $5^{26}13^2$ (order $28$, Table~\ref{tab:small}); the
-bases of orders $44$ and $60$ are $\{5,13\}$-triangulations with $p=4$ and $p=6$, and by Lemma~\ref{lem:insert}
-their families give every even $p\ge4$. The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}). For
+base of order $44$ is a $\{5,13\}$-triangulation with $p=4$, and by Lemma~\ref{lem:insert} its family gives every even $p\ge4$ (the base of order $60$, with $p=6$, is an independent check). The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}). For
 $p=3$ the search at order $36$ has the single sequence $5^{33}13^3$ and finds no realisation, in agreement with
 \cite[Theorem~3]{DDS2011} and Remark~\ref{rem:mp}.
 \end{proof}
@@ -278,7 +277,7 @@ Proposition~\ref{prop:upper}; part~(3) is Corollary~\ref{cor:res4}.
 
 \section{The odd case}\label{sec:odd}
 For $p=5$ (order $52$, sequence $5^{47}13^5$) we have not completed an exhaustive \texttt{vgen} run, and the case is open.
-\textbf{[Draft note.]} The base of order $53$, $5^{47}6\,13^5$, has five vertices of degree $13$ but one extra
+Close to it, the base of order $53$, $5^{47}6\,13^5$, has five vertices of degree $13$ but one extra
 vertex of degree $6$.
 
 \section{Verification}

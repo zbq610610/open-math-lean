@@ -19,4 +19,4 @@ so one period adds 16 vertices (14 of degree 5, 2 of degree 13) and raises sp7 a
 - Residue 4 mod 16 at T7+1: splitbase_k.py (extension-k6) on bases 35/51/67/83 -> bases_plus1/ orders 36/52/68/84;
   verifybase SLACK=1: 20 graphs, 0 bad.
 - 2I test (extension-k5/holo2i.py): {5,13} p=1,3 EXCLUDED; p=2,4,5,6,7,8,9,10 pass.
-- Small orders: X7 ∩ [12,34] = {20..25, 29}; n=29 rerun in data/small_k7_n29.txt (the first run was killed).
+- Small orders: X7 ∩ [12,39] = {20..25, 29, 36}; n=29 rerun in data/small_k7_n29.txt (the first run was killed); n=35-39 in data/small_k7_c.txt (n=35: 73 sequences, 40 realisable; n=36: only 5^33 13^3, none). Witnesses for 26-31, 37-39 and 45 in wit/.
