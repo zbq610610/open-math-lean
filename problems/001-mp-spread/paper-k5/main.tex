@@ -28,7 +28,7 @@
 For a graph $G$ let $\spr(G,5)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
 $\{d,\dots,d+5\}$, and let $\MP(n,5,5)$ be the minimum of $\spr(G,5)$ over all maximal planar graphs of order $n$
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,5)\ge T_5(n):=\lceil(5n+12)/6\rceil$. We show
-that $\MP(n,5,5)\le T_5(n)+1$ for every $n\ge12$, $n\ne13$, that equality $\MP(n,5,5)=T_5(n)$ holds for every
+that $\MP(n,5,5)\le T_5(n)+1$ for every $n\ge12$, $n\ne13$, that equality $\MP(n,5,5)=T_5(n)$ holds for $n=44$ and every
 $n\ge45$ with $n\not\equiv6\pmod{12}$, and we determine $\MP(n,5,5)$ for all $n\le42$. For $n\equiv 6\pmod{12}$
 the lower bound is attained exactly when there is a triangulation all of whose degrees are $5$ and $11$ with an odd
 number $(n-12)/6$ of vertices of degree $11$; dually, a $3$-connected trivalent sphere with only pentagonal and hendecagonal faces
@@ -71,17 +71,17 @@ of a $3$-connected $(\{5,11\},3)$-sphere is a $\{5,11\}$-triangulation.
 Let $n\ge12$, $n\ne13$. Then $T_5(n)\le\MP(n,5,5)\le T_5(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,5)=T_5(n)+1$ for $n\in\{18,\dots,23\}\cup\{30,\dots,33\}\cup\{42\}$;
-\item $\MP(n,5,5)=T_5(n)$ for $n\in\{12,14,\dots,17\}\cup\{24,\dots,29\}\cup\{34,\dots,41\}$ and for every
+\item $\MP(n,5,5)=T_5(n)$ for $n\in\{12,14,\dots,17\}\cup\{24,\dots,29\}\cup\{34,\dots,41\}\cup\{44\}$ and for every
 $n\ge45$ with $n\not\equiv 6\pmod{12}$;
 \item if $n\equiv6\pmod{12}$, then $\MP(n,5,5)=T_5(n)$ if and only if there is a $\{5,11\}$-triangulation of order
 $n$, that is, one with $(n-12)/6$ vertices of degree $11$.
 \end{enumerate}
 \end{theorem}
 
-The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Theorem~\ref{thm:main} leaves out the orders
-$43$ and $44$, where $\MP(n,5,5)\in\{T_5(n),T_5(n)+1\}$.
-\textbf{[Draft note: for $n=43$ one of the two degree sequences allowed by Lemma~\ref{lem:window}, and for $n=44$ one of
-the five, has been excluded by exhaustive search; the searches for the others are running.]}
+The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Theorem~\ref{thm:main} leaves out only the order
+$43$, where $\MP(43,5,5)\in\{38,39\}$.
+\textbf{[Draft note: one of the two degree sequences allowed by Lemma~\ref{lem:window} has been excluded by
+exhaustive search; the search for the other one, $5^{37}6\,11^5$, is running.]}
 
 Part~(3) turns the remaining case into a question about $(\{5,11\},3)$-spheres.
 
@@ -215,8 +215,10 @@ that splits the search tree at a fixed depth into parts that can be run separate
 For $n\le23$ there is an independent completeness check: for every $n\le23$ the numbers of isomorphism classes found
 by \texttt{vgen} over \emph{all} degree sequences (files \texttt{extension-k2/referee1/count\_*.txt}) add up to the
 number of triangulations with minimum degree $5$ in \cite{OEIS_A081621}, and the sequences of Table~\ref{tab:small}
-for $18\le n\le23$ have no solutions there. \textbf{[Draft note: for $31\le n\le33$ a second run without the
-planarity pruning of \texttt{vgen} is planned.]}
+for $18\le n\le23$ have no solutions there. For $31\le n\le33$ we repeated the search for all $17$ degree
+sequences with $\spr\le T_5(n)$ of these orders with \texttt{vgen} compiled without its genus test (option
+\texttt{-DNOGENUS}), which therefore explores a larger search tree; again no sequence has a solution
+(\texttt{data/vgen31\_33\_nogenus.txt}).
 
 \begin{table}[ht]
 \centering
@@ -229,8 +231,8 @@ $n$ & $T_5(n)$ & sequences & result\\
 30--33 & 27--30 & 1, 2, 5, 10 & none realisable\\
 34 & 31 & 19 & 8 realisable\\
 42 & 37 & 1 ($5^{37}11^5$) & none (also Proposition~\ref{prop:135})\\
-43 & 38 & 2 & $5^{38}11^412$ none; $5^{37}6\,11^5$ \textbf{[running]}\\
-44 & 39 & 5 & $5^{39}11^413$ none; four \textbf{[running]}\\
+43 & 38 & 2 & $5^{38}11^412$ none (\texttt{data/vgen43}); $5^{37}6\,11^5$ \textbf{[running]}\\
+44 & 39 & 5 & $5^{38}7\,11^5$ realisable\\
 \bottomrule
 \end{tabular}
 \caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window}. The orders $12$--$17$
@@ -346,9 +348,10 @@ $u_j,\dots,u_{i}$, and add the faces $vu_iv'$ and $vu_jv'$. The order grows by o
 $\deg v+\deg v'=d+4$. If $v,u_i,u_j$ avoid the rings of the tube, the result contains the same tube and
 Lemma~\ref{lem:insert} applies to it (\texttt{splitbase5.py}).
 
-Four further orders have witnesses found by \texttt{vgen}: $45$, $46$, $55$ and $57$, with degree sequences
-$5^{37}6^311^5$, $5^{41}11\,12^4$, $5^{47}6\,11^7$, $5^{50}11^6\,14$ and $\spr(G,5)=T_5(n)$ (files
-\texttt{wit/q\_n45\_*}, \dots).
+Five further orders have witnesses found by \texttt{vgen}: $44$, $45$, $46$, $55$ and $57$, with degree sequences
+$5^{38}7\,11^5$, $5^{37}6^311^5$, $5^{41}11\,12^4$, $5^{47}6\,11^7$, $5^{50}11^6\,14$ and $\spr(G,5)=T_5(n)$ (files
+\texttt{wit/q\_n44\_*}, \texttt{wit/q\_n45\_*}, \dots). The witness of order $44$ was found by the split
+version \texttt{vgensplit} (part $10$ of $64$ at depth $3$).
 
 \begin{proposition}\label{prop:plus1}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
@@ -368,7 +371,7 @@ Lemma~\ref{lem:insert}, except $45$, $46$ and $57$, which have the witnesses abo
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The lower bound $T_5(n)$ is Lemma~\ref{lem:window}, the upper bound $T_5(n)+1$ is Proposition~\ref{prop:plus1}.
 Part~(1) is Proposition~\ref{prop:small}. For part~(2), the orders up to $34$ come from Table~\ref{tab:small}; the
-orders $35$--$41$ and $47$--$53$ are bases; $45$, $46$, $55$ and $57$ have the witnesses listed before
+orders $35$--$41$ and $47$--$53$ are bases; $44$, $45$, $46$, $55$ and $57$ have the witnesses listed before
 Proposition~\ref{prop:plus1}; and every other $n\ge47$ with $n\not\equiv6\pmod{12}$ is covered by
 Table~\ref{tab:families}. Part~(3) is
 Corollary~\ref{cor:res0}.

@@ -15,7 +15,7 @@
 - n = 69：从 n=68 底图拆一个点得到 5^57 6^3 11^9（`bases/capbase5_n69.json`）。
 - n = 42：只剩 5^37 11^5，共轴论证手证不存在，穷举也确认。
 - n = 43：5^38 11^4 12 穷举不存在；5^37 6 11^5 在跑。
-- n = 44：5^39 11^4 13 穷举不存在；5^39 11^3 12^2 在跑，另有 3 个序列待跑。
+- n = 44：5^39 11^4 13 穷举不存在；5^38 7 11^5 存在（vgensplit 分块第 10 块找到，`wit/q_n44_5-38_7-1_11-5.json`，referee1/wit_check.py 复核），所以 MP(44)=T5。
 
 ## 下界工具（`mpenum5.py`、`mpscan.py`、`obstruct5.py`、`holo2i.py`）
 
@@ -76,4 +76,4 @@ MP(n,5,5) = T5(n) + [n ∈ E]，E ⊇ {18–23, 30–33, 42}，可能还有 43�
   2I 单独就排除 p=1、3；p=5 的 2I 解全是共轴的。
 - `data/pure511_n36_faces.txt`、`data/pure511_n48_faces.txt`：vgen 找到的 p=4（66 个）和 p=6（300 个）带标号的例子。
 - `vgen64.c`（只把 MAXN 从 40 改成 64）和 `vgensplit.c`（加 `-p RES MOD D`，在深度 D 按序号分块，分块结果相加等于整体）。
-- n=43、44 剩下的序列和 p=7（n=54）用 vgensplit 分块穷举，结果写到 `data/vgen43_44/` 和 `data/vgen54/`。
+- n=43 的两个序列和 p=7（n=54）用 vgensplit 分块穷举，结果写到 `data/vgen43/` 和 `data/vgen54/`；n=44 的分块输出在 `data/vgen44/`。

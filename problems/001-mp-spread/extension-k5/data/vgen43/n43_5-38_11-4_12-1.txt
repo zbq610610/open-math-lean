@@ -1,0 +1,3 @@
+vgen64 43 5:38 11:4 12:1 -1
+RESULT n=43 labelled_solutions=0 nodes=160517133 (stop at first)
+rc 0
