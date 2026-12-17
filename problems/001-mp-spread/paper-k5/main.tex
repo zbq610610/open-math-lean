@@ -31,15 +31,16 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,5)\ge T_5(
 that $\MP(n,5,5)\le T_5(n)+1$ for every $n\ge12$, $n\ne13$, that equality $\MP(n,5,5)=T_5(n)$ holds for every
 $n\ge45$ with $n\not\equiv6\pmod{12}$, and we determine $\MP(n,5,5)$ for all $n\le42$. For $n\equiv 6\pmod{12}$
 the lower bound is attained exactly when there is a triangulation all of whose degrees are $5$ and $11$ with an odd
-number $(n-12)/6$ of vertices of degree $11$; dually, a trivalent sphere with only pentagonal and hendecagonal faces
+number $(n-12)/6$ of vertices of degree $11$; dually, a $3$-connected trivalent sphere with only pentagonal and hendecagonal faces
 and an odd number of hendecagons. Such spheres do not exist with $1$, $3$ or $5$ hendecagons, by the angle constraints
 of Mondello and Panov for spherical cone metrics, and they exist for every even number of hendecagons. Whether an
-odd number at least $7$ is possible is left open.
+odd number at least $7$ is possible is left open; for the analogous spheres with heptagons or with $9$-gons the first
+odd number not excluded by these constraints is realised.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
 All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$, that is, the
 graph of a triangulation of the sphere; it has $3n-6$ edges, so
@@ -49,9 +50,10 @@ graph of a triangulation of the sphere; it has $3n-6$ edges, so
 Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of
 vertices whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of
 $\spr(G,k)$ over triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri
-and Zarb \cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge1$, Caro, \v{S}krekovski and Zarb
+and Zarb \cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge2$, Caro, \v{S}krekovski and Zarb
 \cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
-$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$; for $k=5$ this is reproved in Lemma~\ref{lem:window} below. Companion
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$; for $k=5$ this is reproved in Lemma~\ref{lem:window} below. They also
+showed $\MP(n,5,k)=kn/(k+1)+O(\sqrt n)$ \cite[Section~4]{CSZ2026planar}; the point here is the exact value. Companion
 papers determine $\MP(n,5,k)$ for $k=1,2,3,4$ \cite{K1paper,K2paper,K3paper,K4paper}. For $k\le3$ the bound is
 attained for all but finitely many $n$; for $k=4$ it fails for every $n$ in six residue classes modulo $10$
 \cite{K4paper}. Here we treat $k=5$. There is no triangulation of order $13$ with minimum degree $5$, and none of
@@ -61,8 +63,9 @@ T_5(n)=\Bigl\lceil\frac{5n+12}{6}\Bigr\rceil .
 \]
 We call a triangulation whose degrees are all $5$ or $11$ a \emph{$\{5,11\}$-triangulation}. By \eqref{eq:euler}
 a $\{5,11\}$-triangulation with $p$ vertices of degree $11$ has order $12+6p$ and $12+5p$ vertices of degree $5$.
-Its dual is a trivalent sphere whose faces are $12+5p$ pentagons and $p$ hendecagons, a $(\{5,11\},3)$-sphere in the
-terminology of Deza, Dutour Sikiri\'c and Shtogrin \cite{DDS2011}.
+Its dual is a $3$-connected trivalent sphere whose faces are $12+5p$ pentagons and $p$ hendecagons, a $3$-connected
+$(\{5,11\},3)$-sphere in the terminology of Dutour Sikiri\'c, Deza and Shtogrin \cite{DDS2011}; conversely the dual
+of a $3$-connected $(\{5,11\},3)$-sphere is a $\{5,11\}$-triangulation.
 
 \begin{theorem}\label{thm:main}
 Let $n\ge12$, $n\ne13$. Then $T_5(n)\le\MP(n,5,5)\le T_5(n)+1$, and
@@ -75,9 +78,10 @@ $n$, that is, one with $(n-12)/6$ vertices of degree $11$.
 \end{enumerate}
 \end{theorem}
 
-\noindent\textbf{[Draft note.]} The orders $43$ and $44$ are not yet decided: for each of them all but a few degree
-sequences have been excluded by exhaustive search, and the remaining searches are running (see
-Section~\ref{sec:small}). The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1).
+The orders $n\equiv6\pmod{12}$ with $n\le42$ are covered by part~(1). Theorem~\ref{thm:main} leaves out the orders
+$43$ and $44$, where $\MP(n,5,5)\in\{T_5(n),T_5(n)+1\}$.
+\textbf{[Draft note: for $n=43$ one of the two degree sequences allowed by Lemma~\ref{lem:window}, and for $n=44$ one of
+the five, has been excluded by exhaustive search; the searches for the others are running.]}
 
 Part~(3) turns the remaining case into a question about $(\{5,11\},3)$-spheres.
 
@@ -86,25 +90,31 @@ There is a $\{5,11\}$-triangulation with $p$ vertices of degree $11$ for every e
 $p\in\{1,3,5\}$.
 \end{theorem}
 
-The cases $p=1$ and $p=3$ are also in \cite{DDS2011}: there the $(\{5,b\},3)$-spheres with $p_b\le3$ faces of size
-$b$ are classified, and for $b=11$ none exists with $p_b\in\{1,3\}$. We give one argument for $p\in\{1,3,5\}$, using
+The cases $p=1$ and $p=3$ are also in \cite{DDS2011}: by \cite[Theorem~1]{DDS2011} no $(\{a,b\},k)$-sphere has
+exactly one face of size $b$, and by \cite[Theorem~3]{DDS2011} a $(\{5,b\},3)$-sphere with three faces of size $b$
+exists only for $b\equiv2,4,5,6,8\pmod{10}$, which excludes $b=11$. For $p=2$, \cite[Theorem~2]{DDS2011} shows
+that the only $(\{5,11\},3)$-sphere with two hendecagons is the trivial one. We give one argument for $p\in\{1,3,5\}$, using
 the angle constraints of Mondello and Panov \cite{MP2016} for the spherical metric in which every face is a face
 of the regular icosahedron, as in \cite{K4paper}. For even $p$ the triangulations come from the periodic tubes of
 Section~\ref{sec:upper}. Combining Theorems~\ref{thm:main}(3) and~\ref{thm:511}:
 
 \begin{corollary}
 For $n\equiv6\pmod{12}$ we have $\MP(n,5,5)=T_5(n)+1$ for $n\in\{18,30,42\}$, and for $n\ge54$ the value is
-$T_5(n)$ or $T_5(n)+1$ according as a $(\{5,11\},3)$-sphere with $(n-12)/6$ hendecagons exists or not.
+$T_5(n)$ or $T_5(n)+1$ according as a $3$-connected $(\{5,11\},3)$-sphere with $(n-12)/6$ hendecagons exists or
+not.
 \end{corollary}
 
 \begin{question}\label{q:odd}
-Is there a $(\{5,11\},3)$-sphere with an odd number of hendecagons?
+Is there a $3$-connected $(\{5,11\},3)$-sphere with an odd number of hendecagons?
 \end{question}
 
-The parity in Question~\ref{q:odd} is not forced by any of the tools we know (Remark~\ref{rem:57}). For comparison,
-the analogous triangulations with degrees $5$ and $7$ do not exist with $1$, $3$, $5$ or $7$ vertices of degree $7$
-but do exist with $9$ (Remark~\ref{rem:57}), and by \cite{DDS2011} there are $(\{5,15\},3)$-spheres with three
-faces of size $15$.
+The parity in Question~\ref{q:odd} is not forced by any of the tools we know (Remark~\ref{rem:57}), and the
+companion papers suggest that it is not forced at all. A $\{5,7\}$-triangulation with $p_7$ vertices of degree $7$
+exists if and only if $p_7\notin\{1,3,5,7\}$ \cite{K1paper}. For degrees $5$ and $9$ the situation is exactly
+parallel to the present one: the icosahedral metric gives cone angles $2\pi\cdot\frac95$, Mondello--Panov exclude
+$p_9=1,3$, the equality case excludes $p_9=5$ \cite[Proposition~8]{K4paper}, and a $\{5,9\}$-triangulation with
+$p_9=7$ (order $40$) exists \cite{K3paper}. By \cite[Theorem~3]{DDS2011} there are also $(\{5,15\},3)$-spheres
+with three faces of size $15$.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -114,7 +124,9 @@ least $5$, \eqref{eq:euler} gives $\sum_v(\deg v-5)=n-12$, and splitting off the
 \begin{equation}\label{eq:window}
 6W-5n-12=\sum_{d\ge5}c(d)\,n_d .
 \end{equation}
-Indeed $\sum_d (d-5)n_d=n-12$ and $\sum_{d\ge11}6n_d=6(n-W)$, so $\sum_d c(d)n_d=n-12-6(n-W)$.
+Indeed $\sum_d (d-5)n_d=n-12$ and $\sum_{d\ge11}6n_d=6(n-W)$, so $\sum_d c(d)n_d=n-12-6(n-W)$. Since the right
+side of \eqref{eq:window} is non-negative, every triangulation with minimum degree $5$ satisfies
+$\spr(G,5)\ge W\ge(5n+12)/6$, that is, $\spr(G,5)\ge T_5(n)$.
 
 \begin{lemma}\label{lem:window}
 Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,5)\le T_5(n)$. Then
@@ -152,13 +164,13 @@ $\Delta$ for each face of $G$ along the edges of $G$ by isometries of the sides.
 of constant curvature $1$ away from the vertices; at a vertex $v$ it has a cone angle $2\pi\vartheta_v$ with
 $\vartheta_v=\deg v/5$. Vertices of degree $5$ are regular points. Mondello and Panov \cite[Theorem~A]{MP2016}
 proved that the angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of the conical singularities of any spherical metric
-on the sphere with $m$ cone points, none of angle $2\pi$, satisfy
+on the sphere with $m$ cone points satisfy
 \[
 \dist(\vartheta-\mathbf 1,\mathbb{Z}^m_{\mathrm{odd}})\ge1,
 \]
 where $\dist$ is the $\ell^1$-distance and $\mathbb{Z}^m_{\mathrm{odd}}$ is the set of integer vectors with odd
-coordinate sum, and that equality forces the holonomy of the metric to be coaxial. This is the input to
-\cite[Theorem~2]{K4paper}.
+coordinate sum, and that equality forces the holonomy of the metric to be coaxial. Points of angle $2\pi$ can be
+left out of the list (see the proof of \cite[Theorem~2]{K4paper}, which is based on the same result).
 
 \begin{proposition}\label{prop:135}
 There is no $\{5,11\}$-triangulation with $p\in\{1,3,5\}$ vertices of degree $11$.
@@ -175,14 +187,16 @@ For $p=5$ the distance is exactly $1$, so the holonomy is coaxial: after a rotat
 $\hat{\mathbb C}$, the developing map $f$, defined on the universal cover of the sphere minus the cone points, has
 holonomy in the rotations $z\mapsto e^{i\theta}z$ (compare \cite[Theorem~1]{Ere2020}). Then $\omega=df/f$ is a
 single-valued meromorphic $1$-form on the sphere minus the cone points, for the conformal structure of the metric.
-Near a cone point $q$ we have $f=M(w^{11/5})$ in a local coordinate $w$, with $M$ a rotation of $\hat{\mathbb C}$
-\cite[Section~2]{Ere2020}. The local holonomy is the rotation by $2\pi\cdot\frac{11}5$ about the axis through $M(0)$;
+Near a cone point $q$ we have $f=M(w^{11/5})$ in a local coordinate $w$, with $M$ a rotation of $\hat{\mathbb C}$;
+this is the standard local model of a conical point of a spherical metric (see the introduction of
+\cite{Ere2020}). The local holonomy is the rotation by $2\pi\cdot\frac{11}5$ about the axis through $M(0)$;
 it is non-trivial and lies in the group of rotations about the axis through $0$ and $\infty$, so $M(0)\in\{0,\infty\}$,
 and $\omega$ has a simple pole at $q$ with residue $\pm\frac{11}5$. At a regular point $f$ is a local isomorphism,
 so $\omega$ has a simple pole where $f\in\{0,\infty\}$ and is holomorphic and non-zero elsewhere. Thus $\omega$ is a
 meromorphic $1$-form on the sphere without zeros and with at least $5$ poles; but a meromorphic $1$-form on the
 sphere has exactly two more poles than zeros. This contradiction is the same as in \cite[Proposition~8]{K4paper},
-where it excludes the degree sequence $5^{27}9^5$.
+where it excludes the degree sequence $5^{27}9^5$. (Alternatively, \cite[Theorem~1]{Ere2020} characterises the
+angles of coaxial metrics and excludes five angles $2\pi\cdot\frac{11}5$ directly.)
 \end{proof}
 
 For $p=7$ the distance is $7/5$, and \cite[Theorem~A]{MP2016} gives no information; the same holds for every odd
@@ -192,9 +206,17 @@ $p\ge7$. In Section~\ref{sec:open} we list further tests that $p=7$ passes.
 For the other exceptional orders we use exhaustive search. By Lemma~\ref{lem:window}, a triangulation with
 $\spr(G,5)\le T_5(n)$ has one of finitely many degree sequences: $n-T_5(n)$ vertices of degree at least $11$, all
 degrees at most $16$, and $\sum_v c(\deg v)=s(n)$. We list them with \texttt{allseq\_k.py} and decide each with the
-generator \texttt{vgen} of \cite{K3paper}, which generates all triangulations with minimum degree $5$ and a
-prescribed degree sequence (source \texttt{extension-k2/referee1/vgen.c} in the repository; we compiled it with the
-maximal order raised to $64$).
+generator \texttt{vgen}, written for the checks of \cite{K2paper} and described in \cite{K3paper}, which generates all
+triangulations with minimum degree $5$ and a prescribed degree sequence (source
+\texttt{extension-k2/referee1/vgen.c} in the repository). The only change in our copy
+\texttt{extension-k5/vgen64.c} is the maximal order, raised from $40$ to $64$; \texttt{vgensplit.c} adds an option
+that splits the search tree at a fixed depth into parts that can be run separately.
+
+For $n\le23$ there is an independent completeness check: for every $n\le23$ the numbers of isomorphism classes found
+by \texttt{vgen} over \emph{all} degree sequences (files \texttt{extension-k2/referee1/count\_*.txt}) add up to the
+number of triangulations with minimum degree $5$ in \cite{OEIS_A081621}, and the sequences of Table~\ref{tab:small}
+for $18\le n\le23$ have no solutions there. \textbf{[Draft note: for $31\le n\le33$ a second run without the
+planarity pruning of \texttt{vgen} is planned.]}
 
 \begin{table}[ht]
 \centering
@@ -202,9 +224,9 @@ maximal order raised to $64$).
 \toprule
 $n$ & $T_5(n)$ & sequences & result\\
 \midrule
-18--23 & 17--21 & 1, 2, 4, 7, 12, 19 & none realisable\\
+18--23 & 17--22 & 1, 2, 4, 7, 12, 19 & none realisable\\
 24--29 & 22--27 & 1, 2, 5, 9, 17, 28 & 1, 1, 2, 3, 7, 14 realisable\\
-30--33 & 27--30 & 1, 2, 5, 20 & none realisable\\
+30--33 & 27--30 & 1, 2, 5, 10 & none realisable\\
 34 & 31 & 19 & 8 realisable\\
 42 & 37 & 1 ($5^{37}11^5$) & none (also Proposition~\ref{prop:135})\\
 43 & 38 & 2 & $5^{38}11^412$ none; $5^{37}6\,11^5$ \textbf{[running]}\\
@@ -233,11 +255,15 @@ exhaustive search of Table~\ref{tab:small}.
 A \emph{ring} is a cycle $R=(r_0,\dots,r_5)$ of length $6$, indices mod $6$. A \emph{band pattern} $K$ is a set of
 $12$ triangles on the labels $a_0,\dots,a_5,b_0,\dots,b_5$ obtained from a cyclic word in two letters $A$, $B$ with
 six of each and an offset $j_0$: reading the word, a letter $A$ gives the triangle $a_ia_{i+1}b_j$ and increases $i$,
-a letter $B$ gives the triangle $a_ib_jb_{j+1}$ and increases $j$ (starting from $i=0$, $j=j_0$); we keep the words
-for which the twelve triangles are distinct, and identify patterns with the same set of triangles. For rings $R,R'$
+a letter $B$ gives the triangle $a_ib_jb_{j+1}$ and increases $j$ (starting from $i=0$, $j=j_0$, indices mod $6$).
+We keep the words whose twelve triangles triangulate an annulus with boundary cycles $(a_0,\dots,a_5)$ and
+$(b_0,\dots,b_5)$, that is, the triangles are distinct and the link of every $a_i$ and every $b_j$ in them is a path
+from one ring neighbour to the other; then every ring edge lies in exactly one triangle and every cross edge
+$a_ib_j$ in exactly two. Patterns with the same set of triangles are identified. (Distinctness alone is not enough:
+the word $A^6B^6$ with $j_0=0$ gives twelve distinct triangles, four of which contain $a_0b_0$.) For rings $R,R'$
 the \emph{band} $K(R,R')$ is the set of triangles obtained by substituting $a_i\mapsto r_i$, $b_j\mapsto r'_j$; it
-triangulates an annulus with boundary cycles $R$ and $R'$, all of whose edges are the twelve ring edges and the
-cross edges $r_ir'_j$. Let $u_K(i)$ be the number of cross edges of $K$ at $a_i$ and $d_K(j)$ the number at $b_j$.
+triangulates an annulus with boundary cycles $R$ and $R'$, and its edges are the twelve ring edges and the cross
+edges $r_ir'_j$. Let $u_K(i)$ be the number of cross edges of $K$ at $a_i$ and $d_K(j)$ the number at $b_j$.
 
 A \emph{tube} is a sequence of rings $R^0,\dots,R^t$ on disjoint vertex sets and band patterns $K_1,\dots,K_t$, with
 the faces $K_\ell(R^{\ell-1},R^\ell)$. In a triangulation that contains a tube, a vertex $r^\ell_i$ of an inner ring
@@ -261,15 +287,17 @@ $[5,10]$ attains $\spr(G,5)$ then $\spr(G_j,5)-T_5(n+12j)=\spr(G,5)-T_5(n)$.
 
 \begin{proof}
 The band region of $G$ is an annulus bounded by $R^0$ and $R^1$; we replace it by an annulus made of $2j+1$ bands.
-The result is a triangulated sphere, and it is simplicial: every edge of the new annulus joins two vertices of one
-ring or of two consecutive rings, the vertices of the new rings are new, and within a band each cross edge occurs once
-(the twelve triangles are distinct, and a cross edge $r_ir'_j$ lies in exactly the two triangles of the band that
-contain it). The vertices of $R^0$ have degree $2+d(i)+u_{K_1}(i)$, with $d$ from the face(s) below $R^0$, as before;
+Each new band triangulates an annulus by the definition of a band pattern, and
+consecutive bands share exactly one ring and meet only along it, so the result is a triangulated sphere. It is
+simplicial: every new edge has an endpoint in a new ring, except the ring edges of $R^0$ and $R^1$, which keep one
+triangle on each side; within a band no edge is repeated; and two different bands share no cross edge, since their
+pairs of rings differ. The vertices of $R^0$ have degree $2+d(i)+u_{K_1}(i)$, with $d$ from the face(s) below $R^0$, as before;
 likewise $R^1$ keeps its degrees because the last band is again $K_1$; all other old vertices keep their stars. The
 new rings lie between consecutive bands $K_1\to K'$ or $K'\to K_1$, which are arcs of $\Gamma$, so each new ring has
-degrees $5^5\,11$. Finally $T_5(n+12)=T_5(n)+10$; the window $[5,10]$ gains $10j$ vertices, a window containing $11$
-but not $5$ gains $2j$, and the others gain none; windows $[a,a+5]$ with $a<5$ count at most as many vertices as
-$[5,10]$ since there are no degrees below $5$.
+degrees $5^5\,11$. Finally $T_5(n+12j)=T_5(n)+10j$. A window $[a,a+5]$ gains $10j$
+vertices if $a\le5$, gains $2j$ if $6\le a\le11$, and gains nothing otherwise; for $a<5$ it counts at most as many
+vertices as $[5,10]$ since there are no degrees below $5$. Hence if $[5,10]$ attains $\spr(G,5)$ it attains
+$\spr(G_j,5)=\spr(G,5)+10j$.
 \end{proof}
 
 \subsection{Bases}
@@ -304,7 +332,7 @@ $n\bmod12$ & first order & degree sequence of the base\\
 \bottomrule
 \end{tabular}
 \caption{For each residue $r\ne6$ a base whose family (Lemma~\ref{lem:insert}) attains $T_5$ at every order
-$\ge$ the first order with $n\equiv r\pmod{12}$. Files \texttt{bases/capbase5\_n*.json}.}
+$n\equiv r\pmod{12}$ at least the first order. Files \texttt{bases/capbase5\_n*.json}.}
 \label{tab:families}
 \end{table}
 
@@ -318,26 +346,31 @@ $u_j,\dots,u_{i}$, and add the faces $vu_iv'$ and $vu_jv'$. The order grows by o
 $\deg v+\deg v'=d+4$. If $v,u_i,u_j$ avoid the rings of the tube, the result contains the same tube and
 Lemma~\ref{lem:insert} applies to it (\texttt{splitbase5.py}).
 
+Four further orders have witnesses found by \texttt{vgen}: $45$, $46$, $55$ and $57$, with degree sequences
+$5^{37}6^311^5$, $5^{41}11\,12^4$, $5^{47}6\,11^7$, $5^{50}11^6\,14$ and $\spr(G,5)=T_5(n)$ (files
+\texttt{wit/q\_n45\_*}, \dots).
+
 \begin{proposition}\label{prop:plus1}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
 $\spr(G,5)\le T_5(n)+1$.
 \end{proposition}
 
 \begin{proof}
-For $n\le34$ the search of Table~\ref{tab:small} found such graphs: $5^{12}6^{n-12}$ (duals of fullerenes, which
-exist for $n\ge12$, $n\ne13$ \cite{GM1963}) for $n\le23$, and $5^{22}6^{n-24}11^2$ for $n=30,\dots,33$. Splitting
+For $n\le34$ the searches of Section~\ref{sec:small} found such graphs (data files \texttt{data/small\_k5\_*.txt}):
+$5^{12}6^{n-12}$ for $n\le23$ (duals of fullerenes, which exist for $n\ge12$, $n\ne13$ \cite{GM1963}),
+$5^{22}6^{n-24}11^2$ for $n=30,\dots,33$, and graphs with $\spr=T_5$ for the other orders. Splitting
 a vertex of the bases of orders $41$ and $53$ gives graphs of orders $42$ and $54$ with $\spr=T_5+1$ that are again
 bases in the sense of Lemma~\ref{lem:insert} (with the difference $\spr-T_5=1$); splitting the one of order $42$ once
-and twice gives orders $43$ and $44$. With Table~\ref{tab:families} and Lemma~\ref{lem:insert} every order is
-covered.
+and twice gives orders $43$ and $44$. The remaining orders $n\ge35$ are covered by Table~\ref{tab:families} with
+Lemma~\ref{lem:insert}, except $45$, $46$ and $57$, which have the witnesses above.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The lower bound $T_5(n)$ is Lemma~\ref{lem:window}, the upper bound $T_5(n)+1$ is Proposition~\ref{prop:plus1}.
 Part~(1) is Proposition~\ref{prop:small}. For part~(2), the orders up to $34$ come from Table~\ref{tab:small}; the
-orders $35$--$41$ and $47$--$53$ are bases; $45$, $46$, $55$ and $57$ have witnesses found by \texttt{vgen}
-(degree sequences $5^{37}6^311^5$, $5^{41}11\,12^4$, $5^{47}6\,11^7$, $5^{50}11^6\,14$; files \texttt{wit/}); and
-every $n\ge47$ with $n\not\equiv6\pmod{12}$ is covered by Table~\ref{tab:families}. Part~(3) is
+orders $35$--$41$ and $47$--$53$ are bases; $45$, $46$, $55$ and $57$ have the witnesses listed before
+Proposition~\ref{prop:plus1}; and every other $n\ge47$ with $n\not\equiv6\pmod{12}$ is covered by
+Table~\ref{tab:families}. Part~(3) is
 Corollary~\ref{cor:res0}.
 \end{proof}
 
@@ -356,20 +389,28 @@ The smallest open case of Question~\ref{q:odd} is $p=7$, order $54$, degree sequ
 \begin{enumerate}
 \item The icosahedral metric has holonomy in the binary icosahedral group $2I$ after lifting to $SU(2)$; the local
 holonomy at a vertex of degree $11$ has trace $2\cos(6\pi/5)$, and the product of the local holonomies is the identity.
-A class-by-class convolution in $2I$ (\texttt{holo2i.py}) shows that this condition holds for $p=7$. The
+A class-by-class convolution in $2I$ (\texttt{holo2i.py}) shows that this condition holds for $p=7$; by itself it
+excludes $p=1$ and $p=3$, and for $p=5$ every solution of the condition is coaxial, so it adds nothing to
+Proposition~\ref{prop:135} (output in \texttt{data/lowerbound\_checks.txt}, which also lists the result of the three
+tests on every degree sequence with $n\le34$ decided by exhaustive search). The
 octahedral and tetrahedral metrics (all angles $\pi/2$, resp.\ $2\pi/3$) give no condition here.
 \item A $\{5,11\}$-triangulation with $p=7$ has no orientation-preserving automorphism other than the identity.
-Such an automorphism of prime order $q$ acts as a rotation of the sphere with two fixed points, each a vertex, the
+By Whitney's theorem \cite{Whitney1932} the triangulation has a unique embedding, so an automorphism extends to a
+homeomorphism of the sphere, which can be chosen periodic; by the theorem of Brouwer, Ker\'ekj\'art\'o and Eilenberg
+\cite{Kerekjarto1919,Eilenberg1934} a periodic orientation-preserving homeomorphism of the sphere is conjugate to a
+rotation. Hence an automorphism of prime order $q$ acts as a rotation of the sphere with two fixed points, each a vertex, the
 midpoint of an edge or the centre of a face; a fixed vertex has degree divisible by $q$, a fixed edge midpoint needs
 $q=2$ and a fixed face centre $q=3$. For $q=2$ no vertex is fixed (both degrees are odd), so $p$ is even; for
 $q=3$ no vertex is fixed, so $3\mid p$; for $q=5$ no vertex of degree $11$ is fixed, so $5\mid p$; for $q=11$ at most
 two vertices of degree $11$ are fixed, so $p\equiv0,1,2\pmod{11}$; and for any other prime $q$ there is no
 possible fixed point.
 \item Degrees $5$ and $7$: the triangulations $5^{12+b}7^b$ do not exist for $b=1,3,5,7$ and exist for
-$b=2,4,6,8$, which suggests a parity rule; but $5^{21}7^9$ exists (\texttt{vgen}, file
-\texttt{data/coprime6\_seqs.txt}). For degree $15$, \cite{DDS2011} shows that $(\{5,15\},3)$-spheres with three
+$b=2,4,6,8$ \cite{K1paper}, which suggests a parity rule; but $5^{21}7^9$ exists (\texttt{vgen}, file
+\texttt{data/coprime6\_seqs.txt}). Likewise $5^{33}9^7$ exists \cite{K3paper}, although the same arguments exclude $5^{15}9$, $5^{21}9^3$ and
+$5^{27}9^5$ (Section~\ref{sec:intro}). For degree $15$, \cite{DDS2011} shows that $(\{5,15\},3)$-spheres with three
 faces of size $15$ exist. We know no reason why the number of vertices of degree $11$ should be even.
-\item None of the $366$ $\{5,11\}$-triangulations with $p=4$ and $p=6$ found by \texttt{vgen}, nor the witness
+\item None of the $366$ labelled $\{5,11\}$-triangulations with $p=4$ and $p=6$ found by \texttt{vgen} (files
+\texttt{data/pure511\_n36\_faces.txt}, \texttt{data/pure511\_n48\_faces.txt}), nor the witness
 $5^{47}6\,11^7$ of order $55$, yields a cap from which \texttt{capbuild.py} assembles a $\{5,11\}$-triangulation
 with odd $p$; edge-flip annealing did not find one either (but it also fails to find the existing ones for $p=4$).
 \end{enumerate}

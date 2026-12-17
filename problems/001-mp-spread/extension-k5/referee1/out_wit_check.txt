@@ -1,0 +1,24 @@
+q_n44_5-38_6-1_11-4_12-1.json EMPTY FILE (0 bytes)
+q_n45_5-37_6-3_11-5.json                 n=45 seq 5^37 6^3 11^5                mindeg 5 sp5-T5=0 name/seq agrees True
+q_n45_5-38_6-1_7-1_11-5.json             n=45 seq 5^38 6 7 11^5                mindeg 5 sp5-T5=0 name/seq agrees True
+q_n45_5-39_8-1_11-5.json                 n=45 seq 5^39 8 11^5                  mindeg 5 sp5-T5=0 name/seq agrees True
+q_n45_5-40_11-3_12-1_13-1.json           n=45 seq 5^40 11^3 12 13              mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-40_6-1_11-2_12-3.json            n=46 seq 5^40 6 11^2 12^3             mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-40_6-1_11-4_14-1.json            n=46 seq 5^40 6 11^4 14               mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-41_11-1_12-4.json                n=46 seq 5^41 11 12^4                 mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-41_11-2_12-2_13-1.json           n=46 seq 5^41 11^2 12^2 13            mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-41_11-3_13-2.json                n=46 seq 5^41 11^3 13^2               mindeg 5 sp5-T5=0 name/seq agrees True
+q_n46_5-41_11-4_15-1.json                n=46 seq 5^41 11^4 15                 mindeg 5 sp5-T5=0 name/seq agrees True
+q_n55_5-47_6-1_11-7.json                 n=55 seq 5^47 6 11^7                  mindeg 5 sp5-T5=0 name/seq agrees True
+q_n56_5-47_6-2_11-7.json                 n=56 seq 5^47 6^2 11^7                mindeg 5 sp5-T5=0 name/seq agrees True
+q_n56_5-48_7-1_11-7.json                 n=56 seq 5^48 7 11^7                  mindeg 5 sp5-T5=0 name/seq agrees True
+q_n57_5-49_6-1_11-5_12-2.json            n=57 seq 5^49 6 11^5 12^2             mindeg 5 sp5-T5=0 name/seq agrees True
+q_n57_5-50_11-6_14-1.json                n=57 seq 5^50 11^6 14                 mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n36.json                              n=36 seq 5^32 11^4                    mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n37.json                              n=37 seq 5^32 6 11^4                  mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n38.json                              n=38 seq 5^32 6^2 11^4                mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n39.json                              n=39 seq 5^32 6^3 11^4                mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n40.json                              n=40 seq 5^32 6^4 11^4                mindeg 5 sp5-T5=0 name/seq agrees True
+w5_n41.json                              n=41 seq 5^32 6^5 11^4                mindeg 5 sp5-T5=0 name/seq agrees True
+splitbase5_n44 = splitbase5_n43 with one vertex split (same labels): True [23]
+splitbase5_n43 = splitbase5_n42 with one vertex split (same labels): True [20]

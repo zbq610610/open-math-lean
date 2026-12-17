@@ -1,0 +1,1 @@
+loose patterns 2772 on cycles 288 non-annulus patterns on cycles 0

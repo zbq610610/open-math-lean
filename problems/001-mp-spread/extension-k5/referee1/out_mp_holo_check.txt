@@ -1,0 +1,37 @@
+p=1  d_1 = 1/5  (p/5 = 1/5)
+p=2  d_1 = 1  (p/5 = 2/5)
+p=3  d_1 = 3/5  (p/5 = 3/5)
+p=4  d_1 = 7/5  (p/5 = 4/5)
+p=5  d_1 = 1  (p/5 = 1)
+p=6  d_1 = 9/5  (p/5 = 6/5)
+p=7  d_1 = 7/5  (p/5 = 7/5)
+p=8  d_1 = 11/5  (p/5 = 8/5)
+p=9  d_1 = 9/5  (p/5 = 9/5)
+|2I| = 120
+class of trace 2cos(6pi/5): size 12
+p=1: #(g_1..g_p in C, product = 1) = 0
+p=2: #(g_1..g_p in C, product = 1) = 12
+p=3: #(g_1..g_p in C, product = 1) = 0
+p=4: #(g_1..g_p in C, product = 1) = 636
+p=5: #(g_1..g_p in C, product = 1) = 12
+p=6: #(g_1..g_p in C, product = 1) = 58620
+p=7: #(g_1..g_p in C, product = 1) = 63084
+p=8: #(g_1..g_p in C, product = 1) = 6447420
+p=9: #(g_1..g_p in C, product = 1) = 18957132
+Remark rem:57(2): p (number of degree-11 vertices) for which a rotation of prime order q is not excluded
+  p= 1: q in [11]
+  p= 2: q in [2, 11]
+  p= 3: q in [3]
+  p= 4: q in [2]
+  p= 5: q in [5]
+  p= 6: q in [2, 3]
+  p= 7: q in []
+  p= 8: q in [2]
+  p= 9: q in [3]
+  p=10: q in [2, 5]
+  p=11: q in [11]
+  p=12: q in [2, 3, 11]
+  p=13: q in [11]
+  p=14: q in [2]
+  p=15: q in [3, 5]
+p=5 solutions: 12  all of the form (g,g,g,g,g): True

@@ -1,0 +1,50 @@
+capbase5_n16.json n0=16 slack=0 seq 5^12 6^4  T5=16 sp5=16  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n17.json n0=17 slack=0 seq 5^12 6^5  T5=17 sp5=17  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n26.json n0=26 slack=0 seq 5^22 6^2 11^2  T5=24 sp5=24  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n27.json n0=27 slack=0 seq 5^22 6^3 11^2  T5=25 sp5=25  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n28.json n0=28 slack=0 seq 5^23 6^3 11 12  T5=26 sp5=26  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n29.json n0=29 slack=0 seq 5^23 6^4 11 12  T5=27 sp5=27  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n35.json n0=35 slack=0 seq 5^30 6 9 11^3  T5=32 sp5=32  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n36.json n0=36 slack=0 seq 5^32 11^4  T5=32 sp5=32  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n37.json n0=37 slack=0 seq 5^32 6 11^4  T5=33 sp5=33  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n38.json n0=38 slack=0 seq 5^32 6^2 11^4  T5=34 sp5=34  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n39.json n0=39 slack=0 seq 5^33 6^2 11^3 12  T5=35 sp5=35  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n40.json n0=40 slack=0 seq 5^33 6^3 11^3 12  T5=36 sp5=36  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n41.json n0=41 slack=0 seq 5^34 6^3 11^3 13  T5=37 sp5=37  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n47.json n0=47 slack=0 seq 5^41 10 11^5  T5=42 sp5=42  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n48.json n0=48 slack=0 seq 5^42 11^6  T5=42 sp5=42  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n49.json n0=49 slack=0 seq 5^42 6 11^6  T5=43 sp5=43  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n50.json n0=50 slack=0 seq 5^42 6^2 11^6  T5=44 sp5=44  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n51.json n0=51 slack=0 seq 5^42 6^3 11^6  T5=45 sp5=45  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n52.json n0=52 slack=0 seq 5^43 6^3 11^5 12  T5=46 sp5=46  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n53.json n0=53 slack=0 seq 5^44 6^2 7 11^5 12  T5=47 sp5=47  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n56.json n0=56 slack=0 seq 5^48 6 11^6 12  T5=49 sp5=49  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n58.json n0=58 slack=0 seq 5^50 6 11^6 14  T5=51 sp5=51  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n59.json n0=59 slack=0 seq 5^51 10 11^7  T5=52 sp5=52  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n60.json n0=60 slack=0 seq 5^52 11^8  T5=52 sp5=52  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n61.json n0=61 slack=0 seq 5^52 6 11^8  T5=53 sp5=53  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n62.json n0=62 slack=0 seq 5^52 6^2 11^8  T5=54 sp5=54  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n63.json n0=63 slack=0 seq 5^52 6^3 11^8  T5=55 sp5=55  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n64.json n0=64 slack=0 seq 5^52 6^4 11^8  T5=56 sp5=56  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n65.json n0=65 slack=0 seq 5^54 6^2 7 11^7 12  T5=57 sp5=57  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n67.json n0=67 slack=0 seq 5^58 11^8 12  T5=58 sp5=58  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n68.json n0=68 slack=0 seq 5^58 6 11^8 12  T5=59 sp5=59  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n69.json n0=69 slack=0 seq 5^57 6^3 11^9  T5=60 sp5=60  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n70.json n0=70 slack=0 seq 5^60 6 11^8 14  T5=61 sp5=61  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n71.json n0=71 slack=0 seq 5^61 10 11^9  T5=62 sp5=62  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n72.json n0=72 slack=0 seq 5^62 11^10  T5=62 sp5=62  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n74.json n0=74 slack=0 seq 5^62 6^2 11^10  T5=64 sp5=64  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n75.json n0=75 slack=0 seq 5^62 6^3 11^10  T5=65 sp5=65  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n76.json n0=76 slack=0 seq 5^62 6^4 11^10  T5=66 sp5=66  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n77.json n0=77 slack=0 seq 5^62 6^5 11^10  T5=67 sp5=67  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n79.json n0=79 slack=0 seq 5^68 11^10 12  T5=68 sp5=68  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n80.json n0=80 slack=0 seq 5^67 6^2 11^11  T5=69 sp5=69  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n81.json n0=81 slack=0 seq 5^69 6 11^9 12^2  T5=70 sp5=70  #K' with K1->K'->K1: 1  ok j<=3
+capbase5_n93.json n0=93 slack=0 seq 5^79 6 11^11 12^2  T5=80 sp5=80  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n42.json n0=42 slack=1 seq 5^34 6^4 11^3 13  T5=37 sp5=38  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n43.json n0=43 slack=1 seq 5^34 6^5 11^3 13  T5=38 sp5=39  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n44.json n0=44 slack=1 seq 5^35 6^4 7 11^3 13  T5=39 sp5=40  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n54.json n0=54 slack=1 seq 5^44 6^3 7 11^5 12  T5=47 sp5=48  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n66.json n0=66 slack=1 seq 5^54 6^3 7 11^7 12  T5=57 sp5=58  #K' with K1->K'->K1: 1  ok j<=3
+splitbase5_n78.json n0=78 slack=1 seq 5^62 6^6 11^10  T5=67 sp5=68  #K' with K1->K'->K1: 1  ok j<=3
+graphs checked 196 bad 0

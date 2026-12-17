@@ -29,6 +29,14 @@ def charcheck(F):
     for f in F:
         a,b,c=sorted(f,key=str); V|=f; Ec[(a,b)]+=1; Ec[(a,c)]+=1; Ec[(b,c)]+=1
     if any(v!=2 for v in Ec.values()) or len(V)-len(Ec)+len(F)!=2: return None
+    G0=defaultdict(set)
+    for (a,b) in Ec: G0[a].add(b); G0[b].add(a)
+    seen={next(iter(V))}; st=list(seen)
+    while st:
+        x=st.pop()
+        for y in G0[x]:
+            if y not in seen: seen.add(y); st.append(y)
+    if len(seen)!=len(V): return None   # connected
     Lk=defaultdict(list)
     for f in F:
         for v in f: Lk[v].append(tuple(f-{v}))

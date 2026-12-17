@@ -1,0 +1,12 @@
+words with 12 distinct triangles (distinct triangle sets): 2772
+of which triangulate an annulus with boundary a,b: 2736
+example of distinct-triangle word that is NOT an annulus: AAAAAABBBBBB offset 0
+patterns 2736 arcs 6480
+on directed cycles 288 on a 2-cycle 288
+self-loops 0
+gcd of closed-walk lengths through cycle vertices (BFS lower bound): 2
+some cycle of odd length exists: False
+pg6.pkl patterns 2736 same set as mine: True
+pg6 arcs 6480 same arc set: True
+pg6 oncyc 288 same set: True
+time 15.0s

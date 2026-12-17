@@ -1,0 +1,21 @@
+count_d0max.txt totals vs A081621: {12: (1, 1), 13: (0, 0), 14: (1, 1), 15: (1, 1), 16: (3, 3), 17: (4, 4), 18: (12, 12), 19: (23, 23), 20: (73, 73), 21: (192, 192), 22: (651, 651)}
+   n=18: #seq with sp5<=T5: 1, realisable: 0, iso classes: [0]
+   n=19: #seq with sp5<=T5: 2, realisable: 0, iso classes: [0, 0]
+   n=20: #seq with sp5<=T5: 4, realisable: 0, iso classes: [0, 0, 0, 0]
+   n=21: #seq with sp5<=T5: 7, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+   n=22: #seq with sp5<=T5: 12, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+count_d05.txt totals vs A081621: {12: (1, 1), 13: (0, 0), 14: (1, 1), 15: (1, 1), 16: (3, 3), 17: (4, 4), 18: (12, 12), 19: (23, 23), 20: (73, 73), 21: (192, 192), 22: (651, 651)}
+   n=18: #seq with sp5<=T5: 1, realisable: 0, iso classes: [0]
+   n=19: #seq with sp5<=T5: 2, realisable: 0, iso classes: [0, 0]
+   n=20: #seq with sp5<=T5: 4, realisable: 0, iso classes: [0, 0, 0, 0]
+   n=21: #seq with sp5<=T5: 7, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+   n=22: #seq with sp5<=T5: 12, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+count_nogenus.txt totals vs A081621: {12: (1, 1), 13: (0, 0), 14: (1, 1), 15: (1, 1), 16: (3, 3), 17: (4, 4), 18: (12, 12), 19: (23, 23), 20: (73, 73), 21: (192, 192), 22: (651, 651)}
+   n=18: #seq with sp5<=T5: 1, realisable: 0, iso classes: [0]
+   n=19: #seq with sp5<=T5: 2, realisable: 0, iso classes: [0, 0]
+   n=20: #seq with sp5<=T5: 4, realisable: 0, iso classes: [0, 0, 0, 0]
+   n=21: #seq with sp5<=T5: 7, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+   n=22: #seq with sp5<=T5: 12, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+count_d0max_23_24.txt totals vs A081621: {23: (2070, 2070), 24: (7290, 7290)}
+   n=23: #seq with sp5<=T5: 19, realisable: 0, iso classes: [0, 0, 0, 0, 0]
+   n=24: #seq with sp5<=T5: 1, realisable: 1, iso classes: [1]

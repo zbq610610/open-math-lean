@@ -1,0 +1,22 @@
+bases (slack 0): 43 [16, 17, 26, 27, 28, 29, 35, 36, 37, 38, 39, 40, 41, 47, 48, 49, 50, 51, 52, 53, 56, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 79, 80, 81, 93]
+bases_plus1 (slack 1): [42, 43, 44, 54, 66, 78]
+residue table (smallest base per residue mod 12):
+   0: 36  5^32 11^4
+   1: 37  5^32 6 11^4
+   2: 26  5^22 6^2 11^2
+   3: 27  5^22 6^3 11^2
+   4: 16  5^12 6^4
+   5: 17  5^12 6^5
+   6: none
+   7: 67  5^58 11^8 12
+   8: 56  5^48 6 11^6 12
+   9: 69  5^57 6^3 11^9
+  10: 58  5^50 6 11^6 14
+  11: 35  5^30 6 9 11^3
+n in [12,600) with no construction at <= T5+1: [13]
+n in [12,600), n!=13, with no construction at T5, not = 6 mod 12: [19, 20, 21, 22, 23, 31, 32, 33, 43, 44]
+                                 ... and = 6 mod 12: [18, 30, 42, 54, 66, 78, 90, 102] ...
+Theorem main(2) claimed set minus constructed set: []
+35..41 all bases? True  47..53 all bases? True
+needed from wit/ beyond bases for n>=45: [45, 46, 55, 57]
+Prop plus1 as written (Table families + splits + n<=34): uncovered [45, 46, 57]

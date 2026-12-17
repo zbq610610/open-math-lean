@@ -1,0 +1,33 @@
+n 12 T5 12 s 0 #seq(sp5<=T5) 1 | data: #seq 1 same set True realisable 1 first-number==sp5 True
+n 14 T5 14 s 2 #seq(sp5<=T5) 2 | data: #seq 2 same set True realisable 1 first-number==sp5 True
+n 15 T5 15 s 3 #seq(sp5<=T5) 3 | data: #seq 3 same set True realisable 1 first-number==sp5 True
+n 16 T5 16 s 4 #seq(sp5<=T5) 5 | data: #seq 5 same set True realisable 2 first-number==sp5 True
+n 17 T5 17 s 5 #seq(sp5<=T5) 7 | data: #seq 7 same set True realisable 2 first-number==sp5 True
+n 18 T5 17 s 0 #seq(sp5<=T5) 1 | data: #seq 1 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^6 sols 1 sp5-T5=1
+n 19 T5 18 s 1 #seq(sp5<=T5) 2 | data: #seq 2 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^7 sols 1 sp5-T5=1
+n 20 T5 19 s 2 #seq(sp5<=T5) 4 | data: #seq 4 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^8 sols 1 sp5-T5=1
+n 21 T5 20 s 3 #seq(sp5<=T5) 7 | data: #seq 7 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^9 sols 1 sp5-T5=1
+n 22 T5 21 s 4 #seq(sp5<=T5) 12 | data: #seq 12 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^10 sols 1 sp5-T5=1
+n 23 T5 22 s 5 #seq(sp5<=T5) 19 | data: #seq 19 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^12 6^11 sols 1 sp5-T5=1
+n 24 T5 22 s 0 #seq(sp5<=T5) 1 | data: #seq 1 same set True realisable 1 first-number==sp5 True
+n 25 T5 23 s 1 #seq(sp5<=T5) 2 | data: #seq 2 same set True realisable 1 first-number==sp5 True
+n 26 T5 24 s 2 #seq(sp5<=T5) 5 | data: #seq 5 same set True realisable 2 first-number==sp5 True
+n 27 T5 25 s 3 #seq(sp5<=T5) 9 | data: #seq 9 same set True realisable 3 first-number==sp5 True
+n 28 T5 26 s 4 #seq(sp5<=T5) 17 | data: #seq 17 same set True realisable 7 first-number==sp5 True
+n 29 T5 27 s 5 #seq(sp5<=T5) 28 | data: #seq 28 same set True realisable 14 first-number==sp5 True
+n 30 T5 27 s 0 #seq(sp5<=T5) 1 | data: #seq 1 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^22 6^6 11^2 sols 1 sp5-T5=1
+n 31 T5 28 s 1 #seq(sp5<=T5) 2 | data: #seq 2 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^22 6^7 11^2 sols 1 sp5-T5=1
+n 32 T5 29 s 2 #seq(sp5<=T5) 5 | data: #seq 5 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^22 6^8 11^2 sols 1 sp5-T5=1
+n 33 T5 30 s 3 #seq(sp5<=T5) 10 | data: #seq 10 same set True realisable 0 first-number==sp5 True | T5+1 witness 5^22 6^9 11^2 sols 1 sp5-T5=1
+n 34 T5 31 s 4 #seq(sp5<=T5) 19 | data: #seq 19 same set True realisable 8 first-number==sp5 True
+n 35 T5 32 s 5 #seq(sp5<=T5) 33
+n 36 T5 32 s 0 #seq(sp5<=T5) 1 | not in data: 5^32 11^4
+n 37 T5 33 s 1 #seq(sp5<=T5) 2 | not in data: 5^33 11^3 12^1; 5^32 6^1 11^4
+n 38 T5 34 s 2 #seq(sp5<=T5) 5 | not in data: 5^34 11^3 13^1; 5^34 11^2 12^2; 5^33 6^1 11^3 12^1; 5^33 7^1 11^4; 5^32 6^2 11^4
+n 39 T5 35 s 3 #seq(sp5<=T5) 10
+n 40 T5 36 s 4 #seq(sp5<=T5) 20
+n 41 T5 37 s 5 #seq(sp5<=T5) 35
+n 42 T5 37 s 0 #seq(sp5<=T5) 1 | not in data: 5^37 11^5
+n 43 T5 38 s 1 #seq(sp5<=T5) 2 | not in data: 5^38 11^4 12^1; 5^37 6^1 11^5
+n 44 T5 39 s 2 #seq(sp5<=T5) 5 | not in data: 5^39 11^4 13^1; 5^39 11^3 12^2; 5^38 6^1 11^4 12^1; 5^38 7^1 11^5; 5^37 6^2 11^5
+all data sets agree: True

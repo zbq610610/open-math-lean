@@ -68,3 +68,12 @@ s = 0 且 B 奇，等号时只能是纯 {5,11} 的 5^(12+5B) 11^B。
 
 MP(n,5,5) = T5(n) + [n ∈ E]，E ⊇ {18–23, 30–33, 42}，可能还有 43、44、69，
 以及（若 n=54 不存在）所有 n ≡ 6 (mod 12)。
+
+## 第一轮审稿后补的文件（2026-12-17）
+
+- `referee1/`：第一轮审稿的报告和复核脚本（结论：证明和计算无误，要求补文档）。
+- `data/lowerbound_checks.txt`：mpcheck / holo2i / obstruct5 对 n ≤ 34 所有穷举过的序列的结果，以及纯 {5,11} p=1..7。
+  2I 单独就排除 p=1、3；p=5 的 2I 解全是共轴的。
+- `data/pure511_n36_faces.txt`、`data/pure511_n48_faces.txt`：vgen 找到的 p=4（66 个）和 p=6（300 个）带标号的例子。
+- `vgen64.c`（只把 MAXN 从 40 改成 64）和 `vgensplit.c`（加 `-p RES MOD D`，在深度 D 按序号分块，分块结果相加等于整体）。
+- n=43、44 剩下的序列和 p=7（n=54）用 vgensplit 分块穷举，结果写到 `data/vgen43_44/` 和 `data/vgen54/`。
