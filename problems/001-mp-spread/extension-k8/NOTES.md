@@ -19,3 +19,5 @@ Result (paper-k8, not yet reviewed): MP(n,5,8) = T8(n) + [21 <= n <= 26] for n >
   before it found anything.
   verifybase8_out.txt: 132 graphs (j<=3), 0 bad. Every residue mod 18 has a base; 48 = 5^44 14^4 (p=4) and
   57 = 5^52 14^5 (p=5) give every p >= 4.
+- No-genus rerun for the exceptions: compile extension-k5/vgen64.c with -DNOGENUS (here /tmp/k1/vg/vgen_ng64),
+  VGEN=<that binary> ./run_small.sh 21 22 23 24 25 26 > data/small_k8_exc_nogenus.txt: 45 sequences, none realised.

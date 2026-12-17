@@ -30,7 +30,7 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,8)\ge T_8(
 show that $\MP(n,5,8)=T_8(n)+1$ for $21\le n\le26$ and $\MP(n,5,8)=T_8(n)$ for every other $n\ge12$, $n\ne13$.
 On the way we show that a triangulation whose degrees are all $5$ and $14$, with $p$ vertices of degree $14$,
 exists if and only if $p\ne1$. In contrast to $k=5$ and $k=7$, where the analogous question for an odd number
-of large vertices is open, here every odd $p\ge3$ is realised. The proofs are
+of large vertices is open from some point on, here every odd $p\ge3$ is realised. The proofs are
 computer-assisted: the lower bounds for $21\le n\le26$ rest on exhaustive search, and the upper bounds on
 constructed graphs checked by computer.
 \end{abstract}
@@ -76,8 +76,7 @@ The case $p=1$ is known \cite[Theorem~1]{DDS2011}. For $p=3$, Dutour Sikiri\'c, 
 spherical maps whose faces are pentagons and three $b$-gons exist for $b\equiv2,4,5,6,8\pmod{10}$, in particular
 for $b=14$; their maps need not be $3$-connected. We find a $3$-connected one (order $39$). For comparison, the
 analogous triangulations with degrees $\{5,11\}$, $\{5,12\}$ and $\{5,13\}$ do not exist with three large
-vertices \cite{K5paper,K6paper,K7paper}, and with an odd number of large vertices the cases $\{5,11\}$ and
-$\{5,13\}$ remain open.
+vertices \cite{K5paper,K6paper,K7paper}, and the cases of an odd number $p\ge7$ of vertices of degree $11$ and of an odd number $p\ge5$ of vertices of degree $13$ remain open. For $\{5,12\}$ every $p\notin\{1,3\}$ occurs \cite{K6paper}, so $k=8$ also differs from $k=6$ at $p=3$.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -157,7 +156,7 @@ For $21\le n\le26$ every triangulation of order $n$ with minimum degree $5$ has 
 \end{proposition}
 
 \begin{proof}
-This is the exhaustive search of Table~\ref{tab:small}; for $n=21$ it is also Corollary~\ref{cor:res3} with the case $p=1$ of Theorem~\ref{thm:514}. A second run with the genus pruning step of \texttt{vgen} switched off also finds no realisation (\texttt{data/small\_k8\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
+This is the exhaustive search of Table~\ref{tab:small}; for $n=21$ it is also Corollary~\ref{cor:res3} with \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}). A second run with the genus pruning step of \texttt{vgen} switched off also finds no realisation (\texttt{data/small\_k8\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
 \end{proof}
 
 \section{The upper bound}\label{sec:upper}
@@ -179,28 +178,27 @@ $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at 
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
 $\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^8,14\}$. There are $218709$ band patterns of ring length $9$
 (\texttt{bandpatterns.py}), and $1134$ of them lie on directed cycles of $\Gamma$ (\texttt{lib\_k.py} with
-\texttt{KWIN=8}). Some of them carry loops, which would give tubes of period $9$, but all bases below use cycles of length $2$.
+\texttt{KWIN=8}). Of these, $1116$ lie on cycles of length $2$, and $18$ carry loops, which would give tubes of period $9$; all bases below use closed walks of length $2$. The pattern graph is cached in \texttt{extension-k6/pg8.pkl}.
 
 \begin{lemma}\label{lem:insert}
 Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $9$-cycles $R^0,R^1$ such
-that the $18$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $K_1$ lies on a cycle $K_1\to K'\to K_1$ of
-$\Gamma$. For $j\ge0$ let $G_j$ be obtained by replacing the band by the tube with patterns $K_1,(K',K_1)^j$ between
-$R^0$ and $R^1$, using $2j$ new rings. Then $G_j$ is a triangulation of order $n+18j$ with minimum degree $5$, its
-degree multiset is that of $G$ together with $16j$ vertices of degree $5$ and $2j$ of degree $14$, and if the
-window $[5,13]$ attains $\spr(G,8)$ then $\spr(G_j,8)-T_8(n+18j)=\spr(G,8)-T_8(n)$.
+that the $18$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $\Gamma$ has a closed walk $K_1\to K'\to K_1$ of length $2$ (possibly $K'=K_1$). For $q\ge0$ let $G_q$ be obtained by replacing the band by the tube with patterns $K_1,(K',K_1)^q$ between
+$R^0$ and $R^1$, using $2q$ new rings. Then $G_q$ is a triangulation of order $n+18q$ with minimum degree $5$, its
+degree multiset is that of $G$ together with $16q$ vertices of degree $5$ and $2q$ of degree $14$, and if the
+window $[5,13]$ attains $\spr(G,8)$ then $\spr(G_q,8)-T_8(n+18q)=\spr(G,8)-T_8(n)$.
 \end{lemma}
 
 \begin{proof}
 This is the argument of \cite[Lemma~7]{K6paper} with rings of length $9$. The band region of $G$ is an annulus
-bounded by $R^0$ and $R^1$; we replace it by an annulus made of $2j+1$ bands. Each band triangulates an annulus,
+bounded by $R^0$ and $R^1$; we replace it by an annulus made of $2q+1$ bands. Each band triangulates an annulus,
 and consecutive bands share exactly one ring and meet only along it, so the result is a triangulated sphere. It is
 simplicial: every new edge has an endpoint in a new ring; the ring edges of $R^0$ and $R^1$ keep one triangle on
 each side; within a band no edge is repeated; and two different bands share no cross edge, since their pairs of
 rings differ. The vertices of $R^0$ and $R^1$ keep their degrees, because the first and the last band is $K_1$ as
 before, and all other old vertices keep their stars. Each new ring lies between two bands joined by an arc of
-$\Gamma$, so it has degrees $5^8\,14$. Finally $T_8(n+18j)=T_8(n)+16j$. A window $[a,a+8]$ gains $16j$ vertices if
-$-3\le a\le5$, gains $2j$ if $6\le a\le14$, and nothing otherwise; and windows with $a<5$ count at most as many
-vertices as $[5,13]$. Hence if $[5,13]$ attains $\spr(G,8)$ then it attains $\spr(G_j,8)=\spr(G,8)+16j$.
+$\Gamma$, so it has degrees $5^8\,14$. Finally $T_8(n+18q)=T_8(n)+16q$. A window $[a,a+8]$ gains $16q$ vertices if
+$-3\le a\le5$, gains $2q$ if $6\le a\le14$, and nothing otherwise; and windows with $a<5$ count at most as many
+vertices as $[5,13]$. Hence if $[5,13]$ attains $\spr(G,8)$ then it attains $\spr(G_q,8)=\spr(G,8)+16q$.
 \end{proof}
 
 \subsection{Bases}
@@ -213,8 +211,7 @@ lie on cycles of $\Gamma$ (\texttt{capbuild\_k.py} with \texttt{KWIN=8}). We fou
 \[
 36\text{--}38,\ 43\text{--}60,\ 63\text{--}65,\ 75\text{--}78,\ 93\text{--}96,\ 111 .
 \]
-Table~\ref{tab:families} lists the smallest base in each residue class modulo $18$. The bases of orders $48$ and
-$57$ are $\{5,14\}$-triangulations with $p=4$ and $p=5$.
+Table~\ref{tab:families} lists the smallest base in each residue class modulo $18$. The bases of orders $48$, $57$, $75$, $93$ and $111$ are $\{5,14\}$-triangulations, with $p=4$, $5$, $7$, $9$ and $11$.
 
 \begin{table}[ht]
 \centering
@@ -247,17 +244,17 @@ $\spr(G,8)=T_8(n)+1$ if $21\le n\le26$ and $\spr(G,8)=T_8(n)$ otherwise.
 Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
 $n\le20$ every one has $\spr(G,8)\le n=T_8(n)$, and for $21\le n\le26$ every one has $\spr(G,8)\le n=T_8(n)+1$,
 with equality by Proposition~\ref{prop:small}. For $27\le n\le35$ and $39\le n\le42$ the search of
-Section~\ref{sec:small} and further \texttt{vgen} runs give graphs with $\spr=T_8$; they are stored in
+Section~\ref{sec:small} and further runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (outputs in \texttt{extension-k8/data/wit/}) give graphs with $\spr=T_8$; they are stored in
 \texttt{extension-k8/wit/} (orders $27$--$35$, $39$--$42$). The orders $36$--$38$ and every $n\ge43$ are covered
 by Table~\ref{tab:families}: in each residue class modulo $18$ the smallest base is at most the first order
 $\ge43$ of that class.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:514}]
-For $p=0$ take the icosahedron. The search found $5^{28}14^2$ at order $30$ ($p=2$) and $5^{36}14^3$ at order $39$
+For $p=0$ take the icosahedron. The search found $5^{28}14^2$ at order $30$ ($p=2$; file \texttt{extension-k8/wit/w8\_n30\_5-28\_14-2.json}) and $5^{36}14^3$ at order $39$
 ($p=3$; file \texttt{extension-k8/wit/w8\_n39\_5-36\_14-3.json}). The bases of orders $48$ and $57$ are
 $\{5,14\}$-triangulations with $p=4$ and $p=5$, and by Lemma~\ref{lem:insert} their families give every $p\ge4$.
-The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}, or the search at order $21$).
+The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}); the search at order $21$ agrees.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -279,11 +276,12 @@ run with \texttt{KWIN=8}.
 \texttt{/tmp/k1/vg/vgen64}).
 \item \texttt{bandpatterns.py}, \texttt{lib\_k.py}, \texttt{tubecycles\_k.py 8 9}: band patterns and the pattern
 graph.
-\item \texttt{capbuild\_k.py}: the search for bases (\texttt{data/capbuild8\_run*.txt}).
+\item \texttt{KWIN=8 python3 ../extension-k6/capbuild\_k.py} \textit{TMAX sources}: the search for bases. Run~1 (\texttt{data/capbuild8\_run1.txt}): \texttt{TMAX}$=1$, sources the bases and stored graphs of \texttt{extension-k7} and \texttt{wit/w8\_n27}--\texttt{n33}. Run~2 (\texttt{data/capbuild8\_run2.txt}): \texttt{TMAX}$=2$, \texttt{MODT=18 TARGET=3,4,5,6}, the same sources and the bases of run~1, stopped after the residues were found. A third run (\texttt{data/capbuild8\_run3.txt}) was stopped before it found anything.
 \texttt{KWIN=8 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase8\_n*.json} rebuilds every base with
-$j=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
+$q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
 every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,8)=T_8(n)$: $132$ graphs, no
 failure (\texttt{data/verifybase8\_out.txt}).
+\item The no-genus rerun: \texttt{extension-k5/vgen64.c} compiled with \texttt{-DNOGENUS}, passed in \texttt{VGEN}, and \texttt{./run\_small.sh 21 22 23 24 25 26} (\texttt{data/small\_k8\_exc\_nogenus.txt}).
 \item \texttt{KWIN=8 python3 ../extension-k6/wit2json.py} \textit{in} \textit{out}: converts a \texttt{vgen} output
 in \texttt{data/wit/vgen\_*.txt} into the stored graph \texttt{wit/w8\_n*.json} and checks it.
 \end{itemize}
