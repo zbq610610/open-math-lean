@@ -9,8 +9,12 @@ Usage: python3 capbuild.py TMAX witness.json [...]"""
 import sys, os, json, pickle, itertools
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-P6,UD,E,oncyc=pickle.load(open('/tmp/k1/pg6.pkl','rb'))
+_pk=os.path.join(os.path.dirname(os.path.abspath(__file__)),'pg6.pkl')
+if not os.path.exists(_pk):
+    import subprocess; subprocess.run([sys.executable,'patterngraph5.py'],cwd=os.path.dirname(os.path.abspath(__file__)),check=True)
+P6,UD,E,oncyc=pickle.load(open(_pk,'rb'))
 TMAX=int(sys.argv[1])
+PURE=bool(os.environ.get('PURE'))
 TARGET=set(map(int,os.environ['TARGET'].split(','))) if os.environ.get('TARGET') else None
 ON=set(oncyc)
 def c5(d): return d-5 if d<=10 else d-11
@@ -83,19 +87,31 @@ for f in sys.argv[2:]:
 print('caps',len(caps),flush=True)
 # compatibility tables: bottom (cap ring = 'a' side of K, uses u_K) and top (cap ring = 'b' side, uses d_K)
 bot=defaultdict(list); top=defaultdict(list); seenb=defaultdict(set); seent=defaultdict(set)
+byU=defaultdict(list); byD=defaultdict(list)
+def _rings():
+    vals=[(5,0),(11,0)] if PURE else [(d,c5(d)) for d in range(5,17)]
+    out=[]
+    def rec(i,acc,c):
+        if i==6: out.append(tuple(acc)); return
+        for d,cd in vals:
+            if c+cd<=5: rec(i+1,acc+[d],c+cd)
+    rec(0,[],0); return out
+RINGS=_rings()
+for K in ON: byU[UD[K][0]].append(K); byD[UD[K][1]].append(K)
 for ci,(f,c,S,faces,x,ideg) in enumerate(caps):
+    if PURE and not set(ideg.values())<={5,11}: continue
+    dsum=tuple(sorted(Counter(ideg.values()).items()))
     xs={tuple(o):tuple(x[c.index(v)] for v in o) for o in orients(c)}
-    for K in ON:
-        u,d=UD[K]
-        for o,xo in xs.items():
-            ru=tuple(2+a+b for a,b in zip(xo,u))
-            if min(ru)>=5 and sum(map(c5,ru))<=5:
-                key=(ru,len(S),tuple(sorted(Counter(ideg.values()).items())))
-                if key not in seenb[K]: seenb[K].add(key); bot[K].append((ci,o,ru))
-            rd=tuple(2+a+b for a,b in zip(xo,d))
-            if min(rd)>=5 and sum(map(c5,rd))<=5:
-                key=(rd,len(S),tuple(sorted(Counter(ideg.values()).items())))
-                if key not in seent[K]: seent[K].add(key); top[K].append((ci,o,rd))
+    for o,xo in xs.items():
+        for ring in RINGS:
+            uvec=tuple(r-2-a for r,a in zip(ring,xo))
+            if min(uvec)<0: continue
+            for K in byU.get(uvec,()):
+                key=(ring,len(S),dsum)
+                if key not in seenb[K]: seenb[K].add(key); bot[K].append((ci,o,ring))
+            for K in byD.get(uvec,()):
+                key=(ring,len(S),dsum)
+                if key not in seent[K]: seent[K].add(key); top[K].append((ci,o,ring))
 print('bottom-compatible',sum(map(len,bot.values())),'top-compatible',sum(map(len,top.values())),flush=True)
 os.makedirs('bases',exist_ok=True)
 found={}
