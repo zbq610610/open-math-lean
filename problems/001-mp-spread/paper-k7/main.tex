@@ -83,10 +83,9 @@ Is there a $\{5,13\}$-triangulation with an odd number of vertices of degree $13
 
 The case $p=1$ is known \cite[Theorem~1]{DDS2011}, and $p=3$ follows from \cite[Theorem~3]{DDS2011}: trivalent
 spherical maps whose faces are pentagons and three $b$-gons exist only for $b\equiv2,4,5,6,8\pmod{10}$, and
-$13\equiv3$. Our search confirms $p=3$ independently. The structure is the same as for $k=5$, where the question
+$13\equiv3$; the search of Section~\ref{sec:small} at order $36$ confirms this. The structure is the same as for $k=5$, where the question
 is about $\{5,11\}$-triangulations with an odd number $p\ge7$ of vertices of degree $11$ \cite{K5paper}; for $k=6$
-every $p\notin\{1,3\}$ occurs \cite{K6paper}. For degree $13$ the angle constraints of Mondello and Panov exclude
-only $p=1$ (Remark~\ref{rem:mp}), so the first open case is $p=5$, order $52$.
+every $p\notin\{1,3\}$ occurs \cite{K6paper}. For degree $13$ the angle constraints of Mondello and Panov exclude only $p=1$ (Remark~\ref{rem:mp}); with \cite[Theorem~3]{DDS2011} for $p=3$, the first open case is $p=5$, order $52$.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -131,7 +130,7 @@ to the integer vectors with odd coordinate sum), with equality only if the holon
 $\vartheta_i-1=8/5$; the nearest integer vector is $(2,\dots,2)$, at distance $2p/5$, and its coordinate sum is even,
 so one coordinate has to move to $1$, at extra cost $1/5$. The condition reads $(2p+1)/5\ge1$: it excludes exactly
 $p=1$, and for $p=2$ equality holds, so the holonomy is coaxial, which is consistent because with two cone points
-the monodromy group is cyclic. The monodromy lies in the binary icosahedral group $2I$, and the class-by-class test
+the monodromy group is cyclic. The case $p=1$ also follows directly: with one cone point the monodromy is trivial, so the developing map extends over the sphere minus the cone point and the cone angle is an integer multiple of $2\pi$, which $2\pi\cdot\frac{13}{5}$ is not. The monodromy lies in the binary icosahedral group $2I$, and the class-by-class test
 \texttt{extension-k5/holo2i.py} of \cite{K5paper} excludes $p=1$ and $p=3$ and passes every other $p\le9$.
 \end{remark}
 
@@ -279,7 +278,7 @@ Proposition~\ref{prop:upper}; part~(3) is Corollary~\ref{cor:res4}.
 \end{proof}
 
 \section{The odd case}\label{sec:odd}
-For $p=5$ (order $52$, sequence $5^{47}13^5$) an exhaustive \texttt{vgen} run is in progress.
+For $p=5$ (order $52$, sequence $5^{47}13^5$) we have not completed an exhaustive \texttt{vgen} run, and the case is open.
 \textbf{[Draft note.]} The base of order $53$, $5^{47}6\,13^5$, has five vertices of degree $13$ but one extra
 vertex of degree $6$.
 
@@ -291,14 +290,13 @@ All data and programs are in the directory \texttt{problems/001-mp-spread/extens
 run with \texttt{KWIN=7}.
 \begin{itemize}
 \item \texttt{run\_small.sh} (run from \texttt{extension-k7}), with \texttt{allseq\_k.py} and
-\texttt{vgen\_first.sh}: Table~\ref{tab:small}; output in \texttt{data/small\_k7\_*.txt}.
+\texttt{vgen\_first.sh}: Table~\ref{tab:small}; output in \texttt{data/small\_k7\_*.txt}. The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path is passed in the variable \texttt{VGEN}.
 \item \texttt{bandpatterns.py}, \texttt{lib\_k.py}, \texttt{tubecycles\_k.py 7 8}: band patterns and the pattern
 graph.
 \item \texttt{capbuild\_k.py}: the search for bases (\texttt{data/capbuild7\_run*.txt}). \texttt{verifybase\_k.py}
-rebuilds every base with $j=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge
+rebuilds every base with $j=0,\dots,3$ inserted periods (with \texttt{SLACK=1} the split bases, $j=0,\dots,4$) and checks with a separate sphere test (simple, every edge
 in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum degree and
-$\spr(G,7)=T_7(n)$: $164$ graphs, no failure (\texttt{data/verifybase7\_out.txt}); with \texttt{SLACK=1} the split
-bases, $20$ graphs, no failure (\texttt{data/verifybase7\_plus1\_out.txt}).
+$\spr(G,7)=T_7(n)$: $164$ graphs, no failure (\texttt{data/verifybase7\_out.txt}); for the split bases $20$ graphs, no failure (\texttt{data/verifybase7\_plus1\_out.txt}).
 \item \texttt{wit2json.py}: converts and checks the stored graphs (\texttt{wit/w7\_n*.json}).
 \end{itemize}
 \end{sloppypar}
