@@ -191,13 +191,3 @@
 26 5:26 20:1 labelled_solutions= 0
 == n 28 T7 26
 26 5:26 13:2 labelled_solutions= 1
-== n 29 T7 27
-27 5:26 6:1 13:2 labelled_solutions= 0
-27 5:27 13:1 14:1 labelled_solutions= 0
--- none at T7; T7+1:
-28 5:19 6:9 13:1 labelled_solutions= 1
-28 5:26 6:2 13:2 labelled_solutions= 1
-28 5:27 7:1 13:2 labelled_solutions= 0
-28 5:28 14:2 labelled_solutions= 1
-28 5:27 6:1 13:1 14:1 labelled_solutions= 0
-28 5:28 13:1 15:1 labelled_solutions= 0

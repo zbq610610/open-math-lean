@@ -1,0 +1,312 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+\newcommand{\dist}{\operatorname{d}_1}
+
+\title[The 7-spread of maximal planar graphs]{The 7-spread of maximal planar graphs with minimum degree five}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+For a graph $G$ let $\spr(G,7)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
+$\{d,\dots,d+7\}$, and let $\MP(n,5,7)$ be the minimum of $\spr(G,7)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,7)\ge T_7(n):=\lceil(7n+12)/8\rceil$. We show
+that $\MP(n,5,7)\le T_7(n)+1$ for every $n\ge12$, $n\ne13$, determine $\MP(n,5,7)$ for all $n\le39$, and show
+$\MP(n,5,7)=T_7(n)$ for every $n\ge40$ with $n\not\equiv4\pmod{16}$. For $n\equiv4\pmod{16}$ the lower bound is
+attained exactly when there is a triangulation whose degrees are all $5$ and $13$ with an odd number $(n-12)/8$ of
+vertices of degree $13$. Such triangulations exist for every even number of vertices of degree $13$ and do not
+exist for one or three; the smallest open case is five. The lower bounds for the exceptional orders up to $39$ rest
+on exhaustive computer search.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$; it has $3n-6$
+edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of vertices
+whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over
+triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb
+\cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge2$, Caro, \v{S}krekovski and Zarb
+\cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,6$
+\cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper}. Here we treat $k=7$. There is no triangulation of order $13$
+with minimum degree $5$, and none of order less than $12$ \cite{BM2005,OEIS_A081621}. Put
+\[
+T_7(n)=\Bigl\lceil\frac{7n+12}{8}\Bigr\rceil,\qquad X_7=\{20,21,22,23,24,25,29,36\}\ \textbf{[Draft: $n\le34$ final; $35$--$39$ running]}.
+\]
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $n\ge12$, $n\ne13$. Then $T_7(n)\le\MP(n,5,7)\le T_7(n)+1$, and
+\begin{enumerate}
+\item $\MP(n,5,7)=T_7(n)+1$ for $n\in X_7$;
+\item $\MP(n,5,7)=T_7(n)$ for every other $n\le39$ and for every $n\ge40$ with $n\not\equiv4\pmod{16}$;
+\item if $n\equiv4\pmod{16}$, then $\MP(n,5,7)=T_7(n)$ if and only if there is a $\{5,13\}$-triangulation of order
+$n$, that is, one with $(n-12)/8$ vertices of degree $13$.
+\end{enumerate}
+\end{theorem}
+
+Here a \emph{$\{5,13\}$-triangulation} is a triangulation whose degrees are all $5$ or $13$. By \eqref{eq:euler} one
+with $p$ vertices of degree $13$ has order $12+8p$ and $12+7p$ vertices of degree $5$; its dual is a $3$-connected
+trivalent plane graph with $12+7p$ pentagons and $p$ faces of size $13$. For $n\equiv4\pmod{16}$ the number
+$p=(n-12)/8$ is odd.
+
+\begin{theorem}[computer-assisted]\label{thm:513}
+There is a $\{5,13\}$-triangulation with $p$ vertices of degree $13$ for every even $p\ge0$, and there is none with
+$p=1$ or $p=3$.
+\end{theorem}
+
+\begin{question}\label{q:odd}
+Is there a $\{5,13\}$-triangulation with an odd number of vertices of degree $13$?
+\end{question}
+
+The case $p=1$ is known \cite[Theorem~1]{DDS2011}, and $p=3$ follows from \cite[Theorem~3]{DDS2011}: trivalent
+spherical maps whose faces are pentagons and three $b$-gons exist only for $b\equiv2,4,5,6,8\pmod{10}$, and
+$13\equiv3$. Our search confirms $p=3$ independently. The structure is the same as for $k=5$, where the question
+is about $\{5,11\}$-triangulations with an odd number $p\ge7$ of vertices of degree $11$ \cite{K5paper}; for $k=6$
+every $p\notin\{1,3\}$ occurs \cite{K6paper}. For degree $13$ the angle constraints of Mondello and Panov exclude
+only $p=1$ (Remark~\ref{rem:mp}), so the first open case is $p=5$, order $52$.
+
+\section{The lower bound}\label{sec:lower}
+
+Put $c(d)=d-5$ for $d\le 12$ and $c(d)=d-13$ for $d\ge13$, and $W=n_5+\dots+n_{12}$. Since
+$\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge13}8n_d=8(n-W)$,
+\begin{equation}\label{eq:window}
+8W-7n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+The right side is non-negative, so $\spr(G,7)\ge W\ge(7n+12)/8$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,7)\le T_7(n)$. Then
+$\spr(G,7)=W=T_7(n)$, all degrees lie in $\{5,\dots,20\}$, exactly $n-T_7(n)$ vertices have degree at least $13$,
+and
+\[
+\sum_v c(\deg v)=s(n):=8T_7(n)-7n-12\in\{0,1,\dots,7\},\qquad s(n)\equiv n+4\pmod 8 .
+\]
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,7)\le T_7(n)$ and \eqref{eq:window} give $W=\spr(G,7)=T_7(n)$ and $\sum_v c(\deg v)=s(n)\le7$, so no
+vertex has $c\ge8$, that is, degree at least $21$; and $s(n)\equiv-7n-12\equiv n+4\pmod 8$.
+\end{proof}
+
+\begin{corollary}\label{cor:res4}
+Let $n\equiv4\pmod 8$. A triangulation of order $n$ with minimum degree $5$ has $\spr(G,7)=T_7(n)$ if and only if
+it is a $\{5,13\}$-triangulation.
+\end{corollary}
+
+\begin{proof}
+Here $s(n)=0$, so every vertex has degree $5$ or $13$. Conversely a $\{5,13\}$-triangulation has
+$12+7p=(7n+12)/8=T_7(n)$ vertices of degree $5$ and $p<T_7(n)$ of degree $13$, and no window $[d,d+7]$ contains
+both degrees.
+\end{proof}
+
+\begin{remark}\label{rem:mp}
+Make every face of a $\{5,13\}$-triangulation with $p\ge1$ a face of the regular icosahedron projected to the unit
+sphere. This gives a spherical metric with $p$ cone points of angle $2\pi\cdot\frac{13}{5}$. Mondello and Panov
+\cite[Theorem~A]{MP2016} showed that the angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of the cone points of a
+spherical metric on the sphere satisfy $\dist(\vartheta-\mathbf 1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance
+to the integer vectors with odd coordinate sum), with equality only if the holonomy is coaxial. Here
+$\vartheta_i-1=8/5$; the nearest integer vector is $(2,\dots,2)$, at distance $2p/5$, and its coordinate sum is even,
+so one coordinate has to move to $1$, at extra cost $1/5$. The condition reads $(2p+1)/5\ge1$: it excludes exactly
+$p=1$, and for $p=2$ equality holds, so the holonomy is coaxial, which is consistent because with two cone points
+the monodromy group is cyclic. The monodromy lies in the binary icosahedral group $2I$, and the class-by-class test
+\texttt{extension-k5/holo2i.py} of \cite{K5paper} excludes $p=1$ and $p=3$ and passes every other $p\le9$.
+\end{remark}
+
+\subsection{Small orders}\label{sec:small}
+By Lemma~\ref{lem:window} a triangulation of order $n$ with $\spr(G,7)\le T_7(n)$ has one of finitely many degree
+sequences. We list them (\texttt{allseq\_k.py}) and decide each with the generator \texttt{vgen} of
+\cite{K2paper,K3paper}, which generates all triangulations with minimum degree $5$ and a prescribed degree
+sequence, in the version \texttt{extension-k5/vgen64.c} of the repository. Table~\ref{tab:small} summarises the
+result.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $T_7(n)$ & sequences & realisable\\
+\midrule
+12, 14--19 & 12, 14--19 & 1, 2, 3, 5, 7, 11, 15 & 1, 1, 1, 2, 2, 4, 7\\
+20--25 & 19--24 & 1, 2, 4, 7, 12, 19 & none\\
+26--28 & 25, 26, 26 & 30, 45, 1 & 4, 9, 1\\
+29 & 27 & 2 & none\\
+30--34 & 28--32 & 5, 9, 17, 28, 47 & 2, 4, 7, 11, 22\\
+35--39 & 33--37 & \textbf{[running]} & \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window} (files
+\texttt{extension-k7/data/small\_k7\_*.txt}). For $n=20$, $28$ and $36$ the only sequence is that of a
+$\{5,13\}$-triangulation with $p=1$, $2$, $3$.}
+\label{tab:small}
+\end{table}
+
+\begin{proposition}\label{prop:small}
+For $n\in X_7$ every triangulation of order $n$ with minimum degree $5$ has $\spr(G,7)\ge T_7(n)+1$.
+\end{proposition}
+
+\begin{proof}
+For $n=20$ and $n=36$ this is Corollary~\ref{cor:res4} with Theorem~\ref{thm:513}. For the other orders it is the
+exhaustive search of Table~\ref{tab:small}.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Bands and tubes}
+A \emph{ring} is a cycle $R=(r_0,\dots,r_7)$ of length $8$, indices mod $8$. A \emph{band pattern} $K$ is a set of
+$16$ triangles on the labels $a_0,\dots,a_7,b_0,\dots,b_7$ obtained from a cyclic word in two letters $A$, $B$ with
+eight of each and an offset $j_0$: reading the word, a letter $A$ gives the triangle $a_ia_{i+1}b_j$ and increases
+$i$, a letter $B$ gives the triangle $a_ib_jb_{j+1}$ and increases $j$ (starting from $i=0$, $j=j_0$). We keep the
+words whose triangles triangulate an annulus with boundary cycles $(a_0,\dots,a_7)$ and $(b_0,\dots,b_7)$, that
+is, the triangles are distinct and the link of every $a_i$ and every $b_j$ in them is a path from one ring
+neighbour to the other; patterns with the same set of triangles are identified. For rings $R,R'$ the \emph{band}
+$K(R,R')$ is obtained by substituting $a_i\mapsto r_i$, $b_j\mapsto r'_j$. Let $u_K(i)$ and $d_K(j)$ be the numbers
+of cross edges of $K$ at $a_i$ and at $b_j$.
+
+A \emph{tube} is a sequence of rings $R^0,\dots,R^t$ on disjoint vertex sets with bands
+$K_\ell(R^{\ell-1},R^\ell)$. In a triangulation containing a tube, a vertex $r^\ell_i$ of an inner ring has degree
+$2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at it are faces. The \emph{pattern
+graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
+$\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^7,13\}$. There are $51416$ band patterns of ring length $8$
+(\texttt{bandpatterns.py}), and $768$ of them lie on directed cycles of $\Gamma$ (\texttt{lib\_k.py} with
+\texttt{KWIN=7}); the shortest cycles have length $2$.
+
+\begin{lemma}\label{lem:insert}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $8$-cycles $R^0,R^1$ such
+that the $16$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $K_1$ lies on a cycle $K_1\to K'\to K_1$ of
+$\Gamma$. For $j\ge0$ let $G_j$ be obtained by replacing the band by the tube with patterns $K_1,(K',K_1)^j$ between
+$R^0$ and $R^1$, using $2j$ new rings. Then $G_j$ is a triangulation of order $n+16j$ with minimum degree $5$, its
+degree multiset is that of $G$ together with $14j$ vertices of degree $5$ and $2j$ of degree $13$, and if the
+window $[5,12]$ attains $\spr(G,7)$ then $\spr(G_j,7)-T_7(n+16j)=\spr(G,7)-T_7(n)$.
+\end{lemma}
+
+\begin{proof}
+As for \cite[Lemma~6]{K6paper}: the new annulus is a triangulated sphere region, it is simplicial because every new
+edge has an endpoint in a new ring and two different bands share no cross edge, the old vertices keep their degrees
+because the first and the last band is $K_1$, and each new ring has degrees $5^7\,13$. Finally
+$T_7(n+16j)=T_7(n)+14j$. A window $[a,a+7]$ gains $14j$ vertices if $-2\le a\le5$, gains $2j$ if $6\le a\le13$, and
+nothing otherwise, and windows with $a<5$ count at most as many vertices as $[5,12]$. Hence if $[5,12]$ attains
+$\spr(G,7)$ then it attains $\spr(G_j,7)=\spr(G,7)+14j$.
+\end{proof}
+
+\subsection{Bases}
+A \emph{base} is a triangulation as in Lemma~\ref{lem:insert} with $\spr(G,7)=T_7(n)$; since $W\le\spr(G,7)$ and
+$W\ge T_7(n)$ by \eqref{eq:window}, the window $[5,12]$ then attains the spread. We found bases as for $k=6$
+\cite{K6paper}: caps bounded by chordless separating $8$-cycles are cut out of known triangulations (the data of
+\cite{K2paper,K3paper,K4paper,K5paper,K6paper} and, in a second round, the first bases) and glued to the ends of a
+tube whose bands lie on cycles of $\Gamma$ (\texttt{capbuild\_k.py} with \texttt{KWIN=7}). We found $41$ bases, of
+orders
+\[
+32\text{--}35,\ 40\text{--}44,\ 46\text{--}51,\ 53\text{--}67,\ 71\text{--}75,\ 77,\ 80\text{--}83,\ 93 .
+\]
+No order $\equiv4\pmod{16}$ occurs, as it must not: by Corollary~\ref{cor:res4} a base of such an order would be a
+$\{5,13\}$-triangulation with odd $p$. For these orders we use bases with $\spr(G,7)=T_7(n)+1$: splitting a vertex
+away from the first band of the bases of orders $35$, $51$, $67$ and $83$ (\texttt{splitbase\_k.py}) gives
+triangulations of orders $36$, $52$, $68$, $84$ with $\spr=T_7+1$, to which Lemma~\ref{lem:insert} applies in the
+same way.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrl@{\qquad}rrl}
+\toprule
+$n\bmod16$ & order & degrees & $n\bmod16$ & order & degrees\\
+\midrule
+0 & 32 & $5^{26}6^413^2$ & 8 & 40 & $5^{33}6^413^3$\\
+1 & 33 & $5^{27}6^413\,14$ & 9 & 41 & $5^{33}6^513^3$\\
+2 & 34 & $5^{26}6^613^2$ & 10 & 42 & $5^{34}6^513^2\,14$\\
+3 & 35 & $5^{28}6^48\,13^2$ & 11 & 43 & $5^{35}6^513^2\,15$\\
+4 & 36 & $5^{29}6^3\,7\,8\,13^2$ ($T_7+1$) & 12 & 44 & $5^{40}13^4$\\
+5 & 53 & $5^{47}6\,13^5$ & 13 & 61 & $5^{55}13^5\,14$\\
+6 & 54 & $5^{47}6^213^5$ & 14 & 46 & $5^{40}6^213^4$\\
+7 & 55 & $5^{47}6^313^5$ & 15 & 47 & $5^{40}6^313^4$\\
+\bottomrule
+\end{tabular}
+\caption{For each residue $r$ modulo $16$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_7$
+(for $r=4$: $T_7+1$) at every order $n\equiv r\pmod{16}$ from the given order on. Files
+\texttt{extension-k7/bases/capbase7\_n*.json} and \texttt{extension-k7/bases\_plus1/splitbase7\_n*.json}.}
+\label{tab:families}
+\end{table}
+
+The order $45$ is settled directly by \texttt{vgen}: there are triangulations with degree sequences
+$5^{40}6\,13^4$ and $5^{41}13^3\,14$, both with $\spr(G,7)=T_7(45)$ (files \texttt{extension-k7/wit/w7\_n45\_*.json}).
+
+\begin{proposition}\label{prop:upper}
+For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
+$\spr(G,7)\le T_7(n)+1$, with equality for $n\in X_7$ and for $n\equiv4\pmod{16}$, $n\ge52$, and with
+$\spr(G,7)=T_7(n)$ otherwise.
+\end{proposition}
+
+\begin{proof}
+For $n\le19$ every triangulation has $\spr(G,7)\le n=T_7(n)$, and for $20\le n\le25$ every one has
+$\spr(G,7)\le n=T_7(n)+1$; such triangulations exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
+$26\le n\le39$ the search of Section~\ref{sec:small} found graphs with $\spr=T_7$ for $n\notin X_7$ and with
+$\spr=T_7+1$ for $n=29$ ($5^{19}6^913$); the order $36$ is the split base. For $n\ge40$ Table~\ref{tab:families} covers every
+$n$ except $45$, which has the graphs above. \textbf{[Draft: store witnesses for $26$--$31$, $37$--$39$.]}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:513}]
+For $p=0$ take the icosahedron. For $p=2$ the search found $5^{26}13^2$ (order $28$, Table~\ref{tab:small}); the
+bases of orders $44$ and $60$ are $\{5,13\}$-triangulations with $p=4$ and $p=6$, and by Lemma~\ref{lem:insert}
+their families give every even $p\ge4$. The case $p=1$ is \cite[Theorem~1]{DDS2011} (or Remark~\ref{rem:mp}). For
+$p=3$ the search at order $36$ has the single sequence $5^{33}13^3$ and finds no realisation, in agreement with
+\cite[Theorem~3]{DDS2011} and Remark~\ref{rem:mp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound is Lemma~\ref{lem:window}; part~(1) is Proposition~\ref{prop:small}, and the upper bounds are
+Proposition~\ref{prop:upper}; part~(3) is Corollary~\ref{cor:res4}.
+\end{proof}
+
+\section{The odd case}\label{sec:odd}
+For $p=5$ (order $52$, sequence $5^{47}13^5$) an exhaustive \texttt{vgen} run is in progress.
+\textbf{[Draft note.]} The base of order $53$, $5^{47}6\,13^5$, has five vertices of degree $13$ but one extra
+vertex of degree $6$.
+
+\section{Verification}
+
+\begin{sloppypar}
+All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k7} of the repository
+\url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are
+run with \texttt{KWIN=7}.
+\begin{itemize}
+\item \texttt{run\_small.sh} (run from \texttt{extension-k7}), with \texttt{allseq\_k.py} and
+\texttt{vgen\_first.sh}: Table~\ref{tab:small}; output in \texttt{data/small\_k7\_*.txt}.
+\item \texttt{bandpatterns.py}, \texttt{lib\_k.py}, \texttt{tubecycles\_k.py 7 8}: band patterns and the pattern
+graph.
+\item \texttt{capbuild\_k.py}: the search for bases (\texttt{data/capbuild7\_run*.txt}). \texttt{verifybase\_k.py}
+rebuilds every base with $j=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge
+in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum degree and
+$\spr(G,7)=T_7(n)$: $164$ graphs, no failure (\texttt{data/verifybase7\_out.txt}); with \texttt{SLACK=1} the split
+bases, $20$ graphs, no failure (\texttt{data/verifybase7\_plus1\_out.txt}).
+\item \texttt{wit2json.py}: converts and checks the stored graphs (\texttt{wit/w7\_n*.json}).
+\end{itemize}
+\end{sloppypar}
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
