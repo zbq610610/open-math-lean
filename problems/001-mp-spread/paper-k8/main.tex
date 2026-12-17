@@ -28,7 +28,7 @@ For a graph $G$ let $\spr(G,8)$ be the largest number of vertices of $G$ whose d
 $\{d,\dots,d+8\}$, and let $\MP(n,5,8)$ be the minimum of $\spr(G,8)$ over all maximal planar graphs of order $n$
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,8)\ge T_8(n):=\lceil(8n+12)/9\rceil$. We
 show that $\MP(n,5,8)=T_8(n)+1$ for $21\le n\le26$ and $\MP(n,5,8)=T_8(n)$ for every other $n\ge12$, $n\ne13$.
-On the way we show that a triangulation whose degrees are all $5$ and $14$, with $p$ vertices of degree $14$,
+On the way we show that a triangulation whose degrees are all equal to $5$ or $14$, with $p$ vertices of degree $14$,
 exists if and only if $p\ne1$. In contrast to $k=5$ and $k=7$, where the analogous question for an odd number
 of large vertices is open from some point on, here every odd $p\ge3$ is realised. The proofs are
 computer-assisted: the lower bounds for $21\le n\le26$ rest on exhaustive search, and the upper bounds on
@@ -74,7 +74,7 @@ There is a $\{5,14\}$-triangulation with $p$ vertices of degree $14$ if and only
 The case $p=1$ is known \cite[Theorem~1]{DDS2011}. For $p=3$, Dutour Sikiri\'c, Deza and Shtogrin
 \cite[Theorem~3]{DDS2011} show, by their theorem together with their list of the cases for $a=5$, that trivalent
 spherical maps whose faces are pentagons and three $b$-gons exist for $b\equiv2,4,5,6,8\pmod{10}$, in particular
-for $b=14$; their maps need not be $3$-connected. We find a $3$-connected one (order $39$). For comparison, the
+for $b=14$; their maps need not be $3$-connected. We find a $3$-connected one (order $39$); its triangulation is even $4$-connected, the three vertices of degree $14$ are pairwise at distance $2$. For comparison, the
 analogous triangulations with degrees $\{5,11\}$, $\{5,12\}$ and $\{5,13\}$ do not exist with three large
 vertices \cite{K5paper,K6paper,K7paper}, and the cases of an odd number $p\ge7$ of vertices of degree $11$ and of an odd number $p\ge5$ of vertices of degree $13$ remain open. For $\{5,12\}$ every $p\notin\{1,3\}$ occurs \cite{K6paper}, so $k=8$ also differs from $k=6$ at $p=3$.
 
@@ -244,7 +244,7 @@ $\spr(G,8)=T_8(n)+1$ if $21\le n\le26$ and $\spr(G,8)=T_8(n)$ otherwise.
 Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
 $n\le20$ every one has $\spr(G,8)\le n=T_8(n)$, and for $21\le n\le26$ every one has $\spr(G,8)\le n=T_8(n)+1$,
 with equality by Proposition~\ref{prop:small}. For $27\le n\le35$ and $39\le n\le42$ the search of
-Section~\ref{sec:small} and further runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (outputs in \texttt{extension-k8/data/wit/}) give graphs with $\spr=T_8$; they are stored in
+Section~\ref{sec:small} and further runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the sequence as tokens $d$\texttt{:}\textit{count}) (outputs in \texttt{extension-k8/data/wit/}) give graphs with $\spr=T_8$; they are stored in
 \texttt{extension-k8/wit/} (orders $27$--$35$, $39$--$42$). The orders $36$--$38$ and every $n\ge43$ are covered
 by Table~\ref{tab:families}: in each residue class modulo $18$ the smallest base is at most the first order
 $\ge43$ of that class.
@@ -277,6 +277,7 @@ run with \texttt{KWIN=8}.
 \item \texttt{bandpatterns.py}, \texttt{lib\_k.py}, \texttt{tubecycles\_k.py 8 9}: band patterns and the pattern
 graph.
 \item \texttt{KWIN=8 python3 ../extension-k6/capbuild\_k.py} \textit{TMAX sources}: the search for bases. Run~1 (\texttt{data/capbuild8\_run1.txt}): \texttt{TMAX}$=1$, sources the bases and stored graphs of \texttt{extension-k7} and \texttt{wit/w8\_n27}--\texttt{n33}. Run~2 (\texttt{data/capbuild8\_run2.txt}): \texttt{TMAX}$=2$, \texttt{MODT=18 TARGET=3,4,5,6}, the same sources and the bases of run~1, stopped after the residues were found. A third run (\texttt{data/capbuild8\_run3.txt}) was stopped before it found anything.
+\item
 \texttt{KWIN=8 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase8\_n*.json} rebuilds every base with
 $q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
 every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,8)=T_8(n)$: $132$ graphs, no
