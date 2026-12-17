@@ -1,4 +1,4 @@
-# n=32 (T6=30): the 12 sequences missing from small_k6_b.txt (first run stopped after 35 of 47), plus the 35th line rerun; vgen64 -1, no time limit
+# n=32 (T6=30): the 12 sequences missing from small_k6_b.txt (the first run aborted after 35 of 47 on its 3000 s limit), plus the 35th line rerun; command: vgen64 32 SEQ -1 with no time limit (TIMEOUT would mean undecided; none occurred)
 30 5:29 6:1 14:1 15:1 labelled_solutions= 0
 30 5:28 6:2 13:1 15:1 labelled_solutions= 0
 30 5:27 6:3 12:1 15:1 labelled_solutions= 0

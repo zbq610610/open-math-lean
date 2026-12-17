@@ -6,7 +6,7 @@ for n in "$@"; do
   T=$(( (6*n+12+6)/7 ))
   echo "== n $n T6 $T"
   python3 allseq_k.py $n 6 $T $EXE
-  if ! python3 allseq_k.py $n 6 $T $EXE first | grep -qv "labelled_solutions= 0"; then
+  if ! python3 allseq_k.py $n 6 $T $EXE first | grep -q "labelled_solutions= [1-9]"; then
     echo "-- none at T6; T6+1:"; python3 allseq_k.py $n 6 $((T+1)) $EXE first | tail -1
   fi
 done
