@@ -1,0 +1,63 @@
+== n 22 T9 21
+21 5:21 15:1 labelled_solutions= 0
+-- none at T9; T9+1:
+22 5:12 6:10 labelled_solutions= 1
+== n 23 T9 22
+22 5:21 6:1 15:1 labelled_solutions= 0
+22 5:22 16:1 labelled_solutions= 0
+-- none at T9; T9+1:
+23 5:12 6:11 labelled_solutions= 1
+== n 24 T9 23
+23 5:21 6:2 15:1 labelled_solutions= 0
+23 5:22 7:1 15:1 labelled_solutions= 0
+23 5:22 6:1 16:1 labelled_solutions= 0
+23 5:23 17:1 labelled_solutions= 0
+-- none at T9; T9+1:
+24 5:12 6:12 labelled_solutions= 1
+== n 25 T9 24
+24 5:21 6:3 15:1 labelled_solutions= 0
+24 5:23 8:1 15:1 labelled_solutions= 0
+24 5:22 6:1 7:1 15:1 labelled_solutions= 0
+24 5:22 6:2 16:1 labelled_solutions= 0
+24 5:23 7:1 16:1 labelled_solutions= 0
+24 5:23 6:1 17:1 labelled_solutions= 0
+24 5:24 18:1 labelled_solutions= 0
+-- none at T9; T9+1:
+25 5:12 6:13 labelled_solutions= 1
+== n 26 T9 25
+25 5:21 6:4 15:1 labelled_solutions= 0
+25 5:24 9:1 15:1 labelled_solutions= 0
+25 5:23 6:1 8:1 15:1 labelled_solutions= 0
+25 5:22 6:2 7:1 15:1 labelled_solutions= 0
+25 5:23 7:2 15:1 labelled_solutions= 0
+25 5:22 6:3 16:1 labelled_solutions= 0
+25 5:24 8:1 16:1 labelled_solutions= 0
+25 5:23 6:1 7:1 16:1 labelled_solutions= 0
+25 5:23 6:2 17:1 labelled_solutions= 0
+25 5:24 7:1 17:1 labelled_solutions= 0
+25 5:24 6:1 18:1 labelled_solutions= 0
+25 5:25 19:1 labelled_solutions= 0
+-- none at T9; T9+1:
+26 5:12 6:14 labelled_solutions= 1
+== n 27 T9 26
+26 5:21 6:5 15:1 labelled_solutions= 0
+26 5:25 10:1 15:1 labelled_solutions= 0
+26 5:24 6:1 9:1 15:1 labelled_solutions= 0
+26 5:23 6:2 8:1 15:1 labelled_solutions= 0
+26 5:22 6:3 7:1 15:1 labelled_solutions= 0
+26 5:24 7:1 8:1 15:1 labelled_solutions= 0
+26 5:23 6:1 7:2 15:1 labelled_solutions= 0
+26 5:22 6:4 16:1 labelled_solutions= 0
+26 5:25 9:1 16:1 labelled_solutions= 0
+26 5:24 6:1 8:1 16:1 labelled_solutions= 0
+26 5:23 6:2 7:1 16:1 labelled_solutions= 0
+26 5:24 7:2 16:1 labelled_solutions= 0
+26 5:23 6:3 17:1 labelled_solutions= 0
+26 5:25 8:1 17:1 labelled_solutions= 0
+26 5:24 6:1 7:1 17:1 labelled_solutions= 0
+26 5:24 6:2 18:1 labelled_solutions= 0
+26 5:25 7:1 18:1 labelled_solutions= 0
+26 5:25 6:1 19:1 labelled_solutions= 0
+26 5:26 20:1 labelled_solutions= 0
+-- none at T9; T9+1:
+27 5:12 6:15 labelled_solutions= 1
