@@ -1,0 +1,7 @@
+bases_plus1/splitbase5_n42.json n0 42 cycle length 2 checked j<=5
+bases_plus1/splitbase5_n43.json n0 43 cycle length 2 checked j<=5
+bases_plus1/splitbase5_n44.json n0 44 cycle length 2 checked j<=5
+bases_plus1/splitbase5_n54.json n0 54 cycle length 2 checked j<=5
+bases_plus1/splitbase5_n66.json n0 66 cycle length 2 checked j<=5
+bases_plus1/splitbase5_n78.json n0 78 cycle length 2 checked j<=5
+checked 36 bad 0

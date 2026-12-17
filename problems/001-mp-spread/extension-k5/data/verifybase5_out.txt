@@ -29,6 +29,7 @@ bases/capbase5_n64.json n0 64 cycle length 2 checked j<=5
 bases/capbase5_n65.json n0 65 cycle length 2 checked j<=5
 bases/capbase5_n67.json n0 67 cycle length 2 checked j<=5
 bases/capbase5_n68.json n0 68 cycle length 2 checked j<=5
+bases/capbase5_n69.json n0 69 cycle length 2 checked j<=5
 bases/capbase5_n70.json n0 70 cycle length 2 checked j<=5
 bases/capbase5_n71.json n0 71 cycle length 2 checked j<=5
 bases/capbase5_n72.json n0 72 cycle length 2 checked j<=5
@@ -40,4 +41,4 @@ bases/capbase5_n79.json n0 79 cycle length 2 checked j<=5
 bases/capbase5_n80.json n0 80 cycle length 2 checked j<=5
 bases/capbase5_n81.json n0 81 cycle length 2 checked j<=5
 bases/capbase5_n93.json n0 93 cycle length 2 checked j<=5
-checked 252 bad 0
+checked 258 bad 0
