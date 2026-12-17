@@ -9,12 +9,12 @@ so one period adds 16 vertices (14 of degree 5, 2 of degree 13) and raises sp7 a
 
 - run_small.sh n...: small orders, output data/small_k7_*.txt.
 - capbuild run 1 (sources: all earlier bases/witnesses, k=2..6): 38 bases, orders 32-35, 40-44, 46-51, 53-60,
-  62-67, 71-75, 80-83 (bases/); verifybase7_out.txt: 164 graphs (j<=3), 0 bad.
+  62-67, 71-75, 80-83 (bases/); verifybase7_out.txt (all 41 bases): 164 graphs (j<=3), 0 bad.
 - Residues mod 16 without a base after run 1: 4 and 13.
   * n ≡ 4 (mod 16) means odd p for {5,13}: p=1 excluded (Mondello-Panov / DDS Thm 1); p=3 (n=36): DDS Thm 3
     says ({5,b},3)-spheres with three b-gons need b ≡ 2,4,5,6,8 mod 10, and 13 ≡ 3, so none.  p=5 (n=52):
-    vgen 5:47 13:5 running.  This is the analogue of the k=5 question (odd p for {5,11}).
-  * residue 13: capbuild run 2 targeted (bases2/).
+    exhaustive vgen run for 5:47 13:5 not completed (stopped); open.  This is the analogue of the k=5 question (odd p for {5,11}).
+  * residue 13: capbuild run 2 targeted (MODT=16 TARGET=13; data/capbuild7_run2.txt) added bases 61, 77, 93 to bases/, 41 bases in all.
 - n=45: vgen witnesses 5^40 6 13^4 and 5^41 13^3 14 (wit/).
 - Residue 4 mod 16 at T7+1: splitbase_k.py (extension-k6) on bases 35/51/67/83 -> bases_plus1/ orders 36/52/68/84;
   verifybase SLACK=1: 20 graphs, 0 bad.

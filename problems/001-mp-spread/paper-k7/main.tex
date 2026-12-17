@@ -80,8 +80,7 @@ $p=1$ or $p=3$.
 Is there a $\{5,13\}$-triangulation with an odd number of vertices of degree $13$?
 \end{question}
 
-The case $p=1$ is known \cite[Theorem~1]{DDS2011}, and $p=3$ follows from \cite[Theorem~3]{DDS2011}: trivalent
-spherical maps whose faces are pentagons and three $b$-gons exist only for $b\equiv2,4,5,6,8\pmod{10}$, and
+The case $p=1$ is known \cite[Theorem~1]{DDS2011}, and $p=3$ follows from \cite[Theorem~3]{DDS2011}: by their theorem together with their list of the cases for $a=5$, trivalent spherical maps whose faces are pentagons and three $b$-gons exist only for $b\equiv2,4,5,6,8\pmod{10}$, and
 $13\equiv3$; the search of Section~\ref{sec:small} at order $36$ confirms this. The structure is the same as for $k=5$, where the question
 is about $\{5,11\}$-triangulations with an odd number $p\ge7$ of vertices of degree $11$ \cite{K5paper}; for $k=6$
 every $p\notin\{1,3\}$ occurs \cite{K6paper}. For degree $13$ the angle constraints of Mondello and Panov exclude only $p=1$ (Remark~\ref{rem:mp}); with \cite[Theorem~3]{DDS2011} for $p=3$, the first open case is $p=5$, order $52$.
@@ -202,12 +201,16 @@ window $[5,12]$ attains $\spr(G,7)$ then $\spr(G_j,7)-T_7(n+16j)=\spr(G,7)-T_7(n
 \end{lemma}
 
 \begin{proof}
-As for \cite[Lemma~6]{K6paper}: the new annulus is a triangulated sphere region, it is simplicial because every new
-edge has an endpoint in a new ring and two different bands share no cross edge, the old vertices keep their degrees
-because the first and the last band is $K_1$, and each new ring has degrees $5^7\,13$. Finally
-$T_7(n+16j)=T_7(n)+14j$. A window $[a,a+7]$ gains $14j$ vertices if $-2\le a\le5$, gains $2j$ if $6\le a\le13$, and
-nothing otherwise, and windows with $a<5$ count at most as many vertices as $[5,12]$. Hence if $[5,12]$ attains
-$\spr(G,7)$ then it attains $\spr(G_j,7)=\spr(G,7)+14j$.
+This is the argument of \cite[Lemma~7]{K6paper} with rings of length $8$. The band region of $G$ is an annulus
+bounded by $R^0$ and $R^1$; we replace it by an annulus made of $2j+1$ bands. Each band triangulates an annulus,
+and consecutive bands share exactly one ring and meet only along it, so the result is a triangulated sphere. It is
+simplicial: every new edge has an endpoint in a new ring; the ring edges of $R^0$ and $R^1$ keep one triangle on
+each side; within a band no edge is repeated; and two different bands share no cross edge, since their pairs of
+rings differ. The vertices of $R^0$ and $R^1$ keep their degrees, because the first and the last band is $K_1$ as
+before, and all other old vertices keep their stars. Each new ring lies between two bands joined by an arc of
+$\Gamma$, so it has degrees $5^7\,13$. Finally $T_7(n+16j)=T_7(n)+14j$. A window $[a,a+7]$ gains $14j$ vertices if
+$-2\le a\le5$, gains $2j$ if $6\le a\le13$, and nothing otherwise; and windows with $a<5$ count at most as many
+vertices as $[5,12]$. Hence if $[5,12]$ attains $\spr(G,7)$ then it attains $\spr(G_j,7)=\spr(G,7)+14j$.
 \end{proof}
 
 \subsection{Bases}
@@ -288,14 +291,14 @@ All data and programs are in the directory \texttt{problems/001-mp-spread/extens
 run with \texttt{KWIN=7}.
 \begin{itemize}
 \item \texttt{run\_small.sh} (run from \texttt{extension-k7}), with \texttt{allseq\_k.py} and
-\texttt{vgen\_first.sh}: Table~\ref{tab:small}; output in \texttt{data/small\_k7\_*.txt}. The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path is passed in the variable \texttt{VGEN}.
+\texttt{vgen\_first.sh}: \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and the files \texttt{data/small\_k7\_*.txt} are that output (Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
 \item \texttt{bandpatterns.py}, \texttt{lib\_k.py}, \texttt{tubecycles\_k.py 7 8}: band patterns and the pattern
 graph.
 \item \texttt{capbuild\_k.py}: the search for bases (\texttt{data/capbuild7\_run*.txt}). \texttt{verifybase\_k.py}
 rebuilds every base with $j=0,\dots,3$ inserted periods (with \texttt{SLACK=1} the split bases, $j=0,\dots,4$) and checks with a separate sphere test (simple, every edge
 in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum degree and
-$\spr(G,7)=T_7(n)$: $164$ graphs, no failure (\texttt{data/verifybase7\_out.txt}); for the split bases $20$ graphs, no failure (\texttt{data/verifybase7\_plus1\_out.txt}).
-\item \texttt{wit2json.py}: converts and checks the stored graphs (\texttt{wit/w7\_n*.json}).
+$\spr(G,7)=T_7(n)$: $164$ graphs, no failure (\texttt{data/verifybase7\_out.txt}); for the split bases $20$ graphs, no failure (\texttt{data/verifybase7\_plus1\_out.txt}). The commands are \texttt{KWIN=7 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase7\_n*.json} and \texttt{SLACK=1 KWIN=7 python3 ../extension-k6/verifybase\_k.py 4 bases\_plus1/*.json}.
+\item \texttt{KWIN=7 python3 ../extension-k6/wit2json.py} \textit{in} \textit{out}: converts a \texttt{vgen} output in \texttt{data/wit/vgen\_*.txt} into the stored graph \texttt{wit/w7\_n*.json} and checks it.
 \end{itemize}
 \end{sloppypar}
 
