@@ -10,7 +10,7 @@ Nothing here is reviewed; no paper yet.
 - Small orders (run_small.sh, data/small_k9_a.txt n=12..28, small_k9_b.txt n=29..31, small_k9_c.txt n=32..34):
   n = 12..34 all exhaustive; no realisation at T9 for n = 22..27 and n = 33 (n=13 has no triangulation with min degree 5); each of these
   is realised at T9+1 (5^12 6^(n-12) for n=22..27, 5^21 6^11 15^1 for n=33).
-- Conjecture (not proved; upper bounds for large n need the insertion argument):
+- Claimed formula (see the end of this file for its status):
   MP(n,5,9) = T9(n) + [22 <= n <= 27 or n ≡ 3 (mod 10)] for n >= 12, n != 13.
 - No-genus rerun of the exceptions: VGEN=/tmp/k1/vg/vgen_ng64 ./run_small.sh 22 .. 27 (vgen64.c built with
   -DNOGENUS) > data/small_k9_exc_nogenus.txt: 45 sequences at T9, none realised.
@@ -47,5 +47,10 @@ Nothing here is reviewed; no paper yet.
 - Smallest base per residue mod 20: 0:60 1:41 2:62 4:64 5:65 6:66 7:47 8:48 9:49 10:50 11:51 12:52 14:54
   15:55 16:56 17:57 18:58 19:59. With the witnesses for n <= 64 this gives sp_9 = T9 for every n >= 28 with
   n ≢ 3 (mod 10) (computer-assisted, unreviewed; same insertion lemma as paper-k8).
-  Since n ≡ 3 (mod 10) needs a construction at T9+1 for every n too (only n <= 63 done), the full upper bound
-  also needs T9+1 bases (SLACK=1) for residues 3 and 13 mod 20.
+- T9+1 bases for n ≡ 3 (mod 10): run E (SLACK=1 MODT=20 TARGET=3,13 NMAX=120, TMAX=1, sources wit n=33,43,44,53,
+  62,63,64; stopped after 7 bases) data/capbuild9_runE_plus1.txt, bases in bases_plus1/: n = 43, 53, 63, 73, 83,
+  93, 103. SLACK=1 verifybase9 (J=3): data/verifybase9_plus1_out.txt, 28 graphs, 0 bad.
+  With n=33 (wit) this gives sp_9 = T9+1 for every n ≡ 3 (mod 10), n >= 33.
+- So, computer-assisted and unreviewed: MP(n,5,9) = T9(n) + [22 <= n <= 27 or n ≡ 3 (mod 10)] for all n >= 12,
+  n != 13 (lower bounds: exhaustive n <= 34, Mondello-Panov for n ≡ 3 (mod 10); upper bounds: witnesses n <= 64,
+  bases + insertion). Next: paper-k9 and three review rounds.

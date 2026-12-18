@@ -1,0 +1,10 @@
+caps 5812
+bottom-compatible 11445800 top-compatible 11445800
+BASE n 53 n%10 3 5^46 6^4 15^1 18^1 19^1 t 1 caps from wit/w9_n43_5-30_6-11_15-2.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 83 n%10 3 5^75 6^2 15^4 19^1 20^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 43 n%10 3 5^35 6^6 17^1 18^1 t 1 caps from wit/w9_n33_5-21_6-11_15-1.json wit/w9_n43_5-30_6-11_15-2.json
+BASE n 63 n%10 3 5^56 6^2 7^1 15^2 18^1 19^1 t 1 caps from wit/w9_n33_5-21_6-11_15-1.json wit/w9_n62_5-57_15-5.json
+BASE n 73 n%10 3 5^64 6^4 15^3 18^1 19^1 t 1 caps from wit/w9_n33_5-21_6-11_15-1.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 93 n%10 3 5^82 6^2 9^1 10^1 15^7 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 103 n%10 3 5^84 6^11 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n63_5-48_6-11_15-4.json
+found n: [43, 53, 63, 73, 83, 93, 103]
