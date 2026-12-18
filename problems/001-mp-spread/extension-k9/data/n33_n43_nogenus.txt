@@ -1,0 +1,4 @@
+33 5:30 6:1 15:2: RESULT n=33 labelled_solutions=0 nodes=415392 (stop at first)
+33 5:31 15:1 16:1: RESULT n=33 labelled_solutions=0 nodes=21531 (stop at first)
+43 5:39 6:1 15:3: RESULT n=43 labelled_solutions=0 nodes=109106661 (stop at first)
+43 5:40 15:2 16:1: RESULT n=43 labelled_solutions=0 nodes=7621415 (stop at first)

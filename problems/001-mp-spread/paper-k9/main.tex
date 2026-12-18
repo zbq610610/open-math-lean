@@ -1,0 +1,364 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+\newcommand{\dist}{\operatorname{d}_1}
+
+\title[The 9-spread of maximal planar graphs]{The 9-spread of maximal planar graphs with minimum degree five}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+For a graph $G$ let $\spr(G,9)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
+$\{d,\dots,d+9\}$, and let $\MP(n,5,9)$ be the minimum of $\spr(G,9)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,9)\ge T_9(n):=\lceil(9n+12)/10\rceil$. We
+show that $\MP(n,5,9)=T_9(n)+1$ for $22\le n\le27$ and for every $n\equiv3\pmod{10}$, $n\ge33$, and
+$\MP(n,5,9)=T_9(n)$ for every other $n\ge12$, $n\ne13$. The infinite family of exceptions comes from the
+icosahedral cone metric, as for $k=4$. On the way we show that a triangulation whose degrees are all equal to $5$
+or $15$, with $p$ vertices of degree $15$, exists if and only if $p\ne1$. The proofs are computer-assisted: the
+lower bounds for $22\le n\le27$ rest on exhaustive search, and the upper bounds on constructed graphs checked by
+computer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$; it has $3n-6$
+edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of vertices
+whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over
+triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb
+\cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge2$, Caro, \v{S}krekovski and Zarb
+\cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,8$
+\cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper,K7paper,K8paper}. Here we treat $k=9$. There is no
+triangulation of order $13$ with minimum degree $5$, and none of order less than $12$ \cite{BM2005,OEIS_A081621}.
+Put
+\[
+T_9(n)=\Bigl\lceil\frac{9n+12}{10}\Bigr\rceil .
+\]
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $n\ge12$, $n\ne13$. Then
+\[
+\MP(n,5,9)=\begin{cases} T_9(n)+1, & 22\le n\le 27 \text{ or } n\equiv 3\pmod{10},\\ T_9(n), &
+\text{otherwise.}\end{cases}
+\]
+\end{theorem}
+
+The lower bound for $n\equiv3\pmod{10}$ is not computer-assisted (Proposition~\ref{prop:res3}). As for $k=4$
+\cite{K4paper}, where the large degree is $k+6=10$, the reason is that $k+6=15$ is a multiple of $5$: the
+degrees $5$ and $15$ are exactly the degrees at which the icosahedral cone metric has trivial local monodromy.
+
+Here a \emph{$\{5,15\}$-triangulation} is a triangulation whose degrees are all $5$ or $15$. By \eqref{eq:euler}
+one with $p$ vertices of degree $15$ has order $12+10p$ and $12+9p$ vertices of degree $5$.
+
+\begin{theorem}[computer-assisted]\label{thm:515}
+There is a $\{5,15\}$-triangulation with $p$ vertices of degree $15$ if and only if $p\ne1$.
+\end{theorem}
+
+For comparison, $\{5,b\}$-triangulations with $b=11,12,13,14$ and three vertices of degree $b$ exist only for
+$b=14$ \cite{K5paper,K6paper,K7paper,K8paper}. For $b=15$ the angle condition of Mondello and Panov
+\cite[Theorem~A]{MP2016}, which excludes $p=1$ for $b=14$ \cite{K8paper}, gives no
+information (Remark~\ref{rem:cover}); here every $p\ge2$ occurs.
+
+\section{The lower bound}\label{sec:lower}
+
+Put $c(d)=d-5$ for $d\le 14$ and $c(d)=d-15$ for $d\ge15$, and $W=n_5+\dots+n_{14}$. Since
+$\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge15}10n_d=10(n-W)$,
+\begin{equation}\label{eq:window}
+10W-9n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+The right side is non-negative, so $\spr(G,9)\ge W\ge(9n+12)/10$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,9)\le T_9(n)$. Then
+$\spr(G,9)=W=T_9(n)$, all degrees lie in $\{5,\dots,24\}$, exactly $n-T_9(n)$ vertices have degree at least $15$,
+and
+\[
+\sum_v c(\deg v)=s(n):=10T_9(n)-9n-12\in\{0,1,\dots,9\},\qquad s(n)\equiv n+8\pmod{10} .
+\]
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,9)\le T_9(n)$ and \eqref{eq:window} give $W=\spr(G,9)=T_9(n)$ and $\sum_v c(\deg v)=s(n)\le9$, so no
+vertex has $c\ge10$, that is, degree at least $25$; and $s(n)\equiv-9n-12\equiv n+8\pmod{10}$.
+\end{proof}
+
+\begin{corollary}\label{cor:res2}
+Let $n\equiv2\pmod{10}$. A triangulation of order $n$ with minimum degree $5$ has $\spr(G,9)=T_9(n)$ if and only
+if it is a $\{5,15\}$-triangulation.
+\end{corollary}
+
+\begin{proof}
+Here $s(n)=0$, so every vertex has degree $5$ or $15$. Conversely a $\{5,15\}$-triangulation has
+$12+9p=(9n+12)/10=T_9(n)$ vertices of degree $5$ and $p<T_9(n)$ of degree $15$, and no window $[d,d+9]$ contains
+both degrees.
+\end{proof}
+
+\subsection{The icosahedral metric}\label{sec:metric}
+Make every face of a triangulation $G$ a face of the regular icosahedron projected to the unit sphere. This gives a
+spherical metric on the sphere whose cone points are the vertices of degree $\ne5$, a vertex of degree $d$ having
+cone angle $2\pi\cdot d/5$ \cite{Izm2015,K4paper}. Away from the cone points the metric is locally isometric to the
+round sphere, so it has a developing map from the universal cover of the sphere minus the cone points to the round
+sphere, and a monodromy (holonomy) representation into $SO(3)$. A small loop around a cone point of angle
+$2\pi\vartheta$ has monodromy a rotation by $2\pi\vartheta$, which is trivial if and only if $\vartheta$ is an
+integer, that is, the degree is divisible by $5$.
+
+\begin{lemma}\label{lem:one}
+No triangulation has exactly one vertex whose degree is not divisible by $5$.
+\end{lemma}
+
+\begin{proof}
+This is due to Izmestiev \cite[Theorem~7]{Izm2015}; see also \cite{K4paper}, where it follows from the angle
+condition of Mondello and Panov. Directly: suppose $v$ is the only such vertex, and let $w_1,\dots,w_m$ be the
+other cone points. The fundamental group of the sphere minus $\{v,w_1,\dots,w_m\}$ is generated by small loops
+around $w_1,\dots,w_m$ (the loop around $v$ is a product of them), and these have trivial monodromy. So the
+monodromy is trivial, in particular around $v$, and the cone angle $2\pi\deg v/5$ at $v$ is an integer multiple of
+$2\pi$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:res3}
+Let $n\equiv3\pmod{10}$, $n\ge12$. Every triangulation of order $n$ with minimum degree $5$ has
+$\spr(G,9)\ge T_9(n)+1$.
+\end{proposition}
+
+\begin{proof}
+Otherwise Lemma~\ref{lem:window} applies with $s(n)=1$: exactly one vertex has $c(\deg v)=1$, that is degree $6$ or
+$16$, and every other vertex has $c=0$, that is degree $5$ or $15$. This contradicts Lemma~\ref{lem:one}.
+\end{proof}
+
+For $n=33$ and $n=43$ the two degree sequences in question ($5^{9q+12}\,6\,15^{q}$ and $5^{9q+13}15^{q-1}16$
+with $n=13+10q$) were also ruled out by exhaustive search (Section~\ref{sec:verify}).
+
+\begin{remark}\label{rem:cover}
+For a $\{5,15\}$-triangulation all cone angles are $2\pi$ or $6\pi$, so the monodromy is trivial and the developing
+map extends to a branched covering $S^2\to S^2$ that maps $G$ onto the icosahedron $I$, face to face. Its degree is
+the number of faces divided by $20$, that is $(2n-4)/20=p+1$, and it is branched exactly at the $p$ vertices of
+degree $15$, each of local degree $3$ (compare the branched covers of the icosahedron in \cite{K4paper}; Riemann--Hurwitz reads $2=2(p+1)-2p$). Conversely such a covering pulls $I$ back to a $\{5,15\}$-triangulation,
+provided the pulled-back complex is simplicial. This gives a second proof that $p=1$ is impossible: a covering of
+degree $2$ has no point of local degree $3$. The case $p=1$ is also covered by \cite[Theorem~1]{DDS2011} and by
+the search of Section~\ref{sec:small}. The angle condition of Mondello and Panov \cite[Theorem~A]{MP2016} gives
+nothing here: $\vartheta-\mathbf1$ has coordinates $0$ and $2$, at $\ell^1$-distance exactly $1$ from the integer
+vectors with odd coordinate sum, and equality is allowed (with coaxial, here trivial, holonomy).
+\end{remark}
+
+\subsection{Small orders}\label{sec:small}
+By Lemma~\ref{lem:window} a triangulation of order $n$ with $\spr(G,9)\le T_9(n)$ has one of finitely many degree
+sequences. We list them (\texttt{allseq\_k.py}) and decide each with the generator \texttt{vgen} of
+\cite{K2paper,K3paper}, which generates all triangulations with minimum degree $5$ and a prescribed degree
+sequence, in the version \texttt{extension-k5/vgen64.c} of the repository. Table~\ref{tab:small} summarises the
+result for $n\le34$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $T_9(n)$ & sequences & realisable\\
+\midrule
+12, 14--21 & 12, 14--21 & 1, 2, 3, 5, 7, 11, 15, 22, 30 & 1, 1, 1, 2, 2, 4, 7, 9, 15\\
+22--27 & 21--26 & 1, 2, 4, 7, 12, 19 & none\\
+28--31 & 27--30 & 30, 45, 67, 97 & 3, 9, 16, 32\\
+32--34 & 30--32 & 1, 2, 5 & 1, none, 3\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window} (files
+\texttt{extension-k9/data/small\_k9\_a.txt}, \texttt{\_b.txt}, \texttt{\_c.txt}). For $n=22$ and $n=32$ the only
+sequence is that of a $\{5,15\}$-triangulation with $p=1$ and $p=2$; for $n=33$ the two sequences are those of
+Proposition~\ref{prop:res3}.}
+\label{tab:small}
+\end{table}
+
+\begin{proposition}[computer-assisted]\label{prop:small}
+For $22\le n\le27$ every triangulation of order $n$ with minimum degree $5$ has $\spr(G,9)\ge T_9(n)+1$.
+\end{proposition}
+
+\begin{proof}
+This is the exhaustive search of Table~\ref{tab:small}; for $n=22$ it is also Corollary~\ref{cor:res2} with
+Remark~\ref{rem:cover}. A second run with the genus pruning step of \texttt{vgen} switched off also finds no
+realisation (\texttt{data/small\_k9\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check
+of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers
+of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Bands and tubes}
+A \emph{ring} is a cycle $R=(r_0,\dots,r_9)$ of length $10$, indices mod $10$. A \emph{band pattern} $K$ is a set of
+$20$ triangles on the labels $a_0,\dots,a_9,b_0,\dots,b_9$ obtained from a cyclic word in two letters $A$, $B$ with
+ten of each and an offset $j_0$: reading the word, a letter $A$ gives the triangle $a_ia_{i+1}b_j$ and increases
+$i$, a letter $B$ gives the triangle $a_ib_jb_{j+1}$ and increases $j$ (starting from $i=0$, $j=j_0$). We keep the
+words whose triangles triangulate an annulus with boundary cycles $(a_0,\dots,a_9)$ and $(b_0,\dots,b_9)$, that
+is, the triangles are distinct and the link of every $a_i$ and every $b_j$ in them is a path from one ring
+neighbour to the other; patterns with the same set of triangles are identified. For rings $R,R'$ the \emph{band}
+$K(R,R')$ is obtained by substituting $a_i\mapsto r_i$, $b_j\mapsto r'_j$. Let $u_K(i)$ and $d_K(j)$ be the numbers
+of cross edges of $K$ at $a_i$ and at $b_j$.
+
+A \emph{tube} is a sequence of rings $R^0,\dots,R^t$ on disjoint vertex sets with bands
+$K_\ell(R^{\ell-1},R^\ell)$. In a triangulation containing a tube, a vertex $r^\ell_i$ of an inner ring has degree
+$2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at it are faces. The \emph{pattern
+graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
+$\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^9,15\}$. There are $923680$ band patterns of ring length $10$. The programs used
+for $k\le8$ keep all of them in memory with their pattern graph, which needs more than $10$\,GB for ring length
+$10$; we use two streaming programs instead (Section~\ref{sec:verify}). The arcs depend only on the pair
+$(u_K,d_K)$, and there are $923030$ such pairs. Exactly $1600$ band patterns lie on directed cycles of $\Gamma$;
+all of them lie on cycles of length $2$, and none carries a loop. As a check, the same programs with ring length
+$9$ and target $\{5^8,14\}$ reproduce the numbers of \cite{K8paper} ($218709$ patterns, $1134$ on cycles, the same
+patterns and arcs).
+
+\begin{lemma}\label{lem:insert}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $10$-cycles $R^0,R^1$
+such that the $20$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $\Gamma$ has a closed walk
+$K_1\to K'\to K_1$ of length $2$. For $q\ge0$ let $G_q$ be obtained by replacing the band by the tube with patterns
+$K_1,(K',K_1)^q$ between $R^0$ and $R^1$, using $2q$ new rings. Then $G_q$ is a triangulation of order $n+20q$ with
+minimum degree $5$, its degree multiset is that of $G$ together with $18q$ vertices of degree $5$ and $2q$ of
+degree $15$, and if the window $[5,14]$ attains $\spr(G,9)$ then $\spr(G_q,9)-T_9(n+20q)=\spr(G,9)-T_9(n)$.
+\end{lemma}
+
+\begin{proof}
+This is the argument of \cite[Lemma~7]{K6paper} with rings of length $10$. The band region of $G$ is an annulus
+bounded by $R^0$ and $R^1$; we replace it by an annulus made of $2q+1$ bands. Each band triangulates an annulus,
+and consecutive bands share exactly one ring and meet only along it, so the result is a triangulated sphere. It is
+simplicial: every new edge has an endpoint in a new ring; the ring edges of $R^0$ and $R^1$ keep one triangle on
+each side; within a band no edge is repeated; and two different bands share no cross edge, since their pairs of
+rings differ. The vertices of $R^0$ and $R^1$ keep their degrees, because the first and the last band is $K_1$ as
+before, and all other old vertices keep their stars. Each new ring lies between two bands joined by an arc of
+$\Gamma$, so it has degrees $5^9\,15$. Finally $T_9(n+20q)=T_9(n)+18q$. A window $[a,a+9]$ gains $18q$ vertices if
+$-4\le a\le5$, gains $2q$ if $6\le a\le15$, and nothing otherwise; and windows with $a<5$ count at most as many
+vertices as $[5,14]$. Hence if $[5,14]$ attains $\spr(G,9)$ then it attains $\spr(G_q,9)=\spr(G,9)+18q$.
+\end{proof}
+
+\subsection{Bases}
+A \emph{base} is a triangulation as in Lemma~\ref{lem:insert} with $\spr(G,9)=T_9(n)$, or with
+$\spr(G,9)=T_9(n)+1$ and $n\equiv3\pmod{10}$. In the first case $W\le\spr(G,9)=T_9(n)\le W$ by
+\eqref{eq:window}, so the window $[5,14]$ attains the spread. In the second case $W\ge T_9(n)$, and $W=T_9(n)$ would
+force $\sum_v c(\deg v)=1$, which is impossible by the proof of Proposition~\ref{prop:res3}; so
+$W=T_9(n)+1=\spr(G,9)$ and again $[5,14]$ attains the spread. We found bases as for $k=6,7,8$
+\cite{K6paper,K7paper,K8paper}: caps bounded by chordless separating $10$-cycles are cut out of known
+triangulations (the stored graphs of Section~\ref{sec:small} and Proposition~\ref{prop:upper}) and glued to the
+ends of a tube whose bands lie on cycles of $\Gamma$ (\texttt{capbuild\_k.py} with \texttt{KWIN=9}). We found $57$
+bases with $\spr=T_9$, of orders
+\[
+41,\ 47\text{--}52,\ 54\text{--}62,\ 64\text{--}72,\ 74\text{--}82,\ 84\text{--}92,\ 94,\ 96\text{--}102,\
+106,\ 108\text{--}111,\ 118,
+\]
+and $7$ bases with $\spr=T_9+1$, of orders $43,53,\dots,103$. Table~\ref{tab:families} lists the smallest base in
+each residue class modulo $20$. The bases of orders $52$, $62$, $72$, $82$, $92$ and $102$ are
+$\{5,15\}$-triangulations, with $p=4,\dots,9$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrl@{\qquad}rrl}
+\toprule
+$n\bmod20$ & order & degrees & $n\bmod20$ & order & degrees\\
+\midrule
+0 & 60 & $5^{49}6^7\,15^3\,16$ & 10 & 50 & $5^{42}6^5\,15^2\,18$\\
+1 & 41 & $5^{36}6\,9^2\,15^2$ & 11 & 51 & $5^{40}6^8\,15^2\,16$\\
+2 & 62 & $5^{57}15^5$ & 12 & 52 & $5^{48}15^4$\\
+3 & 43${}^*$ & $5^{35}6^6\,17\,18$ & 13 & 53${}^*$ & $5^{46}6^4\,15\,18\,19$\\
+4 & 64 & $5^{57}6^2\,15^5$ & 14 & 54 & $5^{48}6^2\,15^4$\\
+5 & 65 & $5^{57}6^3\,15^5$ & 15 & 55 & $5^{49}6^2\,15^3\,16$\\
+6 & 66 & $5^{57}6^4\,15^5$ & 16 & 56 & $5^{48}6^4\,15^4$\\
+7 & 47 & $5^{40}6^4\,15^2\,16$ & 17 & 57 & $5^{49}6^4\,15^3\,16$\\
+8 & 48 & $5^{39}6^6\,15^3$ & 18 & 58 & $5^{49}6^5\,15^3\,16$\\
+9 & 49 & $5^{40}6^6\,15^2\,16$ & 19 & 59 & $5^{49}6^6\,15^3\,16$\\
+\bottomrule
+\end{tabular}
+\caption{For each residue $r$ modulo $20$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_9$
+(${}^*$: $T_9+1$) at every order $n\equiv r\pmod{20}$ from the given order on. Files
+\texttt{extension-k9/bases/capbase9\_n*.json} and (${}^*$) \texttt{extension-k9/bases\_plus1/}.}
+\label{tab:families}
+\end{table}
+
+\begin{proposition}[computer-assisted]\label{prop:upper}
+For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
+$\spr(G,9)=T_9(n)+1$ if $22\le n\le27$ or $n\equiv3\pmod{10}$, and $\spr(G,9)=T_9(n)$ otherwise.
+\end{proposition}
+
+\begin{proof}
+Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
+$n\le21$ every one has $\spr(G,9)\le n=T_9(n)$, and for $22\le n\le27$ every one has $\spr(G,9)\le n=T_9(n)+1$,
+with equality by Proposition~\ref{prop:small}. For $28\le n\le64$ the search of Section~\ref{sec:small} and
+further runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the sequence as tokens
+$d$\texttt{:}\textit{count}; outputs in \texttt{extension-k9/data/wit/}) give graphs with $\spr=T_9$ for
+$n\not\equiv3\pmod{10}$ and with $\spr=T_9+1$ for $n=33,43,53,63$; they are stored in \texttt{extension-k9/wit/}.
+They belong to the families $5^{9q+12}6^{\,n-12-10q}15^{q}$ with $q=\lfloor (n-12)/10\rfloor$, except at $n\equiv3\pmod{10}$, where $6^{11}$ and $q$ one smaller are
+used. Every $n\ge65$ is covered by Table~\ref{tab:families}: in each residue class modulo $20$ the smallest base is
+at most the first order $\ge65$ of that class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:515}]
+For $p=0$ take the icosahedron. The search found $5^{30}15^2$ at order $32$ ($p=2$), $5^{39}15^3$ at order $42$,
+$5^{48}15^4$ at order $52$ and $5^{57}15^5$ at order $62$ (files \texttt{extension-k9/wit/w9\_n32\_5-30\_15-2.json}
+and so on). The bases of orders $52$ and $62$ are $\{5,15\}$-triangulations with $p=4$ and $p=5$, and by
+Lemma~\ref{lem:insert} their families give every $p\ge4$. The case $p=1$ is Remark~\ref{rem:cover}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound $T_9(n)$ is \eqref{eq:window}; $T_9(n)+1$ is Proposition~\ref{prop:small} for $22\le n\le27$ and
+Proposition~\ref{prop:res3} for $n\equiv3\pmod{10}$. The upper bounds are Proposition~\ref{prop:upper}.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+\begin{sloppypar}
+All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k9} of the repository
+\url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are
+run with \texttt{KWIN=9}.
+\begin{itemize}
+\item \texttt{run\_small.sh} (run from \texttt{extension-k9}), with \texttt{allseq\_k.py} and
+\texttt{vgen\_first.sh}: \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
+\texttt{data/small\_k9\_a.txt} ($n=12$--$28$), \texttt{\_b.txt} ($29$--$31$), \texttt{\_c.txt} ($32$--$34$) are
+that output (Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the
+user; its path is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
+\item The no-genus reruns: \texttt{extension-k5/vgen64.c} compiled with \texttt{-DNOGENUS}, passed in
+\texttt{VGEN}, and \texttt{./run\_small.sh 22 23 24 25 26 27} (\texttt{data/small\_k9\_exc\_nogenus.txt});
+the four sequences of Proposition~\ref{prop:res3} at $n=33,43$ with both binaries
+(\texttt{data/n33\_n43\_nogenus.txt}, \texttt{data/wit/vgen\_43\_5-39\_6-1\_15-3.txt},
+\texttt{data/wit/vgen\_43\_5-40\_15-2\_16-1.txt}).
+\item \texttt{tools/tubecycles\_lean.py 9 10}: streams the band patterns and reports the class graph (pattern
+counts, cycles). \texttt{tools/build\_pg\_lean.py 9} \textit{out}: builds the pattern graph restricted to the
+patterns on cycles, in the format of \texttt{lib\_k.py}; it is installed as \texttt{extension-k6/pg9.pkl} (not
+stored in the repository). With arguments \texttt{8 9} and \texttt{8} both reproduce the $k=8$ data.
+\item \texttt{KWIN=9 python3 ../extension-k6/capbuild\_k.py} \textit{TMAX sources}, run from a scratch directory:
+runs A and B (\texttt{TMAX}$=1$, sources the stored graphs of orders $28$--$42$ and $44$--$64$), run C
+(\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=2,4,5}), run D (\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=6}, stopped
+after orders $66$ and $86$), run E (\texttt{SLACK=1}, \texttt{MODT=20 TARGET=3,13}); logs
+\texttt{data/capbuild9\_run*.txt}.
+\item \texttt{KWIN=9 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase9\_n*.json} rebuilds every base with
+$q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
+every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,9)=T_9(n)$: $228$ graphs, no
+failure (\texttt{data/verifybase9\_out.txt}); with \texttt{SLACK=1} on \texttt{bases\_plus1/}: $28$ graphs,
+$\spr=T_9+1$, no failure (\texttt{data/verifybase9\_plus1\_out.txt}).
+\item \texttt{tools/chk9.py} \textit{vgen outputs}: converts a \texttt{vgen} output in \texttt{data/wit/} into the
+stored graph \texttt{wit/w9\_n*.json} and checks it independently of \texttt{lib\_k.py} (every edge in two faces,
+Euler characteristic $2$, every link one cycle, minimum degree, $\spr(G,9)-T_9(n)$).
+\end{itemize}
+\end{sloppypar}
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

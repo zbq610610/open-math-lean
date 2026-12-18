@@ -27,6 +27,7 @@ Nothing here is reviewed; no paper yet.
   5^48 6^(n-52) 15^4 (n=52..61), 5^57 6^(n-62) 15^5 (n=62, 64).
 - So the conjectured formula above holds for every n <= 64 (vgen64 has MAXN 64).
 - Checked by tools/chk9.py (independent of lib_k: edges in two faces, Euler characteristic 2, each link one cycle).
+- (paper-k9 draft written 2026-12-18.)
 - Pattern graph for ring length 10: bandpatterns.py 10 finishes in ~4 min (923680 patterns), but
   extension-k6/tubecycles_k.py 9 10 and the lib_k pattern graph (KWIN=9) ran out of memory (>10 GB on 15 GB).
   tools/tubecycles_lean.py streams the patterns and keeps only (u,d) classes; on k=8 it reproduces the k=8 numbers
