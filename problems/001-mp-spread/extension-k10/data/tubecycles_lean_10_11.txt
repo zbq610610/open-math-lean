@@ -1,0 +1,3 @@
+m 11 patterns (hash-distinct) 3879755 classes 3879745 edges 1360282
+classes with a loop 22 classes on a 2-cycle 2156
+shortest cycle through a class: length -> number of classes {1: 22, 2: 2156}

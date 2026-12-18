@@ -16,5 +16,13 @@
   (n = 34, 45, 56). The same family has no realisation at n = 28 (data/wit/vgen_28_5-22_6-5_16-1.txt).
 - Conjecture: MP(n,5,10) = T10(n) + [23 <= n <= 28] for n >= 12, n != 13. Proved (computer-assisted,
   unreviewed) for n <= 64: lower bounds by the exhaustive runs, upper bounds by wit/.
-- Pattern graph for ring length 11 (3879755 band patterns): extension-k9/tools/build_pg_lean.py 10 was running
-  at the end of the session; then capbuild/verifybase with KWIN=10 as for k=9.
+- Pattern graph for ring length 11: 3879755 band patterns, 3879745 (u,d) classes, 1360282 class arcs
+  (data/tubecycles_lean_10_11.txt); 2178 patterns on cycles, 23958 arcs (data/build_pg_lean_10.txt, built by
+  extension-k9/tools/build_pg_lean.py 10, installed as extension-k6/pg10.pkl, not committed). 22 patterns carry
+  loops (period-11 tubes: +10 fives, +1 sixteen) and 2156 lie on 2-cycles.
+- capbuild (KWIN=10): run a (TMAX=1, wit n=29..44), run b (TMAX=1, wit n=45..64), run c (TMAX=2, MODT=22
+  TARGET=1,12, sources n=34,35,45,46,56): logs data/capbuild10_run_{a,b,c}.txt, bases/ (19 files, one per n).
+  verifybase (J=3): data/verifybase10_out.txt, 76 graphs, 0 bad.
+  Pure bases 56 = 5^52 16^4 and 67 = 5^62 16^5, so {5,16}-triangulations exist iff p != 1 (p=2,3 in wit/).
+- Residues mod 22 covered by bases: all except 2..7 (need bases of order <= 68..73). Runs d (TMAX=2, MODT=22
+  TARGET=2..7, sources wit n=40..64) and e (TMAX=1, sources the bases) were running at the end of the session.

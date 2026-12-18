@@ -1,0 +1,20 @@
+bases/capbase10_n42.json n0 42 cycle length 2 checked j<=3
+bases/capbase10_n44.json n0 44 cycle length 2 checked j<=3
+bases/capbase10_n52.json n0 52 cycle length 2 checked j<=3
+bases/capbase10_n53.json n0 53 cycle length 2 checked j<=3
+bases/capbase10_n54.json n0 54 cycle length 2 checked j<=3
+bases/capbase10_n55.json n0 55 cycle length 2 checked j<=3
+bases/capbase10_n56.json n0 56 cycle length 1 checked j<=3
+bases/capbase10_n57.json n0 57 cycle length 2 checked j<=3
+bases/capbase10_n58.json n0 58 cycle length 2 checked j<=3
+bases/capbase10_n59.json n0 59 cycle length 2 checked j<=3
+bases/capbase10_n60.json n0 60 cycle length 2 checked j<=3
+bases/capbase10_n61.json n0 61 cycle length 2 checked j<=3
+bases/capbase10_n62.json n0 62 cycle length 2 checked j<=3
+bases/capbase10_n63.json n0 63 cycle length 2 checked j<=3
+bases/capbase10_n64.json n0 64 cycle length 2 checked j<=3
+bases/capbase10_n65.json n0 65 cycle length 2 checked j<=3
+bases/capbase10_n66.json n0 66 cycle length 2 checked j<=3
+bases/capbase10_n67.json n0 67 cycle length 1 checked j<=3
+bases/capbase10_n77.json n0 77 cycle length 1 checked j<=3
+checked 76 bad 0

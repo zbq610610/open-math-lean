@@ -1,0 +1,19 @@
+caps 6158
+bottom-compatible 116402 top-compatible 116402
+BASE n 66 n%11 0 5^62 16^2 21^2 t 1 caps from wit/w10_n46_5-42_6-1_16-3.json wit/w10_n46_5-42_6-1_16-3.json
+BASE n 64 n%11 9 5^58 6^2 16^2 19^2 t 1 caps from wit/w10_n46_5-42_6-1_16-3.json wit/w10_n46_5-42_6-1_16-3.json
+BASE n 65 n%11 10 5^59 6^2 16^2 19^1 20^1 t 1 caps from wit/w10_n46_5-42_6-1_16-3.json wit/w10_n46_5-42_6-1_16-3.json
+BASE n 52 n%11 8 5^45 6^2 7^2 16^2 17^1 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 53 n%11 9 5^45 6^3 7^2 16^2 17^1 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 55 n%11 0 5^46 6^4 7^2 16^1 17^2 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n48_5-42_6-3_16-3.json
+BASE n 54 n%11 10 5^47 6^1 7^2 8^1 16^2 17^1 t 1 caps from wit/w10_n56_5-52_16-4.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 56 n%11 1 5^52 16^4 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 57 n%11 2 5^52 6^1 16^4 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 59 n%11 4 5^53 6^2 16^3 17^1 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n48_5-42_6-3_16-3.json
+BASE n 60 n%11 5 5^53 6^3 16^3 17^1 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n46_5-42_6-1_16-3.json
+BASE n 61 n%11 6 5^54 6^3 16^3 18^1 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n46_5-42_6-1_16-3.json
+BASE n 62 n%11 7 5^54 6^4 16^3 18^1 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 58 n%11 3 5^52 6^2 16^4 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 63 n%11 8 5^54 6^5 16^3 18^1 t 1 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 77 n%11 0 5^70 10^2 16^5 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n56_5-52_16-4.json
+found n: [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 77]

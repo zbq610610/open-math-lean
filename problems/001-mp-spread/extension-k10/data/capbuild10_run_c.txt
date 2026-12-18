@@ -1,0 +1,5 @@
+caps 3920
+bottom-compatible 54450 top-compatible 54450
+BASE n 56 n%11 1 5^52 16^4 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n45_5-42_16-3.json
+BASE n 67 n%11 1 5^62 16^5 t 2 caps from wit/w10_n45_5-42_16-3.json wit/w10_n45_5-42_16-3.json
+found n: [56, 67]

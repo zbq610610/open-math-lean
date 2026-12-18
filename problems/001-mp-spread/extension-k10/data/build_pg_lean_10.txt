@@ -1,0 +1,2 @@
+classes 3879745 class edges 1360282 classes on cycles 2178
+patterns kept 2178 edges 23958
