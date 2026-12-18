@@ -77,7 +77,7 @@ The non-existence for $p=1$ does not need the computer (Remark~\ref{rem:mp}); th
 
 \section{The lower bound}\label{sec:lower}
 
-Let $G$ have minimum degree $5$. Put $c(d)=d-5$ for $d\le 15$ and $c(d)=d-16$ for $d\ge16$, and
+Let $G$ be a triangulation with minimum degree $5$. Put $c(d)=d-5$ for $d\le 15$ and $c(d)=d-16$ for $d\ge16$, and
 $W=n_5+\dots+n_{15}$. Since
 $\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge16}11n_d=11(n-W)$,
 \begin{equation}\label{eq:window}
@@ -113,13 +113,18 @@ contains both degrees.
 
 \begin{remark}\label{rem:mp}
 A $\{5,16\}$-triangulation with $p=1$ has exactly one vertex whose degree is not divisible by $5$, which is
-impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). With the icosahedral cone metric
-\cite{Izm2015,K4paper}, which has $p$ cone points of angle $2\pi\cdot\frac{16}{5}$, the angle condition of Mondello and
-Panov \cite[Theorem~A]{MP2016} reads as follows: $\vartheta_i-1=11/5$, the nearest integer vector $(2,\dots,2)$ is at
-$\ell^1$-distance $p/5$ and has even coordinate sum, so the distance to the integer vectors with odd coordinate sum
-is $(p+3)/5$, and for $p\ge1$ the condition $(p+3)/5\ge1$ excludes exactly $p=1$. (Theorem~A has no hypothesis
-on the holonomy \cite{K4paper}; for $p=1$ the holonomy would be trivial, so here it only confirms the one-vertex
-argument.)
+impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). The \emph{icosahedral cone metric}
+of a triangulation makes every face a face of the regular icosahedron projected to the unit sphere
+\cite{Izm2015,K4paper}; a vertex of degree $d$ becomes a cone point of angle $2\pi\vartheta$ with
+$\vartheta=d/5$. Mondello and Panov \cite[Theorem~A]{MP2016} showed that the cone angles
+$2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
+$\dist(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors with odd
+coordinate sum), with equality only if the holonomy is coaxial; the theorem has no hypothesis on the holonomy
+\cite{K4paper}. For a $\{5,16\}$-triangulation, $\vartheta_i-1=11/5$ at the $p$ cone points; the nearest integer
+vector $(2,\dots,2)$ is at distance $p/5$ and has even coordinate sum, and changing the parity costs at least $3/5$
+more, so the distance is $(p+3)/5$. For $p\ge1$ the condition $(p+3)/5\ge1$ excludes exactly $p=1$, which here only
+confirms the one-vertex argument; for $p=2$ equality holds, so the holonomy is coaxial, which is consistent because
+with two cone points the monodromy group is cyclic.
 \end{remark}
 
 \subsection{Small orders}\label{sec:small}
@@ -127,7 +132,7 @@ By Lemma~\ref{lem:window} a triangulation of order $n$ with $\spr(G,10)\le T_{10
 degree sequences. The program \texttt{allseq\_k.py} lists every degree sequence with minimum degree $5$ that
 satisfies \eqref{eq:euler} and has $\spr\le T_{10}(n)$, and we decide each with the generator \texttt{vgen} of
 \cite{K2paper,K3paper}, which generates all triangulations with minimum degree $5$ and a prescribed degree
-sequence, in the version \texttt{extension-k5/vgen64.c} of the repository. Each run stops at the first
+sequence, in the version \texttt{extension-k5/vgen64.c} of the repository (Section~\ref{sec:verify}). Each run stops at the first
 triangulation found (option \texttt{-1}), so a sequence is counted as realisable when at least one triangulation
 with that sequence exists. Table~\ref{tab:small} summarises the result for $n\le31$.
 
@@ -201,10 +206,10 @@ triangulated sphere. It is simplicial: every new edge has an endpoint in a new r
 $R^1$ keep one triangle on each side; within a band no edge is repeated; and two different bands share no cross
 edge, since their pairs of rings differ. The vertices of $R^0$ and $R^1$ keep their degrees, because the first and
 the last band is $K_1$ as before, and all other old vertices keep their stars. Each new ring lies between two bands
-joined by an arc of $\Gamma$, so it has degrees $5^{10}\,16$. Finally $T_{10}(n+11j)=T_{10}(n)+10j$ for $j=Lq$. A
-window $[a,a+10]$ gains $10j$ vertices if $-5\le a\le5$, gains $j$ if $6\le a\le16$, and nothing otherwise; and
+joined by an arc of $\Gamma$, so it has degrees $5^{10}\,16$. Finally $T_{10}(n+11h)=T_{10}(n)+10h$ for $h=Lq$. A
+window $[a,a+10]$ gains $10h$ vertices if $-5\le a\le5$, gains $h$ if $6\le a\le16$, and nothing otherwise; and
 windows with $a<5$ count at most as many vertices as $[5,15]$. Hence if $[5,15]$ attains $\spr(G,10)$ then it
-attains $\spr(G_q,10)=\spr(G,10)+10j$.
+attains $\spr(G_q,10)=\spr(G,10)+10h$.
 \end{proof}
 
 \subsection{Bases}
@@ -224,8 +229,8 @@ with $p=4$ and $5$.
 \toprule
 $n\bmod22$ & order & degrees & $n\bmod22$ & order & degrees\\
 \midrule
-0 & 44 & $5^{32}6^{10}16^2$ & 11 & 55 & $5^{46}6^4\,7^2\,16\,17^2$\\
-1 & 67 & $5^{62}16^5$ & 12 & 56 & $5^{52}16^4$\\
+0 & 44 & $5^{32}6^{10}\,16^2$ & 11 & 55 & $5^{46}6^4\,7^2\,16\,17^2$\\
+1 & 67 & $5^{62}\,16^5$ & 12 & 56 & $5^{52}\,16^4$\\
 2 & 68 & $5^{62}6\,16^5$ & 13 & 57 & $5^{52}6\,16^4$\\
 3 & 69 & $5^{62}6^2\,16^5$ & 14 & 58 & $5^{52}6^2\,16^4$\\
 4 & 70 & $5^{62}6^3\,16^5$ & 15 & 59 & $5^{53}6^2\,16^3\,17$\\
@@ -254,7 +259,7 @@ $n\le22$ every one has $\spr(G,10)\le n=T_{10}(n)$ (with equality by \eqref{eq:w
 $\spr(G,10)\le n=T_{10}(n)+1$, with equality by Proposition~\ref{prop:small}. For $29\le n\le64$ runs
 \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the sequence as tokens $d$\texttt{:}\textit{count}; outputs
 in \texttt{extension-k10/data/wit/}) give graphs with $\spr=T_{10}$, stored in \texttt{extension-k10/wit/}; they
-have the degree sequences $5^{10r+12}6^{\,n-12-11r}16^{r}$ with $r=\lfloor(n-12)/11\rfloor$. Every $n\ge65$ is
+have the degree sequences $5^{10t+12}6^{\,n-12-11t}16^{t}$ with $t=\lfloor(n-12)/11\rfloor$. Every $n\ge65$ is
 covered by Table~\ref{tab:families}: in each residue class modulo $22$ the smallest base is at most the first order
 $\ge65$ of that class.
 \end{proof}
@@ -294,8 +299,8 @@ scratch directory that has a subdirectory \texttt{bases/}, with the sources give
 \texttt{extension-k10/wit/w10\_n*.json} (the logs and the fields \texttt{capA}, \texttt{capB} of the bases record
 them relative to \texttt{extension-k10}): run a (\texttt{TMAX}$=1$, sources of orders $29$--$44$), run b
 (\texttt{TMAX}$=1$, orders $45$--$64$), run c (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=1,12}, orders
-$34,35,45,46,56$), run d (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=2,3,4,5,6,7 NMAX=120}, orders $40$--$64$, stopped
-after orders $68$--$73$); logs \texttt{data/capbuild10\_run\_*.txt}. Where two runs found a base of the same order,
+$34,35,45,46,56$), run d (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=2,3,4,5,6,7 NMAX=120}, orders $40$--$64$, stopped once it had found
+orders $68$--$73$); logs \texttt{data/capbuild10\_run\_*.txt}. Where two runs found a base of the same order,
 \texttt{bases/} keeps one of them.
 \item \texttt{KWIN=10 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase10\_n*.json} rebuilds every base with
 $q=0,\dots,3$ inserted periods (one ring per period for a loop, two otherwise) and checks with a separate sphere
