@@ -1,0 +1,4 @@
+caps 16524
+bottom-compatible 860800 top-compatible 860800
+BASE n 66 n%10 6 5^57 6^4 15^5 t 2 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n40_5-30_6-8_15-2.json
+BASE n 86 n%10 6 5^75 6^4 15^7 t 2 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n54_5-48_6-2_15-4.json

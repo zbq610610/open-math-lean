@@ -1,0 +1,51 @@
+caps 3574
+bottom-compatible 107400 top-compatible 107400
+BASE n 48 n%10 8 5^41 6^4 15^2 17^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 49 n%10 9 5^42 6^4 15^1 16^1 17^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 50 n%10 0 5^42 6^5 15^1 16^1 17^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n45_5-39_6-3_15-3.json
+BASE n 51 n%10 1 5^42 6^6 15^1 16^1 17^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n46_5-39_6-4_15-3.json
+BASE n 54 n%10 4 5^48 6^2 15^4 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 55 n%10 5 5^49 6^2 15^3 16^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 56 n%10 6 5^49 6^3 15^3 16^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n45_5-39_6-3_15-3.json
+BASE n 57 n%10 7 5^49 6^4 15^3 16^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n46_5-39_6-4_15-3.json
+BASE n 58 n%10 8 5^50 6^4 15^3 17^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 69 n%10 9 5^61 6^2 7^1 15^4 18^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n62_5-57_15-5.json
+BASE n 79 n%10 9 5^69 6^4 15^5 18^1 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 59 n%10 9 5^51 6^4 15^2 16^1 17^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 70 n%10 0 5^62 6^2 7^1 15^3 16^1 18^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 80 n%10 0 5^70 6^4 15^4 16^1 18^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 60 n%10 0 5^51 6^5 15^2 16^1 17^1 t 1 caps from wit/w9_n45_5-39_6-3_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 71 n%10 1 5^62 6^3 7^1 15^3 16^1 18^1 t 1 caps from wit/w9_n45_5-39_6-3_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 81 n%10 1 5^70 6^5 15^4 16^1 18^1 t 1 caps from wit/w9_n45_5-39_6-3_15-3.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 61 n%10 1 5^51 6^6 15^2 16^1 17^1 t 1 caps from wit/w9_n46_5-39_6-4_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 47 n%10 7 5^40 6^4 15^2 16^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 67 n%10 7 5^58 6^4 15^4 16^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 68 n%10 8 5^60 6^2 7^1 15^4 17^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 52 n%10 2 5^48 15^4 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 72 n%10 2 5^66 15^6 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 78 n%10 8 5^68 6^4 15^5 17^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 74 n%10 4 5^66 6^2 15^6 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 75 n%10 5 5^66 6^3 15^6 t 1 caps from wit/w9_n45_5-39_6-3_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 76 n%10 6 5^66 6^4 15^6 t 1 caps from wit/w9_n46_5-39_6-4_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 77 n%10 7 5^67 6^4 15^5 16^1 t 1 caps from wit/w9_n44_5-39_6-2_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 87 n%10 7 5^76 6^4 15^6 16^1 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 88 n%10 8 5^78 6^2 7^1 15^6 17^1 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n62_5-57_15-5.json
+BASE n 91 n%10 1 5^82 6^1 9^1 15^6 19^1 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n62_5-57_15-5.json
+BASE n 92 n%10 2 5^84 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n62_5-57_15-5.json
+BASE n 98 n%10 8 5^86 6^4 15^7 17^1 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 41 n%10 1 5^36 6^1 9^2 15^2 t 1 caps from wit/w9_n47_5-39_6-5_15-3.json wit/w9_n44_5-39_6-2_15-3.json
+BASE n 89 n%10 9 5^75 6^7 15^7 t 1 caps from wit/w9_n49_5-39_6-7_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 90 n%10 0 5^75 6^8 15^7 t 1 caps from wit/w9_n50_5-39_6-8_15-3.json wit/w9_n62_5-57_15-5.json
+BASE n 96 n%10 6 5^84 6^4 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n56_5-48_6-4_15-4.json
+BASE n 97 n%10 7 5^84 6^5 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n57_5-48_6-5_15-4.json
+BASE n 99 n%10 9 5^84 6^7 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n59_5-48_6-7_15-4.json
+BASE n 100 n%10 0 5^84 6^8 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n60_5-48_6-8_15-4.json
+BASE n 101 n%10 1 5^84 6^9 15^8 t 1 caps from wit/w9_n62_5-57_15-5.json wit/w9_n61_5-48_6-9_15-4.json
+BASE n 94 n%10 4 5^84 6^2 15^8 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 106 n%10 6 5^93 6^4 15^9 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 108 n%10 8 5^93 6^6 15^9 t 1 caps from wit/w9_n54_5-48_6-2_15-4.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 109 n%10 9 5^93 6^7 15^9 t 1 caps from wit/w9_n55_5-48_6-3_15-4.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 110 n%10 0 5^93 6^8 15^9 t 1 caps from wit/w9_n56_5-48_6-4_15-4.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 111 n%10 1 5^93 6^9 15^9 t 1 caps from wit/w9_n57_5-48_6-5_15-4.json wit/w9_n64_5-57_6-2_15-5.json
+BASE n 118 n%10 8 5^102 6^6 15^10 t 1 caps from wit/w9_n64_5-57_6-2_15-5.json wit/w9_n64_5-57_6-2_15-5.json
+found n: [41, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 78, 79, 80, 81, 87, 88, 89, 90, 91, 92, 94, 96, 97, 98, 99, 100, 101, 106, 108, 109, 110, 111, 118]

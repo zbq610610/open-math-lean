@@ -32,5 +32,20 @@ Nothing here is reviewed; no paper yet.
   tools/tubecycles_lean.py streams the patterns and keeps only (u,d) classes; on k=8 it reproduces the k=8 numbers
   (218709 patterns, 18 classes with a loop, 1116 on a 2-cycle). For k=9 (m=10, ~4 min): 923680 patterns,
   923030 classes, 510000 edges, no loop, 1600 classes on a 2-cycle (shortest cycle 2). So period-20 tubes exist
-  (insertion adds 5^18 15^2). Next: a low-memory lib_k/capbuild for k=9 to find bases containing such a band,
-  which would give the upper bound for all large n.
+  (insertion adds 5^18 15^2).
+- tools/build_pg_lean.py k out.pkl builds pg<k>.pkl keeping only the patterns on cycles (all that capbuild_k and
+  verifybase_k use). On k=8 its patterns and edges equal those of extension-k6/pg8.pkl restricted to oncyc
+  (1134 patterns, 10206 edges). For k=9: 1600 patterns, 16000 edges, ~7 min, little memory. Install as
+  extension-k6/pg9.pkl (not committed; *.pkl is ignored), then KWIN=9 capbuild_k.py / verifybase_k.py work as usual.
+- capbuild (TMAX=1 unless noted), run from a scratch directory, bases copied to bases/ (55 files, one per n):
+  run A (sources wit n=28..42) data/capbuild9_runA.txt; run B (wit n=44..64) data/capbuild9_runB.txt;
+  run C (MODT=20 TARGET=2,4,5, TMAX=2, sources n=32,34,42,44,52,62,64) data/capbuild9_runC.txt.
+  Run C found the odd-p pure bases 82 = 5^75 15^7 and 102 = 5^93 15^9 (t=2), and 62, 64, 65.
+  Run D (MODT=20 TARGET=6 NMAX=90, TMAX=2, sources wit n=30..64; stopped after it found 66 and 86)
+  data/capbuild9_runD.txt.
+  verifybase (J=3) on all 57 bases in bases/: data/verifybase9_out.txt, 228 graphs, 0 bad.
+- Smallest base per residue mod 20: 0:60 1:41 2:62 4:64 5:65 6:66 7:47 8:48 9:49 10:50 11:51 12:52 14:54
+  15:55 16:56 17:57 18:58 19:59. With the witnesses for n <= 64 this gives sp_9 = T9 for every n >= 28 with
+  n ≢ 3 (mod 10) (computer-assisted, unreviewed; same insertion lemma as paper-k8).
+  Since n ≡ 3 (mod 10) needs a construction at T9+1 for every n too (only n <= 63 done), the full upper bound
+  also needs T9+1 bases (SLACK=1) for residues 3 and 13 mod 20.
