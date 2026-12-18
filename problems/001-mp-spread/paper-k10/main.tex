@@ -63,7 +63,8 @@ Let $n\ge12$, $n\ne13$. Then
 \end{theorem}
 
 As for $k=8$ \cite{K8paper} the exceptions form a single interval; for $k=4$ and $k=9$, where $k+6$ is a multiple
-of $5$, there is in addition an infinite family of exceptions \cite{K4paper,K9paper}.
+of $5$, there are infinitely many exceptions (for $k=4$ six residue classes modulo $10$, for $k=9$ an interval and
+the class $n\equiv3\pmod{10}$) \cite{K4paper,K9paper}.
 
 Here a \emph{$\{5,16\}$-triangulation} is a triangulation whose degrees are all $5$ or $16$. By \eqref{eq:euler}
 one with $p$ vertices of degree $16$ has order $12+11p$ and $12+10p$ vertices of degree $5$.
@@ -76,7 +77,8 @@ The non-existence for $p=1$ does not need the computer (Remark~\ref{rem:mp}); th
 
 \section{The lower bound}\label{sec:lower}
 
-Put $c(d)=d-5$ for $d\le 15$ and $c(d)=d-16$ for $d\ge16$, and $W=n_5+\dots+n_{15}$. Since
+Let $G$ have minimum degree $5$. Put $c(d)=d-5$ for $d\le 15$ and $c(d)=d-16$ for $d\ge16$, and
+$W=n_5+\dots+n_{15}$. Since
 $\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge16}11n_d=11(n-W)$,
 \begin{equation}\label{eq:window}
 11W-10n-12=\sum_{d\ge5}c(d)\,n_d .
@@ -115,7 +117,9 @@ impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). Wi
 \cite{Izm2015,K4paper}, which has $p$ cone points of angle $2\pi\cdot\frac{16}{5}$, the angle condition of Mondello and
 Panov \cite[Theorem~A]{MP2016} reads as follows: $\vartheta_i-1=11/5$, the nearest integer vector $(2,\dots,2)$ is at
 $\ell^1$-distance $p/5$ and has even coordinate sum, so the distance to the integer vectors with odd coordinate sum
-is $(p+3)/5$, and the condition $(p+3)/5\ge1$ excludes exactly $p=1$.
+is $(p+3)/5$, and for $p\ge1$ the condition $(p+3)/5\ge1$ excludes exactly $p=1$. (Theorem~A has no hypothesis
+on the holonomy \cite{K4paper}; for $p=1$ the holonomy would be trivial, so here it only confirms the one-vertex
+argument.)
 \end{remark}
 
 \subsection{Small orders}\label{sec:small}
@@ -246,7 +250,7 @@ $\spr(G,10)=T_{10}(n)+1$ if $23\le n\le28$, and $\spr(G,10)=T_{10}(n)$ otherwise
 
 \begin{proof}
 Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
-$n\le22$ every one has $\spr(G,10)\le n=T_{10}(n)$, and for $23\le n\le28$ every one has
+$n\le22$ every one has $\spr(G,10)\le n=T_{10}(n)$ (with equality by \eqref{eq:window}), and for $23\le n\le28$ every one has
 $\spr(G,10)\le n=T_{10}(n)+1$, with equality by Proposition~\ref{prop:small}. For $29\le n\le64$ runs
 \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the sequence as tokens $d$\texttt{:}\textit{count}; outputs
 in \texttt{extension-k10/data/wit/}) give graphs with $\spr=T_{10}$, stored in \texttt{extension-k10/wit/}; they
@@ -276,7 +280,7 @@ All data and programs are in the directory \texttt{problems/001-mp-spread/extens
 run with \texttt{KWIN=10}, and the low-memory pattern-graph programs are in \texttt{extension-k9/tools}.
 \begin{itemize}
 \item \texttt{run\_small.sh} (run from \texttt{extension-k10}), with \texttt{allseq\_k.py} and
-\texttt{vgen\_first.sh}: \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
+\texttt{vgen\_first.sh} (which reads \texttt{VGEN}): \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
 \texttt{data/small\_k10\_a.txt} ($n=12$--$29$) and \texttt{\_b.txt} ($30$--$31$) are that output
 (Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path
 is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
@@ -287,7 +291,8 @@ and \texttt{./run\_small.sh 23 24 25 26 27 28} (\texttt{data/small\_k10\_exc\_no
 installed as \texttt{extension-k6/pg10.pkl} (not stored in the repository).
 \item \texttt{KWIN=10 python3} \textit{path}\texttt{/extension-k6/capbuild\_k.py} \textit{TMAX sources}, run from a
 scratch directory that has a subdirectory \texttt{bases/}, with the sources given as paths to
-\texttt{extension-k10/wit/w10\_n*.json}: run a (\texttt{TMAX}$=1$, sources of orders $29$--$44$), run b
+\texttt{extension-k10/wit/w10\_n*.json} (the logs and the fields \texttt{capA}, \texttt{capB} of the bases record
+them relative to \texttt{extension-k10}): run a (\texttt{TMAX}$=1$, sources of orders $29$--$44$), run b
 (\texttt{TMAX}$=1$, orders $45$--$64$), run c (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=1,12}, orders
 $34,35,45,46,56$), run d (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=2,3,4,5,6,7 NMAX=120}, orders $40$--$64$, stopped
 after orders $68$--$73$); logs \texttt{data/capbuild10\_run\_*.txt}. Where two runs found a base of the same order,
