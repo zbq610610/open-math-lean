@@ -38,7 +38,7 @@ Nothing here is reviewed; no paper yet.
   verifybase_k use). On k=8 its patterns and edges equal those of extension-k6/pg8.pkl restricted to oncyc
   (1134 patterns, 10206 edges). For k=9: 1600 patterns, 16000 edges, ~7 min, little memory. Install as
   extension-k6/pg9.pkl (not committed; *.pkl is ignored), then KWIN=9 capbuild_k.py / verifybase_k.py work as usual.
-- capbuild (TMAX=1 unless noted), run from a scratch directory, bases copied to bases/ (55 files, one per n):
+- capbuild (TMAX=1 unless noted), run from a scratch directory, bases copied to bases/ (57 files, one per n):
   run A (sources wit n=28..42) data/capbuild9_runA.txt; run B (wit n=44..64) data/capbuild9_runB.txt;
   run C (MODT=20 TARGET=2,4,5, TMAX=2, sources n=32,34,42,44,52,62,64) data/capbuild9_runC.txt.
   Run C found the odd-p pure bases 82 = 5^75 15^7 and 102 = 5^93 15^9 (t=2), and 62, 64, 65.

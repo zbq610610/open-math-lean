@@ -1,4 +1,4 @@
-"""k=9 witness check (no pattern graph needed): sphere triangulation (each edge in two faces, Euler 2, vertex links are single cycles), min degree >= 5, prints sp_9 - T9.
+"""k=9 witness check (no pattern graph needed): sphere triangulation (connected, each edge in two faces, Euler 2, vertex links are single cycles), min degree >= 5, prints sp_9 - T9.
 Usage: python3 chk9.py vgen_output.txt ...  (writes w9_n<n>_<seq>.json in the current directory)"""
 import sys, json, os
 from collections import Counter, defaultdict
@@ -12,6 +12,15 @@ def check(F):
         link[a].append((b,c)); link[b].append((c,a)); link[c].append((a,b))
     assert all(v==2 for v in E.values()), 'edge'
     assert len(V)-len(E)+len(F)==2, 'euler'
+    G=defaultdict(set)
+    for e in E:
+        x,y=tuple(e); G[x].add(y); G[y].add(x)
+    s0=next(iter(V)); seen={s0}; st=[s0]
+    while st:
+        x=st.pop()
+        for y in G[x]:
+            if y not in seen: seen.add(y); st.append(y)
+    assert len(seen)==len(V), 'connected'
     for v,L in link.items():
         nxt={}
         for x,y in L: assert x not in nxt; nxt[x]=y

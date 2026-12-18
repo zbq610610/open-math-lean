@@ -66,8 +66,9 @@ Let $n\ge12$, $n\ne13$. Then
 \end{theorem}
 
 The lower bound for $n\equiv3\pmod{10}$ is not computer-assisted (Proposition~\ref{prop:res3}). As for $k=4$
-\cite{K4paper}, where the large degree is $k+6=10$, the reason is that $k+6=15$ is a multiple of $5$: the
-degrees $5$ and $15$ are exactly the degrees at which the icosahedral cone metric has trivial local monodromy.
+\cite{K4paper}, where the large degree is $k+6=10$, the reason is that $k+6=15$ is a multiple of $5$: the two
+degrees with $c(d)=0$ in Section~\ref{sec:lower}, namely $5$ and $15$, are both degrees at which the icosahedral cone
+metric has trivial local monodromy.
 
 Here a \emph{$\{5,15\}$-triangulation} is a triangulation whose degrees are all $5$ or $15$. By \eqref{eq:euler}
 one with $p$ vertices of degree $15$ has order $12+10p$ and $12+9p$ vertices of degree $5$.
@@ -78,7 +79,7 @@ There is a $\{5,15\}$-triangulation with $p$ vertices of degree $15$ if and only
 
 For comparison, $\{5,b\}$-triangulations with $b=11,12,13,14$ and three vertices of degree $b$ exist only for
 $b=14$ \cite{K5paper,K6paper,K7paper,K8paper}. For $b=15$ the angle condition of Mondello and Panov
-\cite[Theorem~A]{MP2016}, which excludes $p=1$ for $b=14$ \cite{K8paper}, gives no
+\cite[Theorem~A]{MP2016}, which excludes $p=1$ for $b=14$ \cite{K8paper} (as does Lemma~\ref{lem:one} below), gives no
 information (Remark~\ref{rem:cover}); here every $p\ge2$ occurs.
 
 \section{The lower bound}\label{sec:lower}
@@ -155,8 +156,9 @@ For a $\{5,15\}$-triangulation all cone angles are $2\pi$ or $6\pi$, so the mono
 map extends to a branched covering $S^2\to S^2$ that maps $G$ onto the icosahedron $I$, face to face. Its degree is
 the number of faces divided by $20$, that is $(2n-4)/20=p+1$, and it is branched exactly at the $p$ vertices of
 degree $15$, each of local degree $3$ (compare the branched covers of the icosahedron in \cite{K4paper}; Riemann--Hurwitz reads $2=2(p+1)-2p$). Conversely such a covering pulls $I$ back to a $\{5,15\}$-triangulation,
-provided the pulled-back complex is simplicial. This gives a second proof that $p=1$ is impossible: a covering of
-degree $2$ has no point of local degree $3$. The case $p=1$ is also covered by \cite[Theorem~1]{DDS2011} and by
+provided the pulled-back complex is simplicial. Here the covering has to be branched only over vertices of $I$, with local degree $3$ at
+every branch point (local degree $2$ would give vertices of degree $10$). This gives a proof that $p=1$ is
+impossible without computer: a covering of degree $2$ has no point of local degree $3$. The case $p=1$ is also covered by \cite[Theorem~1]{DDS2011} and by
 the search of Section~\ref{sec:small}. The angle condition of Mondello and Panov \cite[Theorem~A]{MP2016} gives
 nothing here: $\vartheta-\mathbf1$ has coordinates $0$ and $2$, at $\ell^1$-distance exactly $1$ from the integer
 vectors with odd coordinate sum, and equality is allowed (with coaxial, here trivial, holonomy).
@@ -164,10 +166,12 @@ vectors with odd coordinate sum, and equality is allowed (with coaxial, here tri
 
 \subsection{Small orders}\label{sec:small}
 By Lemma~\ref{lem:window} a triangulation of order $n$ with $\spr(G,9)\le T_9(n)$ has one of finitely many degree
-sequences. We list them (\texttt{allseq\_k.py}) and decide each with the generator \texttt{vgen} of
+sequences. The program \texttt{allseq\_k.py} lists every degree sequence with minimum degree $5$ that satisfies
+\eqref{eq:euler} and has $\spr\le T_9(n)$ (by the lemma these are the sequences in question), and we decide each with the generator \texttt{vgen} of
 \cite{K2paper,K3paper}, which generates all triangulations with minimum degree $5$ and a prescribed degree
 sequence, in the version \texttt{extension-k5/vgen64.c} of the repository. Table~\ref{tab:small} summarises the
-result for $n\le34$.
+result for $n\le34$. Each run stops at the first triangulation found (option \texttt{-1}), so a sequence is
+counted as realisable when at least one triangulation with that sequence exists.
 
 \begin{table}[ht]
 \centering
@@ -217,7 +221,10 @@ A \emph{tube} is a sequence of rings $R^0,\dots,R^t$ on disjoint vertex sets wit
 $K_\ell(R^{\ell-1},R^\ell)$. In a triangulation containing a tube, a vertex $r^\ell_i$ of an inner ring has degree
 $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at it are faces. The \emph{pattern
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
-$\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^9,15\}$. There are $923680$ band patterns of ring length $10$. The programs used
+$\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^9,15\}$. There are $923680$ band patterns of ring length $10$. This agrees with the closed form
+$m\bigl(\binom{2m-1}{m-1}-m\bigr)$ for ring length $m$ (a word fails only if it is a rotation of $A^mB^m$, and
+each pattern has exactly one reading that starts with $A$ at $a_0$), which gives $923680$ for $m=10$ and $218709$
+for $m=9$. The programs used
 for $k\le8$ keep all of them in memory with their pattern graph, which needs more than $10$\,GB for ring length
 $10$; we use two streaming programs instead (Section~\ref{sec:verify}). The arcs depend only on the pair
 $(u_K,d_K)$, and there are $923030$ such pairs. Exactly $1600$ band patterns lie on directed cycles of $\Gamma$;
@@ -254,7 +261,7 @@ $\spr(G,9)=T_9(n)+1$ and $n\equiv3\pmod{10}$. In the first case $W\le\spr(G,9)=T
 force $\sum_v c(\deg v)=1$, which is impossible by the proof of Proposition~\ref{prop:res3}; so
 $W=T_9(n)+1=\spr(G,9)$ and again $[5,14]$ attains the spread. We found bases as for $k=6,7,8$
 \cite{K6paper,K7paper,K8paper}: caps bounded by chordless separating $10$-cycles are cut out of known
-triangulations (the stored graphs of Section~\ref{sec:small} and Proposition~\ref{prop:upper}) and glued to the
+triangulations (the stored graphs of Proposition~\ref{prop:upper}, files \texttt{wit/w9\_n*.json}) and glued to the
 ends of a tube whose bands lie on cycles of $\Gamma$ (\texttt{capbuild\_k.py} with \texttt{KWIN=9}). We found $57$
 bases with $\spr=T_9$, of orders
 \[
@@ -341,17 +348,19 @@ patterns on cycles, in the format of \texttt{lib\_k.py}; it is installed as \tex
 stored in the repository). With arguments \texttt{8 9} and \texttt{8} both reproduce the $k=8$ data.
 \item \texttt{KWIN=9 python3 ../extension-k6/capbuild\_k.py} \textit{TMAX sources}, run from a scratch directory:
 runs A and B (\texttt{TMAX}$=1$, sources the stored graphs of orders $28$--$42$ and $44$--$64$), run C
-(\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=2,4,5}), run D (\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=6}, stopped
-after orders $66$ and $86$), run E (\texttt{SLACK=1}, \texttt{MODT=20 TARGET=3,13}); logs
-\texttt{data/capbuild9\_run*.txt}.
+(\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=2,4,5}, sources of orders $32,34,42,44,52,62,64$), run D
+(\texttt{TMAX}$=2$, \texttt{MODT=20 TARGET=6 NMAX=90}, sources of orders $30$--$64$, stopped after orders $66$
+and $86$), run E (\texttt{TMAX}$=1$, \texttt{SLACK=1 MODT=20 TARGET=3,13 NMAX=120}, sources of orders
+$33,43,44,53,62,63,64$, stopped after $7$ bases); logs \texttt{data/capbuild9\_run*.txt}. Where two runs found a
+base of the same order, \texttt{bases/} keeps one of them; the kept bases are checked in the next item.
 \item \texttt{KWIN=9 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase9\_n*.json} rebuilds every base with
 $q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
 every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,9)=T_9(n)$: $228$ graphs, no
 failure (\texttt{data/verifybase9\_out.txt}); with \texttt{SLACK=1} on \texttt{bases\_plus1/}: $28$ graphs,
 $\spr=T_9+1$, no failure (\texttt{data/verifybase9\_plus1\_out.txt}).
 \item \texttt{tools/chk9.py} \textit{vgen outputs}: converts a \texttt{vgen} output in \texttt{data/wit/} into the
-stored graph \texttt{wit/w9\_n*.json} and checks it independently of \texttt{lib\_k.py} (every edge in two faces,
-Euler characteristic $2$, every link one cycle, minimum degree, $\spr(G,9)-T_9(n)$).
+stored graph \texttt{wit/w9\_n*.json} and checks it independently of \texttt{lib\_k.py} (connected, every edge in two
+faces, Euler characteristic $2$, every link one cycle, minimum degree, $\spr(G,9)-T_9(n)$).
 \end{itemize}
 \end{sloppypar}
 
