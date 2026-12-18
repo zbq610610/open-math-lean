@@ -9,6 +9,8 @@
   sequences/realisable: 12:1/1 14:2/1 15:3/1 16:5/2 17:7/2 18:11/4 19:15/7 20:22/9 21:30/15 22:42/19
   23:56/29 24:1/0 25:2/0 26:4/0 27:7/0 28:12/0 29:19/0.
   Exhaustive runs for n >= 30 are not needed where a witness at T11 exists, and were stopped.
+- No-genus reruns (vgen_ng64): n = 24..29 data/small_k11_exc_nogenus.txt (45 sequences, none realised);
+  the n = 37 and n = 48 sequences data/n37_n48_nogenus.txt (none realised).
 - Witnesses (wit/, tools/chk11.py): family 5^(11r+12) 6^(n-12-12r) 17^r, r = floor((n-12)/12), at T11 for every
   n = 30..64 except n = 37 and n = 48.
 - n = 48 (pure {5,17}, p = 3): 5^45 17^3 has NO realisation (complete vgen64 run,
