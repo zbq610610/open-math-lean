@@ -1,0 +1,17 @@
+# k=12 (window [a,a+12]), delta=5 — working notes (started 2026-12-18, partial, unreviewed)
+
+- T12(n) = ceil((12n+12)/13); s(n) = 13*T12 - 12n - 12 ≡ n+1 (mod 13), c(d) = d-5 (d <= 17), d-18 (d >= 18).
+  s = 0 iff n ≡ 12 (mod 13): pure {5,18}-triangulation, n = 12+13p, 5^(12+12p) 18^p. p = 1 (n=25):
+  one vertex of degree not divisible by 5, impossible (paper-k9, lem:one).
+- Small orders (run_small.sh, data/small_k12_a.txt, n = 12..31, complete): no realisation at T12 for
+  n = 25..30 (and 13); realised at T12+1 (5^12 6^(n-12)).
+  sequences/realisable: 12:1/1 14:2/1 15:3/1 16:5/2 17:7/2 18:11/4 19:15/7 20:22/9 21:30/15 22:42/19
+  23:56/29 24:77/44 25:1/0 26:2/0 27:4/0 28:7/0 29:12/0 30:19/0 31:30/3.
+- Witnesses (wit/, tools/chk12.py): family 5^(12r+12) 6^(n-12-13r) 18^r, r = floor((n-12)/13), at T12 for
+  every n = 32..63 except n = 39, 51, 52.
+- n = 39 (s=1): 5^36 6 18^2 and 5^37 18 19 have NO realisation (complete vgen64 runs, data/wit/vgen_39_*.txt);
+  realised at T12+1 by 5^24 6^14 18. Same phenomenon as n = 37 for k = 11.
+- n = 51 (pure {5,18}, p = 3): 5^48 18^3 has NO realisation (complete run). Realised at T12+1 by 5^36 6^13 18^2.
+- n = 52 (s=1): 5^48 6 18^3 and 5^49 18^2 19 were still undecided at the end of the session (see data/wit/
+  for whatever finished).
+- So far: MP(n,5,12) = T12 + [25 <= n <= 30 or n in {39, 51}] for 12 <= n <= 63, n != 13, n != 52.
