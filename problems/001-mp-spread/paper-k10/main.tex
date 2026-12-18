@@ -1,0 +1,312 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+\newcommand{\dist}{\operatorname{d}_1}
+
+\title[The 10-spread of maximal planar graphs]{The 10-spread of maximal planar graphs with minimum degree five}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+For a graph $G$ let $\spr(G,10)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
+$\{d,\dots,d+10\}$, and let $\MP(n,5,10)$ be the minimum of $\spr(G,10)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,10)\ge T_{10}(n):=\lceil(10n+12)/11\rceil$.
+We show that $\MP(n,5,10)=T_{10}(n)+1$ for $23\le n\le28$ and $\MP(n,5,10)=T_{10}(n)$ for every other $n\ge12$,
+$n\ne13$. On the way we show that a triangulation whose degrees are all equal to $5$ or $16$, with $p$ vertices of
+degree $16$, exists if and only if $p\ne1$. The proofs are computer-assisted: the lower bounds for $23\le n\le28$
+rest on exhaustive search, and the upper bounds on constructed graphs checked by computer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$; it has $3n-6$
+edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of vertices
+whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over
+triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. Caro, Lauri and Zarb
+\cite[Problem~2]{CLZ2019} asked for these values. For $\delta=5$ and $k\ge2$, Caro, \v{S}krekovski and Zarb
+\cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,9$
+\cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper,K7paper,K8paper,K9paper}. Here we treat $k=10$. There is no
+triangulation of order $13$ with minimum degree $5$, and none of order less than $12$ \cite{BM2005,OEIS_A081621}.
+Put
+\[
+T_{10}(n)=\Bigl\lceil\frac{10n+12}{11}\Bigr\rceil .
+\]
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $n\ge12$, $n\ne13$. Then
+\[
+\MP(n,5,10)=\begin{cases} T_{10}(n)+1, & 23\le n\le 28,\\ T_{10}(n), & \text{otherwise.}\end{cases}
+\]
+\end{theorem}
+
+As for $k=8$ \cite{K8paper} the exceptions form a single interval; for $k=4$ and $k=9$, where $k+6$ is a multiple
+of $5$, there is in addition an infinite family of exceptions \cite{K4paper,K9paper}.
+
+Here a \emph{$\{5,16\}$-triangulation} is a triangulation whose degrees are all $5$ or $16$. By \eqref{eq:euler}
+one with $p$ vertices of degree $16$ has order $12+11p$ and $12+10p$ vertices of degree $5$.
+
+\begin{theorem}[computer-assisted]\label{thm:516}
+There is a $\{5,16\}$-triangulation with $p$ vertices of degree $16$ if and only if $p\ne1$.
+\end{theorem}
+
+The non-existence for $p=1$ does not need the computer (Remark~\ref{rem:mp}); the existence for $p\ge2$ does.
+
+\section{The lower bound}\label{sec:lower}
+
+Put $c(d)=d-5$ for $d\le 15$ and $c(d)=d-16$ for $d\ge16$, and $W=n_5+\dots+n_{15}$. Since
+$\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge16}11n_d=11(n-W)$,
+\begin{equation}\label{eq:window}
+11W-10n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+The right side is non-negative, so $\spr(G,10)\ge W\ge(10n+12)/11$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,10)\le T_{10}(n)$. Then
+$\spr(G,10)=W=T_{10}(n)$, all degrees lie in $\{5,\dots,26\}$, exactly $n-T_{10}(n)$ vertices have degree at least
+$16$, and
+\[
+\sum_v c(\deg v)=s(n):=11T_{10}(n)-10n-12\in\{0,1,\dots,10\},\qquad s(n)\equiv n+10\pmod{11} .
+\]
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,10)\le T_{10}(n)$ and \eqref{eq:window} give $W=\spr(G,10)=T_{10}(n)$ and
+$\sum_v c(\deg v)=s(n)\le10$, so no vertex has $c\ge11$, that is, degree at least $27$; and
+$s(n)\equiv-10n-12\equiv n+10\pmod{11}$.
+\end{proof}
+
+\begin{corollary}\label{cor:res1}
+Let $n\equiv1\pmod{11}$. A triangulation of order $n$ with minimum degree $5$ has $\spr(G,10)=T_{10}(n)$ if and only
+if it is a $\{5,16\}$-triangulation.
+\end{corollary}
+
+\begin{proof}
+Here $s(n)=0$, so every vertex has degree $5$ or $16$. Conversely a $\{5,16\}$-triangulation has
+$12+10p=(10n+12)/11=T_{10}(n)$ vertices of degree $5$ and $p<T_{10}(n)$ of degree $16$, and no window $[d,d+10]$
+contains both degrees.
+\end{proof}
+
+\begin{remark}\label{rem:mp}
+A $\{5,16\}$-triangulation with $p=1$ has exactly one vertex whose degree is not divisible by $5$, which is
+impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). With the icosahedral cone metric
+\cite{Izm2015,K4paper}, which has $p$ cone points of angle $2\pi\cdot\frac{16}{5}$, the angle condition of Mondello and
+Panov \cite[Theorem~A]{MP2016} reads as follows: $\vartheta_i-1=11/5$, the nearest integer vector $(2,\dots,2)$ is at
+$\ell^1$-distance $p/5$ and has even coordinate sum, so the distance to the integer vectors with odd coordinate sum
+is $(p+3)/5$, and the condition $(p+3)/5\ge1$ excludes exactly $p=1$.
+\end{remark}
+
+\subsection{Small orders}\label{sec:small}
+By Lemma~\ref{lem:window} a triangulation of order $n$ with $\spr(G,10)\le T_{10}(n)$ has one of finitely many
+degree sequences. The program \texttt{allseq\_k.py} lists every degree sequence with minimum degree $5$ that
+satisfies \eqref{eq:euler} and has $\spr\le T_{10}(n)$, and we decide each with the generator \texttt{vgen} of
+\cite{K2paper,K3paper}, which generates all triangulations with minimum degree $5$ and a prescribed degree
+sequence, in the version \texttt{extension-k5/vgen64.c} of the repository. Each run stops at the first
+triangulation found (option \texttt{-1}), so a sequence is counted as realisable when at least one triangulation
+with that sequence exists. Table~\ref{tab:small} summarises the result for $n\le31$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $T_{10}(n)$ & sequences & realisable\\
+\midrule
+12, 14--22 & 12, 14--22 & 1, 2, 3, 5, 7, 11, 15, 22, 30, 42 & 1, 1, 1, 2, 2, 4, 7, 9, 15, 19\\
+23--28 & 22--27 & 1, 2, 4, 7, 12, 19 & none\\
+29--31 & 28--30 & 30, 45, 67 & 3, 8, 16\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window} (files
+\texttt{extension-k10/data/small\_k10\_a.txt} ($n\le29$) and \texttt{small\_k10\_b.txt}). For $n=23$ the only
+sequence is that of a $\{5,16\}$-triangulation with $p=1$.}
+\label{tab:small}
+\end{table}
+
+\begin{proposition}[computer-assisted]\label{prop:small}
+For $23\le n\le28$ every triangulation of order $n$ with minimum degree $5$ has $\spr(G,10)\ge T_{10}(n)+1$.
+\end{proposition}
+
+\begin{proof}
+This is the exhaustive search of Table~\ref{tab:small}; for $n=23$ it is also Corollary~\ref{cor:res1} with
+Remark~\ref{rem:mp}. A second run with the genus pruning step of \texttt{vgen} switched off also finds no
+realisation (\texttt{data/small\_k10\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check
+of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers
+of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Bands and tubes}
+A \emph{ring} is a cycle $R=(r_0,\dots,r_{10})$ of length $11$, indices mod $11$. A \emph{band pattern} $K$ is a set
+of $22$ triangles on the labels $a_0,\dots,a_{10},b_0,\dots,b_{10}$ obtained from a cyclic word in two letters $A$,
+$B$ with eleven of each and an offset $j_0$: reading the word as a linear word of length $22$, a letter $A$ gives the
+triangle $a_ia_{i+1}b_j$ and increases $i$, a letter $B$ gives the triangle $a_ib_jb_{j+1}$ and increases $j$
+(starting from $i=0$, $j=j_0$). We keep the words whose triangles triangulate an annulus with boundary cycles
+$(a_0,\dots,a_{10})$ and $(b_0,\dots,b_{10})$, that is, the triangles are distinct and the link of every $a_i$ and
+every $b_j$ in them is a path from one ring neighbour to the other; patterns with the same set of triangles are
+identified. For rings $R,R'$ the \emph{band} $K(R,R')$ is obtained by substituting $a_i\mapsto r_i$,
+$b_j\mapsto r'_j$. Let $u_K(i)$ and $d_K(j)$ be the numbers of cross edges of $K$ at $a_i$ and at $b_j$.
+
+A \emph{tube} is a sequence of rings $R^0,\dots,R^t$ on disjoint vertex sets with bands
+$K_\ell(R^{\ell-1},R^\ell)$. In a triangulation containing a tube, a vertex $r^\ell_i$ of an inner ring has degree
+$2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at it are faces. The \emph{pattern
+graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
+$\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^{10},16\}$. There are $3879755$ band patterns of ring length $11$, and
+$3879745$ pairs $(u_K,d_K)$; the arcs depend only on the pair. Exactly $2178$ band patterns lie on directed cycles
+of $\Gamma$ (strongly connected components, computed by \texttt{build\_pg\_lean.py}); $22$ of them carry loops and
+the other $2156$ lie on cycles of length $2$ (\texttt{tubecycles\_lean.py}, which counts pairs; on cycles each pair
+belongs to exactly one pattern). These are the low-memory programs of \cite{K9paper}.
+
+\begin{lemma}\label{lem:insert}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $11$-cycles $R^0,R^1$
+such that the $22$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $\Gamma$ has a closed walk
+$K_1\to\dots\to K_L\to K_1$ of length $L\in\{1,2\}$. For $q\ge0$ let $G_q$ be obtained by replacing the band by the
+tube with patterns $K_1,(K_2,\dots,K_L,K_1)^q$ between $R^0$ and $R^1$, using $Lq$ new rings. Then $G_q$ is a
+triangulation of order $n+11Lq$ with minimum degree $5$, its degree multiset is that of $G$ together with $10Lq$
+vertices of degree $5$ and $Lq$ of degree $16$, and if the window $[5,15]$ attains $\spr(G,10)$ then
+$\spr(G_q,10)-T_{10}(n+11Lq)=\spr(G,10)-T_{10}(n)$.
+\end{lemma}
+
+\begin{proof}
+This is the argument of \cite[Lemma~7]{K6paper} with rings of length $11$; for $q=0$, $G_0=G$. For $q\ge1$ the band
+region of $G$ is an annulus bounded by $R^0$ and $R^1$; we replace it by an annulus made of $Lq+1$ bands. Each band
+triangulates an annulus, and consecutive bands share exactly one ring and meet only along it, so the result is a
+triangulated sphere. It is simplicial: every new edge has an endpoint in a new ring; the ring edges of $R^0$ and
+$R^1$ keep one triangle on each side; within a band no edge is repeated; and two different bands share no cross
+edge, since their pairs of rings differ. The vertices of $R^0$ and $R^1$ keep their degrees, because the first and
+the last band is $K_1$ as before, and all other old vertices keep their stars. Each new ring lies between two bands
+joined by an arc of $\Gamma$, so it has degrees $5^{10}\,16$. Finally $T_{10}(n+11j)=T_{10}(n)+10j$ for $j=Lq$. A
+window $[a,a+10]$ gains $10j$ vertices if $-5\le a\le5$, gains $j$ if $6\le a\le16$, and nothing otherwise; and
+windows with $a<5$ count at most as many vertices as $[5,15]$. Hence if $[5,15]$ attains $\spr(G,10)$ then it
+attains $\spr(G_q,10)=\spr(G,10)+10j$.
+\end{proof}
+
+\subsection{Bases}
+A \emph{base} is a triangulation as in Lemma~\ref{lem:insert} with $\spr(G,10)=T_{10}(n)$; since
+$W\le\spr(G,10)=T_{10}(n)\le W$ by \eqref{eq:window}, the window $[5,15]$ then attains the spread. We found bases as
+for $k=6,\dots,9$ \cite{K6paper,K7paper,K8paper,K9paper}: caps bounded by chordless separating $11$-cycles are cut
+out of known triangulations (the stored graphs of Proposition~\ref{prop:upper}, files \texttt{wit/w10\_n*.json})
+and glued to the ends of a tube whose bands lie on cycles of $\Gamma$ (\texttt{capbuild\_k.py} with
+\texttt{KWIN=10}). We found $25$ bases, of orders $42$, $44$, $52$--$73$ and $77$. The bases of orders $56$, $67$
+and $77$ use a band with a loop ($L=1$), all others a closed walk of length $2$. Table~\ref{tab:families} lists the
+smallest base in each residue class modulo $22$. The bases of orders $56$ and $67$ are $\{5,16\}$-triangulations,
+with $p=4$ and $5$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrl@{\qquad}rrl}
+\toprule
+$n\bmod22$ & order & degrees & $n\bmod22$ & order & degrees\\
+\midrule
+0 & 44 & $5^{32}6^{10}16^2$ & 11 & 55 & $5^{46}6^4\,7^2\,16\,17^2$\\
+1 & 67 & $5^{62}16^5$ & 12 & 56 & $5^{52}16^4$\\
+2 & 68 & $5^{62}6\,16^5$ & 13 & 57 & $5^{52}6\,16^4$\\
+3 & 69 & $5^{62}6^2\,16^5$ & 14 & 58 & $5^{52}6^2\,16^4$\\
+4 & 70 & $5^{62}6^3\,16^5$ & 15 & 59 & $5^{53}6^2\,16^3\,17$\\
+5 & 71 & $5^{62}6^4\,16^5$ & 16 & 60 & $5^{53}6^3\,16^3\,17$\\
+6 & 72 & $5^{62}6^5\,16^5$ & 17 & 61 & $5^{54}6^3\,16^3\,18$\\
+7 & 73 & $5^{62}6^6\,16^5$ & 18 & 62 & $5^{54}6^4\,16^3\,18$\\
+8 & 52 & $5^{45}6^2\,7^2\,16^2\,17$ & 19 & 63 & $5^{54}6^5\,16^3\,18$\\
+9 & 53 & $5^{45}6^3\,7^2\,16^2\,17$ & 20 & 42 & $5^{32}6^8\,16^2$\\
+10 & 54 & $5^{47}6\,7^2\,8\,16^2\,17$ & 21 & 65 & $5^{59}6^2\,16^2\,19\,20$\\
+\bottomrule
+\end{tabular}
+\caption{For each residue $r$ modulo $22$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_{10}$
+at every order $n\equiv r\pmod{22}$ from the given order on (for the bases of orders $56$ and $67$, with a loop, even
+at every $n\equiv r\pmod{11}$). Files \texttt{extension-k10/bases/capbase10\_n*.json}.}
+\label{tab:families}
+\end{table}
+
+\begin{proposition}[computer-assisted]\label{prop:upper}
+For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
+$\spr(G,10)=T_{10}(n)+1$ if $23\le n\le28$, and $\spr(G,10)=T_{10}(n)$ otherwise.
+\end{proposition}
+
+\begin{proof}
+Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
+$n\le22$ every one has $\spr(G,10)\le n=T_{10}(n)$, and for $23\le n\le28$ every one has
+$\spr(G,10)\le n=T_{10}(n)+1$, with equality by Proposition~\ref{prop:small}. For $29\le n\le64$ runs
+\texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the sequence as tokens $d$\texttt{:}\textit{count}; outputs
+in \texttt{extension-k10/data/wit/}) give graphs with $\spr=T_{10}$, stored in \texttt{extension-k10/wit/}; they
+have the degree sequences $5^{10r+12}6^{\,n-12-11r}16^{r}$ with $r=\lfloor(n-12)/11\rfloor$. Every $n\ge65$ is
+covered by Table~\ref{tab:families}: in each residue class modulo $22$ the smallest base is at most the first order
+$\ge65$ of that class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:516}]
+For $p=0$ take the icosahedron. The search found $5^{32}16^2$ at order $34$ ($p=2$) and $5^{42}16^3$ at order $45$
+($p=3$) (files \texttt{extension-k10/wit/w10\_n34\_5-32\_16-2.json} and \texttt{w10\_n45\_5-42\_16-3.json}). The
+base of order $56$ is a $\{5,16\}$-triangulation with $p=4$ whose band carries a loop of $\Gamma$, so by
+Lemma~\ref{lem:insert} with $L=1$ its family gives every $p\ge4$. The case $p=1$ is Remark~\ref{rem:mp}; the search
+at order $23$ agrees.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound $T_{10}(n)$ is \eqref{eq:window}, and $T_{10}(n)+1$ for $23\le n\le28$ is
+Proposition~\ref{prop:small}; the upper bounds are Proposition~\ref{prop:upper}.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+\begin{sloppypar}
+All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k10} of the repository
+\url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are
+run with \texttt{KWIN=10}, and the low-memory pattern-graph programs are in \texttt{extension-k9/tools}.
+\begin{itemize}
+\item \texttt{run\_small.sh} (run from \texttt{extension-k10}), with \texttt{allseq\_k.py} and
+\texttt{vgen\_first.sh}: \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
+\texttt{data/small\_k10\_a.txt} ($n=12$--$29$) and \texttt{\_b.txt} ($30$--$31$) are that output
+(Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path
+is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
+\item The no-genus rerun: \texttt{extension-k5/vgen64.c} compiled with \texttt{-DNOGENUS}, passed in \texttt{VGEN},
+and \texttt{./run\_small.sh 23 24 25 26 27 28} (\texttt{data/small\_k10\_exc\_nogenus.txt}).
+\item \texttt{tubecycles\_lean.py 10 11} (\texttt{data/tubecycles\_lean\_10\_11.txt}) and
+\texttt{build\_pg\_lean.py 10} \textit{out} (\texttt{data/build\_pg\_lean\_10.txt}); the output of the second is
+installed as \texttt{extension-k6/pg10.pkl} (not stored in the repository).
+\item \texttt{KWIN=10 python3} \textit{path}\texttt{/extension-k6/capbuild\_k.py} \textit{TMAX sources}, run from a
+scratch directory that has a subdirectory \texttt{bases/}, with the sources given as paths to
+\texttt{extension-k10/wit/w10\_n*.json}: run a (\texttt{TMAX}$=1$, sources of orders $29$--$44$), run b
+(\texttt{TMAX}$=1$, orders $45$--$64$), run c (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=1,12}, orders
+$34,35,45,46,56$), run d (\texttt{TMAX}$=2$, \texttt{MODT=22 TARGET=2,3,4,5,6,7 NMAX=120}, orders $40$--$64$, stopped
+after orders $68$--$73$); logs \texttt{data/capbuild10\_run\_*.txt}. Where two runs found a base of the same order,
+\texttt{bases/} keeps one of them.
+\item \texttt{KWIN=10 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase10\_n*.json} rebuilds every base with
+$q=0,\dots,3$ inserted periods (one ring per period for a loop, two otherwise) and checks with a separate sphere
+test (simple, every edge in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum
+degree and $\spr(G,10)=T_{10}(n)$: $100$ graphs, no failure (\texttt{data/verifybase10\_out.txt}).
+\item \texttt{tools/chk10.py} \textit{vgen outputs}, run from \texttt{wit/}: converts a \texttt{vgen} output in
+\texttt{data/wit/} into the stored graph \texttt{wit/w10\_n*.json} and checks it independently of \texttt{lib\_k.py}
+(connected, every edge in two faces, Euler characteristic $2$, every link one cycle, minimum degree,
+$\spr(G,10)-T_{10}(n)$).
+\end{itemize}
+\end{sloppypar}
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

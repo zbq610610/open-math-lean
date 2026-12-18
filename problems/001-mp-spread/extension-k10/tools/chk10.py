@@ -1,5 +1,5 @@
 """k=10 witness check (no pattern graph needed): sphere triangulation (connected, each edge in two faces, Euler 2, vertex links are single cycles), min degree >= 5, prints sp_10 - T10.
-Usage: python3 chk9.py vgen_output.txt ...  (writes w10_n<n>_<seq>.json in the current directory)"""
+Usage: python3 chk10.py vgen_output.txt ...  (writes w10_n<n>_<seq>.json in the current directory)"""
 import sys, json, os
 from collections import Counter, defaultdict
 K=10
