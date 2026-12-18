@@ -372,7 +372,7 @@ $q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, e
 every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,9)=T_9(n)$: $228$ graphs, no
 failure (\texttt{data/verifybase9\_out.txt}); with \texttt{SLACK=1} on \texttt{bases\_plus1/}: $28$ graphs,
 $\spr=T_9+1$, no failure (\texttt{data/verifybase9\_plus1\_out.txt}).
-\item \texttt{tools/chk9.py} \textit{vgen outputs}, run from \texttt{wit/}: converts a \texttt{vgen} output in
+\item \texttt{python3 ../tools/chk9.py ../data/wit/vgen\_*.txt}, run from \texttt{extension-k9/wit/} (on the outputs that contain a line \texttt{FACES}): converts a \texttt{vgen} output in
 \texttt{data/wit/} into the stored graph \texttt{wit/w9\_n*.json} and checks it independently of \texttt{lib\_k.py} (connected, every edge in two
 faces, Euler characteristic $2$, every link one cycle, minimum degree, $\spr(G,9)-T_9(n)$).
 \end{itemize}

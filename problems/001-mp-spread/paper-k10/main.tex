@@ -160,7 +160,7 @@ For $23\le n\le28$ every triangulation of order $n$ with minimum degree $5$ has 
 \begin{proof}
 This is the exhaustive search of Table~\ref{tab:small}; for $n=23$ it is also Corollary~\ref{cor:res1} with
 Remark~\ref{rem:mp}. A second run with the genus pruning step of \texttt{vgen} switched off also finds no
-realisation (\texttt{data/small\_k10\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check
+realisation (\texttt{extension-k10/data/small\_k10\_exc\_nogenus.txt}). For $n\le23$ there is an independent completeness check
 of \texttt{vgen}: over all degree sequences the numbers of isomorphism classes it finds add up to the known numbers
 of triangulations with minimum degree $5$ \cite{OEIS_A081621} (see \cite{K2paper,K5paper}).
 \end{proof}
@@ -191,7 +191,7 @@ belongs to exactly one pattern). These are the low-memory programs of \cite{K9pa
 \begin{lemma}\label{lem:insert}
 Let $G$ be a triangulation of order $n$ with minimum degree $5$ that contains two disjoint $11$-cycles $R^0,R^1$
 such that the $22$ triangles of a band $K_1(R^0,R^1)$ are faces of $G$, where $\Gamma$ has a closed walk
-$K_1\to\dots\to K_L\to K_1$ of length $L\in\{1,2\}$. For $q\ge0$ let $G_q$ be obtained by replacing the band by the
+$K_1\to\dots\to K_L\to K_1$ of length $L\in\{1,2\}$ (for $L=1$ a loop $K_1\to K_1$, and the tube below is $K_1,K_1,\dots,K_1$). For $q\ge0$ let $G_q$ be obtained by replacing the band by the
 tube with patterns $K_1,(K_2,\dots,K_L,K_1)^q$ between $R^0$ and $R^1$, using $Lq$ new rings. Then $G_q$ is a
 triangulation of order $n+11Lq$ with minimum degree $5$, its degree multiset is that of $G$ together with $10Lq$
 vertices of degree $5$ and $Lq$ of degree $16$, and if the window $[5,15]$ attains $\spr(G,10)$ then
@@ -285,7 +285,7 @@ All data and programs are in the directory \texttt{problems/001-mp-spread/extens
 run with \texttt{KWIN=10}, and the low-memory pattern-graph programs are in \texttt{extension-k9/tools}.
 \begin{itemize}
 \item \texttt{run\_small.sh} (run from \texttt{extension-k10}), with \texttt{allseq\_k.py} and
-\texttt{vgen\_first.sh} (which reads \texttt{VGEN}): \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
+\texttt{vgen\_first.sh} (both in \texttt{extension-k6}; the latter reads \texttt{VGEN}): \texttt{./run\_small.sh} $n_1\,n_2\dots$ writes to standard output, and
 \texttt{data/small\_k10\_a.txt} ($n=12$--$29$) and \texttt{\_b.txt} ($30$--$31$) are that output
 (Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its path
 is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
@@ -306,7 +306,7 @@ orders $68$--$73$); logs \texttt{data/capbuild10\_run\_*.txt}. Where two runs fo
 $q=0,\dots,3$ inserted periods (one ring per period for a loop, two otherwise) and checks with a separate sphere
 test (simple, every edge in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum
 degree and $\spr(G,10)=T_{10}(n)$: $100$ graphs, no failure (\texttt{data/verifybase10\_out.txt}).
-\item \texttt{tools/chk10.py} \textit{vgen outputs}, run from \texttt{wit/}: converts a \texttt{vgen} output in
+\item \texttt{python3 ../tools/chk10.py ../data/wit/vgen\_*.txt}, run from \texttt{extension-k10/wit/} (on the outputs that contain a line \texttt{FACES}): converts a \texttt{vgen} output in
 \texttt{data/wit/} into the stored graph \texttt{wit/w10\_n*.json} and checks it independently of \texttt{lib\_k.py}
 (connected, every edge in two faces, Euler characteristic $2$, every link one cycle, minimum degree,
 $\spr(G,10)-T_{10}(n)$).
