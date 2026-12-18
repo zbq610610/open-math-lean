@@ -1,0 +1,8 @@
+caps 13994
+bottom-compatible 1343100 top-compatible 1343100
+BASE n 68 n%11 2 5^62 6^1 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 69 n%11 3 5^62 6^2 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n47_5-42_6-2_16-3.json
+BASE n 70 n%11 4 5^62 6^3 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n41_5-32_6-7_16-2.json
+BASE n 71 n%11 5 5^62 6^4 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n41_5-32_6-7_16-2.json
+BASE n 72 n%11 6 5^62 6^5 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n40_5-32_6-6_16-2.json
+BASE n 73 n%11 7 5^62 6^6 16^5 t 2 caps from wit/w10_n47_5-42_6-2_16-3.json wit/w10_n40_5-32_6-6_16-2.json
