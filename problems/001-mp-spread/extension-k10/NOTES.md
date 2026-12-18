@@ -5,12 +5,16 @@
   {5,16}-triangulation, n = 12+11p, 5^(12+10p) 16^p. p = 1 (n=23) is impossible by the one-vertex lemma
   (paper-k9, Lemma lem:one: exactly one vertex of degree not divisible by 5). Mondello-Panov: theta-1 = 11/5,
   distance (p+3)/5, excludes only p = 1.
-- Small orders (run_small.sh; data/small_k10_*.txt): n = 12..28 exhaustive: no realisation at T10 for
-  n = 23..28 (and n = 13). n = 29..35 were running at the end of the session (see the files for what finished).
+- Small orders (run_small.sh; data/small_k10_a.txt n=12..29, small_k10_b.txt n=30..31): exhaustive; no
+  realisation at T10 for n = 23..28 (and n = 13); each is realised at T10+1 (5^12 6^(n-12)).
+  sequences/realisable: 12:1/1 14:2/1 15:3/1 16:5/2 17:7/2 18:11/4 19:15/7 20:22/9 21:30/15 22:42/19
+  23:1/0 24:2/0 25:4/0 26:7/0 27:12/0 28:19/0 29:30/3 30:45/8 31:67/16.
+  No-genus rerun (vgen_ng64) for n = 23..28: data/small_k10_exc_nogenus.txt, 45 sequences, none realised.
+  Exhaustive runs for n >= 32 are not needed (witnesses at T10 exist) and were stopped.
 - Witnesses at T10 (wit/, tools/chk10.py, all sp-T 0): every n = 29..64, from the family
   5^(10r+12) 6^(n-12-11r) 16^r with r = floor((n-12)/11). In particular pure {5,16} exists for p = 2, 3, 4
   (n = 34, 45, 56). The same family has no realisation at n = 28 (data/wit/vgen_28_5-22_6-5_16-1.txt).
-- Conjecture: MP(n,5,10) = T10(n) + [23 <= n <= 28] for n >= 12, n != 13. Holds for n <= 64 once the
-  exhaustive runs for n = 29..34 are complete (the upper bounds for n <= 64 are already in wit/).
+- Conjecture: MP(n,5,10) = T10(n) + [23 <= n <= 28] for n >= 12, n != 13. Proved (computer-assisted,
+  unreviewed) for n <= 64: lower bounds by the exhaustive runs, upper bounds by wit/.
 - Pattern graph for ring length 11 (3879755 band patterns): extension-k9/tools/build_pg_lean.py 10 was running
   at the end of the session; then capbuild/verifybase with KWIN=10 as for k=9.
