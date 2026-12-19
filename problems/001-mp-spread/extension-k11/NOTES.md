@@ -33,7 +33,13 @@
 - Smallest base per residue mod 24: 1:73 2:74 3:75 4:76 5:53 6:54 7:55 8:56 9:57 10:58 11:59 12:60 14:62 15:63
   16:64 17:65 18:66 19:67 20:68 21:69 22:46 23:47. Base 60 = 5^56 17^4 (pure p=4), so every even p >= 4 exists.
 - Still open: residue 0 mod 24 (n = 72, 96, ...: pure {5,17} with odd p >= 5) and residue 13 mod 24 for
-  n >= 85 (n = 37 is an exception, n = 61 is not). Runs f (TMAX=2, TARGET=13, sources wit n=49,60,61,62) and
-  g (TMAX=1, TARGET=0,13, sources the bases) were started for these.
-- Status: MP(n,5,11) = T11 + [24 <= n <= 29 or n in {37, 48}] for n <= 84, and = T11 for every n >= 65 with
+  n >= 85 (n = 37 is an exception, n = 61 is not). Run f (TMAX=2, MODT=24 TARGET=13 NMAX=140, sources wit n=49,60,61,62; data/capbuild11_run_f.txt) found
+  nothing. Run g (TMAX=1, TARGET=0,13, sources the bases) was started. Run h (SLACK=1, TARGET=0,13, for upper bounds T11+1)
+  needed more than 10 GB twice (first time killed by the system, second time stopped by me): capbuild_k.py keeps,
+  for every pattern on a cycle (2880 here), a list of (cap, orientation, ring) entries, and with SLACK=1 far more
+  caps qualify. Next: a lower-memory capbuild (store orientation indices, filter caps by target residue first).
+- Literature: DDS2011 Theorem 3 (three b-gons only for b ≡ 2,4,5,6,8 mod 10) excludes p = 3 for b = 17 without
+  computer; for k=12 (b=18 ≡ 8) their maps exist but need not be 3-connected, and our search found no
+  {5,18}-triangulation with p = 3.
+- Status: MP(n,5,11) = T11 + [24 <= n <= 29 or n in {37, 48}] for n <= 71, and = T11 for every n >= 65 with
   n mod 24 not in {0, 13} (computer-assisted, unreviewed).
