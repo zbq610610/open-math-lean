@@ -22,5 +22,18 @@
   Mondello-Panov allows both sequences, so this is a combinatorial obstruction.
 - So far (computer-assisted, unreviewed): MP(n,5,11) = T11 + [24 <= n <= 29 or n in {37, 48}] for
   12 <= n <= 64, n != 13.
-- Next: ring length 12 pattern graph (16224792 band patterns, about 75 min per streaming pass), bases, and the
-  odd-p question for {5,17} (p = 5, 7, ...), which decides n ≡ 0 (mod 12) for large n.
+- Pattern graph, ring length 12 (extension-k9/tools/build_pg_par.py 11, data/build_pg_par_11.txt, 20 min on
+  4 cores): 16224792 band patterns, 2880 on cycles, 34560 arcs, no loops (period 24: +22 fives, +2 seventeens).
+  Installed as extension-k6/pg11.pkl (not committed).
+- capbuild (KWIN=11, from scratch directories with a link wit -> extension-k11/wit, so sources are recorded as
+  wit/...): run a (TMAX=1, wit n=30..47), run b (TMAX=1, wit n=49..64), run c (TMAX=2, MODT=24 TARGET=0,12,
+  sources n=36,37,48,60,61: found nothing), run e (TMAX=2, MODT=24 TARGET=1..7,13..17 NMAX=120, wit n=30..36,
+  50..59); logs data/capbuild11_run_*.txt. bases/: 28 files (46, 47, 53..60, 62..71, 73..79, 83).
+  verifybase (J=3): data/verifybase11_out.txt, 112 graphs, 0 bad.
+- Smallest base per residue mod 24: 1:73 2:74 3:75 4:76 5:53 6:54 7:55 8:56 9:57 10:58 11:59 12:60 14:62 15:63
+  16:64 17:65 18:66 19:67 20:68 21:69 22:46 23:47. Base 60 = 5^56 17^4 (pure p=4), so every even p >= 4 exists.
+- Still open: residue 0 mod 24 (n = 72, 96, ...: pure {5,17} with odd p >= 5) and residue 13 mod 24 for
+  n >= 85 (n = 37 is an exception, n = 61 is not). Runs f (TMAX=2, TARGET=13, sources wit n=49,60,61,62) and
+  g (TMAX=1, TARGET=0,13, sources the bases) were started for these.
+- Status: MP(n,5,11) = T11 + [24 <= n <= 29 or n in {37, 48}] for n <= 84, and = T11 for every n >= 65 with
+  n mod 24 not in {0, 13} (computer-assisted, unreviewed).

@@ -1,0 +1,3 @@
+patterns 16224792 candidate classes 5231483
+class arcs 881280 classes on cycles 2880 with a loop 0
+patterns kept 2880 edges 34560
