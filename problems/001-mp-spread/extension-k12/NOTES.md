@@ -8,11 +8,12 @@
   sequences/realisable: 12:1/1 14:2/1 15:3/1 16:5/2 17:7/2 18:11/4 19:15/7 20:22/9 21:30/15 22:42/19
   23:56/29 24:77/44 25:1/0 26:2/0 27:4/0 28:7/0 29:12/0 30:19/0 31:30/3.
 - Witnesses (wit/, tools/chk12.py): family 5^(12r+12) 6^(n-12-13r) 18^r, r = floor((n-12)/13), at T12 for
-  every n = 32..64 except n = 39, 51, 52.
+  every n = 32..64 except n = 39, 51, 52 (these at T12+1).
 - n = 39 (s=1): 5^36 6 18^2 and 5^37 18 19 have NO realisation (complete vgen64 runs, data/wit/vgen_39_*.txt);
   realised at T12+1 by 5^24 6^14 18. Same phenomenon as n = 37 for k = 11.
 - n = 51 (pure {5,18}, p = 3): 5^48 18^3 has NO realisation (complete run). Realised at T12+1 by 5^36 6^13 18^2.
 - n = 52 (s=1): 5^49 18^2 19 has NO realisation (complete run, data/wit/vgen_52_5-49_18-2_19-1.txt);
-  5^48 6 18^3 is undecided (vgen64 -1 ran 25 min without finishing). If it has none, n = 52 is an exception.
+  5^48 6 18^3 has NO realisation either (complete run of about 2 hours, data/wit/vgen_52_5-48_6-1_18-3.txt).
+  So n = 52 is an exception; realised at T12+1 by 5^36 6^14 18^2 (wit/).
 - Pure {5,18} p = 4 (n = 64, 5^60 18^4) EXISTS (wit/, found after about 10 min).
-- So far: MP(n,5,12) = T12 + [25 <= n <= 30 or n in {39, 51}] for 12 <= n <= 64, n != 13, n != 52.
+- So far: MP(n,5,12) = T12 + [25 <= n <= 30 or n in {39, 51, 52}] for 12 <= n <= 64, n != 13.
