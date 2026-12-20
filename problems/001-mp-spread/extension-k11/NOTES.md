@@ -37,7 +37,12 @@
   nothing. Run g (TMAX=1, TARGET=0,13, sources the bases) was started. Run h (SLACK=1, TARGET=0,13, for upper bounds T11+1)
   needed more than 10 GB twice (first time killed by the system, second time stopped by me): capbuild_k.py keeps,
   for every pattern on a cycle (2880 here), a list of (cap, orientation, ring) entries, and with SLACK=1 far more
-  caps qualify. Next: a lower-memory capbuild (store orientation indices, filter caps by target residue first).
+  caps qualify. extension-k9/tools/capbuild_lean.py (tables keep only cap and orientation indices) still grew past
+  8 GB on this run (sources n=37,48,60,61, SLACK=1) and was stopped. Run g (bases as sources, TMAX=1) died without
+  output, most likely from the same memory limit. Run j (capbuild_lean, TMAX=1, MODT=24 TARGET=0,13 NMAX=130,
+  sources the bases of orders 53..69; data/capbuild11_run_j.txt) built 19684 caps and was stopped at the end of the
+  session before it finished the pairing step. Next: filter caps by what the target residues allow before the
+  tables are built, or run the sides separately.
 - Literature: DDS2011 Theorem 3 (three b-gons only for b ≡ 2,4,5,6,8 mod 10) excludes p = 3 for b = 17 without
   computer; for k=12 (b=18 ≡ 8) their maps exist but need not be 3-connected, and our search found no
   {5,18}-triangulation with p = 3.
