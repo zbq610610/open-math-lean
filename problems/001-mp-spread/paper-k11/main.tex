@@ -83,7 +83,8 @@ $5^{11r+13}\,17^{r-1}\,18$? (For $r=2$, that is $n=37$, there is none; for $r=4$
 are beyond the generator we use, which handles orders up to $64$.
 \end{question}
 
-For $k=6$ too, $p\in\{1,3\}$ are the only excluded values \cite{K6paper}. The same kind of question is open for
+For $k=6$, $p\in\{1,3\}$ are exactly the excluded values \cite{K6paper}; here $p\in\{1,3\}$ are excluded and
+odd $p\ge5$ is open. The same kind of question is open for
 $k=5$ and $k=7$ \cite{K5paper,K7paper}, where it concerns $\{5,11\}$- and
 $\{5,13\}$-triangulations with an odd number of large vertices; for $k=8,9,10$ every $p\ne1$ occurs
 \cite{K8paper,K9paper,K10paper}.
@@ -141,7 +142,7 @@ $b\equiv2,4,5,6,8\pmod{10}$; the dual of a $\{5,17\}$-triangulation with $p=3$ w
 
 The \emph{icosahedral cone metric} of a triangulation makes every face a face of the regular icosahedron projected
 to the unit sphere \cite{Izm2015,K4paper}; a vertex of degree $d$ becomes a cone point of angle $2\pi\vartheta$ with
-$\vartheta=d/5$. Mondello and Panov \cite[Theorem~A]{MP2016} showed that the cone angles
+$\vartheta=d/5$ (vertices of degree $5$ are regular points). Mondello and Panov \cite[Theorem~A]{MP2016} showed that the cone angles
 $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
 $\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors
 with odd coordinate sum), with equality only if the holonomy is coaxial; the theorem has no hypothesis on the
@@ -346,7 +347,7 @@ and the fields \texttt{capA}, \texttt{capB} of the bases name the sources as \te
 \texttt{KWIN=11} and \textit{TMAX sources} as arguments: runs a, b, e with \texttt{extension-k6/capbuild\_k.py}
 (\texttt{bases/}), run k with \texttt{extension-k9/tools/capbuild\_np.py}, \texttt{SLACK=1 MODT=24 TARGET=0,13}
 (\texttt{bases\_plus1/}), runs l and m with \texttt{capbuild\_np.py}, \texttt{TMAX}$=2$, \texttt{TARGET=13} and
-\texttt{TARGET=0} (no admissible pair); parameters and logs in \texttt{data/capbuild11\_run\_*.txt} and
+\texttt{TARGET=0} (no admissible pair); runs c, f and j (no bases, or stopped) are described in \texttt{NOTES.md}; parameters and logs in \texttt{data/capbuild11\_run\_*.txt} and
 \texttt{NOTES.md}. The programs \texttt{capbuild\_lean2.py} and \texttt{capbuild\_np.py} keep only the caps that
 can complete an admissible order; on a run for $k=10$ they find the same orders, degree sequences and walks as
 \texttt{capbuild\_k.py} (\texttt{extension-k9/data/capbuild\_variants\_check.txt}).
