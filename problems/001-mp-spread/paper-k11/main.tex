@@ -83,7 +83,8 @@ $5^{11r+13}\,17^{r-1}\,18$? (For $r=2$, that is $n=37$, there is none; for $r=4$
 are beyond the generator we use, which handles orders up to $64$.
 \end{question}
 
-The same kind of question is open for $k=5$ and $k=7$ \cite{K5paper,K7paper}, where it concerns $\{5,11\}$- and
+For $k=6$ too, $p\in\{1,3\}$ are the only excluded values \cite{K6paper}. The same kind of question is open for
+$k=5$ and $k=7$ \cite{K5paper,K7paper}, where it concerns $\{5,11\}$- and
 $\{5,13\}$-triangulations with an odd number of large vertices; for $k=8,9,10$ every $p\ne1$ occurs
 \cite{K8paper,K9paper,K10paper}.
 
@@ -134,14 +135,20 @@ direction uses only $W=T_{11}(n)$ and $\sum_vc(\deg v)=s(n)$.
 \begin{remark}\label{rem:mp}
 A $\{5,17\}$-triangulation with $p=1$ has exactly one vertex whose degree is not divisible by $5$, which is
 impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). For $p=3$, Dutour Sikiri\'c, Deza and
-Shtogrin \cite[Theorem~3]{DDS2011} show, by their theorem together with their list of the cases for $a=5$, that a
-trivalent spherical map whose faces are pentagons and three $b$-gons
-exists only for $b\equiv2,4,5,6,8\pmod{10}$; the dual of a $\{5,17\}$-triangulation with $p=3$ would be such a map
-with $b=17$. The angle condition of Mondello and Panov \cite[Theorem~A]{MP2016} for the icosahedral cone metric
-\cite{Izm2015,K4paper} (cone angle $2\pi\vartheta$ with $\vartheta=d/5$ at a vertex of degree $d$; the theorem has no
-hypothesis on the holonomy \cite{K4paper}) excludes only $p=1$ here: $\vartheta_i-1=12/5$ at the $p$ cone points, the nearest integer vector $(2,\dots,2)$ is at $\ell^1$-distance $2p/5$ with even coordinate
-sum, and changing one coordinate to $3$ costs $1/5$ more, so the distance is $(2p+1)/5$, which is at least $1$ for
-$p\ge2$.
+Shtogrin \cite[Theorem~3]{DDS2011} show, by their theorem together with their list of the cases where the small
+faces are pentagons, that a trivalent spherical map whose faces are pentagons and three $b$-gons exists only for
+$b\equiv2,4,5,6,8\pmod{10}$; the dual of a $\{5,17\}$-triangulation with $p=3$ would be such a map with $b=17$.
+
+The \emph{icosahedral cone metric} of a triangulation makes every face a face of the regular icosahedron projected
+to the unit sphere \cite{Izm2015,K4paper}; a vertex of degree $d$ becomes a cone point of angle $2\pi\vartheta$ with
+$\vartheta=d/5$. Mondello and Panov \cite[Theorem~A]{MP2016} showed that the cone angles
+$2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
+$\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors
+with odd coordinate sum), with equality only if the holonomy is coaxial; the theorem has no hypothesis on the
+holonomy \cite{K4paper}. For a $\{5,17\}$-triangulation, $\vartheta_i-1=12/5$ at the $p$ cone points; the nearest
+integer vector $(2,\dots,2)$ is at distance $2p/5$ and has even coordinate sum, and changing one coordinate to $3$
+costs $1/5$ more, so the distance is $(2p+1)/5$. This is at least $1$ for $p\ge2$, so the condition excludes only
+$p=1$.
 \end{remark}
 
 \subsection{Small orders}\label{sec:small}
@@ -203,7 +210,7 @@ $K_\ell(R^{\ell-1},R^\ell)$. In a triangulation containing a tube, a vertex $r^\
 $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at it are faces. The \emph{pattern
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
 $\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^{11},17\}$. There are $16224792$ band patterns of ring length $12$. Exactly $2880$
-of them lie on directed cycles of $\Gamma$ (strongly connected components); each lies on a cycle of length $2$,
+of them lie in non-trivial strongly connected components of $\Gamma$, that is, on directed cycles; each lies on a cycle of length $2$ (\texttt{extension-k11/data/build\_pg\_par\_11.txt}),
 and none carries a loop. These numbers are computed by \texttt{build\_pg\_par.py}, a parallel version of the
 low-memory program of \cite{K9paper}: it reads only the words that start with $A$ (every pattern has exactly one
 reading that starts with the triangle on the ring edge $a_0a_1$), and keeps only patterns with at most one $i$ with
@@ -243,15 +250,18 @@ Corollary~\ref{cor:res} (by its proof, which uses only these two facts), and the
 converse part; so
 $W=T_{11}(n)+1=\spr(G,11)$ and again $[5,16]$ attains the spread.
 
-We found bases as for $k=6,\dots,10$: caps bounded by chordless separating $12$-cycles are cut out of the graphs
-stored in \texttt{extension-k11/wit/} (Proposition~\ref{prop:upper}) and glued to the ends of a tube whose bands lie on cycles of $\Gamma$
+We found bases as for $k=6,\dots,10$ (see \cite{K6paper} for the method and the parameters \texttt{TMAX},
+\texttt{SLACK}, \texttt{MODT}, \texttt{TARGET}): \emph{caps}, the two sides of a chordless separating $12$-cycle, are
+cut out of the graphs
+stored in \texttt{extension-k11/wit/} (Proposition~\ref{prop:upper}) and glued to the ends of a tube of at most \texttt{TMAX} bands whose patterns form a walk in $\Gamma$ on cycles
 (\texttt{capbuild\_k.py} and its lower-memory versions, Section~\ref{sec:verify}). We found $28$ bases with
 $\spr=T_{11}$, of orders $46$, $47$, $53$--$60$, $62$--$71$, $73$--$79$ and $83$, and $4$ bases with
 $\spr=T_{11}+1$, of orders $48$, $72$ ($n\equiv0\pmod{24}$) and $61$, $85$ ($n\equiv13\pmod{24}$).
 Table~\ref{tab:families} lists the smallest base in each residue class modulo $24$. The base of order $60$ is a
 $\{5,17\}$-triangulation with $p=4$. For the residues $0$ and $13$ the search with $\spr=T_{11}$, with walks of length at most $2$ and the stored graphs
-of orders $30$--$64$ as sources, found no admissible pair of caps up to order $140$; this concerns only this
-construction.
+of orders $30$--$64$ as sources, found no pair of caps whose sizes and degree excesses give an order of these residues up to $140$ with
+$\spr=T_{11}$; this concerns only this construction, and the pre-filter of \texttt{capbuild\_np.py} that decides
+this was compared with \texttt{capbuild\_k.py} only on a run that finds bases.
 
 \begin{table}[ht]
 \centering
@@ -273,8 +283,8 @@ $n\bmod24$ & order & degrees & $n\bmod24$ & order & degrees\\
 11 & 59 & $5^{53}6^2\,7\,17\,19\,22$ & 23 & 47 & $5^{34}6^{11}\,17^2$\\
 \bottomrule
 \end{tabular}
-\caption{For each residue $r$ modulo $24$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_{11}$
-(${}^*$: $T_{11}+1$) at every order $n\equiv r\pmod{24}$ from the given order on. (At $n=61$ itself a stored graph
+\caption{For each residue $\rho$ modulo $24$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_{11}$
+(${}^*$: $T_{11}+1$) at every order $n\equiv\rho\pmod{24}$ from the given order on. (At $n=61$ itself a stored graph
 attains $T_{11}$.) Files
 \texttt{extension-k11/bases/capbase11\_n*.json} and (${}^*$) \texttt{extension-k11/bases\_plus1/}.}
 \label{tab:families}
@@ -289,10 +299,11 @@ with $n\ge72$ there is one with $\spr(G,11)=T_{11}(n)$.
 \begin{proof}
 Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
 $n\le23$ every one has $\spr(G,11)\le n=T_{11}(n)$, and for $24\le n\le29$ every one has
-$\spr(G,11)\le n=T_{11}(n)+1$. For $30\le n\le64$ runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (outputs
+$\spr(G,11)\le n=T_{11}(n)+1$. For $30\le n\le64$ runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the option \texttt{-f} prints the
+faces; outputs
 in \texttt{extension-k11/data/wit/}) give graphs with $\spr=T_{11}$, stored in \texttt{extension-k11/wit/}, except
 at $n=37$ and $n=48$, where the stored graphs have $\spr=T_{11}+1$. They have the degree sequences
-$5^{11t+12}6^{\,n-12-12t}17^{t}$ with $t=\lfloor(n-12)/12\rfloor$, except $5^{23}6^{13}17$ at $n=37$ and
+$5^{11e+12}6^{\,n-12-12e}17^{e}$ with $e=\lfloor(n-12)/12\rfloor$, except $5^{23}6^{13}17$ at $n=37$ and
 $5^{34}6^{12}17^2$ at $n=48$. Every $n\ge65$ is covered by Table~\ref{tab:families}: in each residue class modulo
 $24$ the smallest base is at most the first order $\ge65$ of that class; for the residues $0$ and $13$ the bases
 give $T_{11}+1$.
@@ -307,7 +318,7 @@ Remark~\ref{rem:mp}; the searches at orders $24$ and $48$ agree.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The lower bound $T_{11}(n)$ is \eqref{eq:window}, and the upper bound $T_{11}(n)+1$ is Proposition~\ref{prop:upper}.
-Part (1) is Proposition~\ref{prop:small}, part (2) is Proposition~\ref{prop:upper}, and parts (3) and (4) are
+Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper}, and parts (3) and (4) are
 Corollary~\ref{cor:res} together with the upper bound.
 \end{proof}
 
@@ -337,7 +348,7 @@ and the fields \texttt{capA}, \texttt{capB} of the bases name the sources as \te
 (\texttt{bases\_plus1/}), runs l and m with \texttt{capbuild\_np.py}, \texttt{TMAX}$=2$, \texttt{TARGET=13} and
 \texttt{TARGET=0} (no admissible pair); parameters and logs in \texttt{data/capbuild11\_run\_*.txt} and
 \texttt{NOTES.md}. The programs \texttt{capbuild\_lean2.py} and \texttt{capbuild\_np.py} keep only the caps that
-can complete an admissible order; on a run for $k=10$ they find the same orders, sequences and walks as
+can complete an admissible order; on a run for $k=10$ they find the same orders, degree sequences and walks as
 \texttt{capbuild\_k.py} (\texttt{extension-k9/data/capbuild\_variants\_check.txt}).
 \item \texttt{KWIN=11 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase11\_n*.json} rebuilds every base with
 $q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,

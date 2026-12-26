@@ -1,3 +1,4 @@
+# "old" = the earlier pattern graphs extension-k6/pg8.pkl, pg9.pkl, pg10.pkl (ring lengths 9, 10, 11); "new" = build_pg_par.py k
 == build_pg_par.py 8
 patterns 218709 candidate classes 135613
 class arcs 107892 classes on cycles 1134 with a loop 18

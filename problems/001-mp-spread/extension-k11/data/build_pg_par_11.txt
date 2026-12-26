@@ -1,3 +1,4 @@
 patterns 16224792 candidate classes 5231483
 class arcs 881280 classes on cycles 2880 with a loop 0
 patterns kept 2880 edges 34560
+check from the saved graph (extension-k6/pg11.pkl): patterns 2880 arcs 34560 loops 0 patterns on a cycle of length 2 2880

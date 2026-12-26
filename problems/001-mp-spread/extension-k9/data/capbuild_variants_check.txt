@@ -27,3 +27,5 @@ BASE n 56 n%11 1 5^52 16^4 t 1 caps from wit/w10_n45_5-42_16-3.json wit/w10_n45_
 BASE n 67 n%11 1 5^62 16^5 t 2 caps from wit/w10_n45_5-42_16-3.json wit/w10_n45_5-42_16-3.json
 found n: [56, 67]
 == verifybase_k.py 3 on the bases of each of the three new programs: checked 8 bad 0 (each)
+order 56 walks of capbuild_k, capbuild_lean, capbuild_lean2, capbuild_np identical: True
+order 67 walks of capbuild_k, capbuild_lean, capbuild_lean2, capbuild_np identical: True
