@@ -1,0 +1,15 @@
+== build_pg_par.py 8
+patterns 218709 candidate classes 135613
+class arcs 107892 classes on cycles 1134 with a loop 18
+patterns kept 1134 edges 10206
+k 8 patterns on cycles (old, new) 1134 1134 same patterns True same arcs True
+== build_pg_par.py 9
+patterns 923680 candidate classes 469780
+class arcs 232000 classes on cycles 1600 with a loop 0
+patterns kept 1600 edges 16000
+k 9 patterns on cycles (old, new) 1600 1600 same patterns True same arcs True
+== build_pg_par.py 10
+patterns 3879755 candidate classes 1585585
+class arcs 465850 classes on cycles 2178 with a loop 22
+patterns kept 2178 edges 23958
+k 10 patterns on cycles (old, new) 2178 2178 same patterns True same arcs True
