@@ -1,0 +1,8 @@
+caps 22922
+wanted pairs 28800 28800
+bottom-compatible 387648 top-compatible 387648
+BASE n 72 n%12 0 5^68 17^2 23^2 t 1 caps from wit/w11_n49_5-45_6-1_17-3.json wit/w11_n49_5-45_6-1_17-3.json
+BASE n 61 n%12 1 5^51 6^7 17^1 19^1 21^1 t 1 caps from wit/w11_n35_5-23_6-11_17-1.json wit/w11_n44_5-34_6-8_17-2.json
+BASE n 48 n%12 0 5^35 6^11 17^1 18^1 t 1 caps from wit/w11_n35_5-23_6-11_17-1.json wit/w11_n35_5-23_6-11_17-1.json
+BASE n 85 n%12 1 5^76 6^2 10^1 11^1 17^5 t 1 caps from wit/w11_n51_5-45_6-3_17-3.json wit/w11_n61_5-56_6-1_17-4.json
+found n: [48, 61, 72, 85]

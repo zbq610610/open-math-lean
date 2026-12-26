@@ -48,3 +48,17 @@
   {5,18}-triangulation with p = 3.
 - Status: MP(n,5,11) = T11 + [24 <= n <= 29 or n in {37, 48}] for n <= 71, and = T11 for every n >= 65 with
   n mod 24 not in {0, 13} (computer-assisted, unreviewed).
+
+## 2026-12-26
+- New search programs: extension-k9/tools/capbuild_lean2.py (first records which (cap size, excess) pairs occur,
+  then keeps only caps that can complete an admissible order) and capbuild_np.py (same, numpy scan). On the k=10
+  run c they find the same orders, sequences and walks (tables 242 entries instead of 54450).
+- Run k (capbuild_np, SLACK=1, MODT=24 TARGET=0,13 NMAX=130, TMAX=1, sources wit n=30..64): T11+1 bases of orders
+  48, 72 (n ≡ 0 mod 24) and 61, 85 (n ≡ 13 mod 24), in bases_plus1/; SLACK=1 verifybase (J=3):
+  data/verifybase11_plus1_out.txt, 16 graphs, 0 bad. Hence MP(n,5,11) <= T11+1 for every n ≡ 0, 13 (mod 24).
+- Runs l (TARGET=13) and m (TARGET=0), SLACK=0, TMAX=2, NMAX=140, same sources: no (cap size, excess) pair
+  combination is admissible at all ("wanted pairs 0 0"), so this construction gives no T11 base for these residues.
+- Status (computer-assisted, unreviewed): MP(n,5,11) = T11+1 for 24 <= n <= 29 and n in {37, 48}; = T11 for all other
+  n with n mod 24 not in {0, 13} or n <= 71; for n ≡ 0 (mod 24), n >= 72: T11 iff a {5,17}-triangulation with
+  p = (n-12)/12 (odd) exists, else T11+1; for n ≡ 13 (mod 24), n >= 85: T11 iff a triangulation with degree sequence
+  5^(11r+12) 6 17^r or 5^(11r+13) 17^(r-1) 18 exists, r = (n-13)/12, else T11+1.

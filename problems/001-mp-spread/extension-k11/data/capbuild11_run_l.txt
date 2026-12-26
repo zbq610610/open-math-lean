@@ -1,0 +1,4 @@
+caps 22922
+wanted pairs 0 0
+bottom-compatible 0 top-compatible 0
+found n: []
