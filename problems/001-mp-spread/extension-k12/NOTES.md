@@ -17,3 +17,4 @@
   So n = 52 is an exception; realised at T12+1 by 5^36 6^14 18^2 (wit/).
 - Pure {5,18} p = 4 (n = 64, 5^60 18^4) EXISTS (wit/, found after about 10 min).
 - So far: MP(n,5,12) = T12 + [25 <= n <= 30 or n in {39, 51, 52}] for 12 <= n <= 64, n != 13.
+- Pure {5,18} p = 5 (n = 77, 5^72 18^5) EXISTS (vgen64.c with MAXN 120, wit/w12_n77_*.json), unlike p = 3.

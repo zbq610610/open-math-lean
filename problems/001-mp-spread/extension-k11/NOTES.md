@@ -62,3 +62,10 @@
   n with n mod 24 not in {0, 13} or n <= 71; for n ≡ 0 (mod 24), n >= 72: T11 iff a {5,17}-triangulation with
   p = (n-12)/12 (odd) exists, else T11+1; for n ≡ 13 (mod 24), n >= 85: T11 iff a triangulation with degree sequence
   5^(11r+12) 6 17^r or 5^(11r+13) 17^(r-1) 18 exists, r = (n-13)/12, else T11+1.
+
+- Larger orders (same day): vgen64.c with MAXN 120 (/tmp/k1/vg/vgen120; same node counts as vgen64 at n=37, 61).
+  n = 85: 5^78 6 17^6 EXISTS, n = 109: 5^100 6 17^8 EXISTS (wit/, data/wit/), so MP = T11 at 85 and 109.
+  extension-k9/tools/find_band.py finds no band (two 12-cycles with a band on a cycle of the pattern graph) in
+  either graph, so they do not give families; it does find one in bases/capbase11_n60.json (check).
+  n = 72 (5^67 17^5, p=5) and n = 96 (5^89 17^7, p=7): vgen120 -1 ran about an hour without finishing.
+  Open now: n ≡ 0 (mod 24), n >= 72, and n ≡ 13 (mod 24), n >= 133.

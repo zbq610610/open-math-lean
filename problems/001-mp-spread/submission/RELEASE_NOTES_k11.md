@@ -7,8 +7,8 @@ Suggested tag: `mp-spread-k11-v1`
 **Result.** For every n ≥ 12 with n ≠ 13, T11(n) ≤ MP(n,5,11) ≤ T11(n)+1 with T11(n) = ⌈(11n+12)/12⌉ (the lower bound is that of Caro–Škrekovski–Zarb, arXiv:2610.11395), and
 
 - MP(n,5,11) = T11(n)+1 for 24 ≤ n ≤ 29 and n ∈ {37, 48};
-- MP(n,5,11) = T11(n) for every other n ≤ 71 and every n ≥ 72 with n ≢ 0, 13 (mod 24);
-- for n ≡ 0 (mod 24), n ≥ 72, the value is T11(n) if and only if a triangulation with degrees 5 and 17 and an odd number (n−12)/12 of vertices of degree 17 exists; for n ≡ 13 (mod 24), n ≥ 85, it reduces to two degree sequences. These cases are open.
+- MP(n,5,11) = T11(n) for every other n ≤ 71, for n = 85 and 109, and every n ≥ 72 with n ≢ 0, 13 (mod 24);
+- for n ≡ 0 (mod 24), n ≥ 72, the value is T11(n) if and only if a triangulation with degrees 5 and 17 and an odd number (n−12)/12 of vertices of degree 17 exists; for n ≡ 13 (mod 24), n ≥ 133, it reduces to two degree sequences. These cases are open.
 
 Side result: triangulations with degrees 5 and 17, with p vertices of degree 17, exist for p = 0 and every even p ≥ 2, and not for p ∈ {1, 3} (both by hand: Izmestiev, and Dutour Sikirić–Deza–Shtogrin).
 
