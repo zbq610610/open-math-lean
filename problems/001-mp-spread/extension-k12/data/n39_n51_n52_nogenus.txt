@@ -1,0 +1,4 @@
+39 5:36 6:1 18:2: RESULT n=39 labelled_solutions=0 nodes=2853265 (stop at first)
+39 5:37 18:1 19:1: RESULT n=39 labelled_solutions=0 nodes=158457 (stop at first)
+51 5:48 18:3: RESULT n=51 labelled_solutions=0 nodes=67919016 (stop at first)
+52 5:49 18:2 19:1: RESULT n=52 labelled_solutions=0 nodes=132759763 (stop at first)
