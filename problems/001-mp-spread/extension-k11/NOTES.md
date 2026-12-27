@@ -67,5 +67,6 @@
   n = 85: 5^78 6 17^6 EXISTS, n = 109: 5^100 6 17^8 EXISTS (wit/, data/wit/), so MP = T11 at 85 and 109.
   extension-k9/tools/find_band.py finds no band (two 12-cycles with a band on a cycle of the pattern graph) in
   either graph, so they do not give families; it does find one in bases/capbase11_n60.json (check).
-  n = 72 (5^67 17^5, p=5) and n = 96 (5^89 17^7, p=7): vgen120 -1 ran about an hour without finishing.
+  n = 72 (5^67 17^5, p=5, about 62 min) and n = 96 (5^89 17^7, p=7, about 45 min): vgen120 -1 stopped by timeout
+  without finishing (no output).
   Open now: n ≡ 0 (mod 24), n >= 72, and n ≡ 13 (mod 24), n >= 133.
