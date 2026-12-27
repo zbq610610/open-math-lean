@@ -14,9 +14,9 @@ Side result: triangulations with degrees 5 and 17, with p vertices of degree 17,
 
 **Method.**
 - Lower bound: window identity and exhaustive search with `vgen` (n ≤ 29, and the sequences at n = 37, 48), each exception also run without genus pruning.
-- Upper bound: periodic tubes with rings of length 12 (period 24) in 28 base graphs at T11 and 4 at T11+1, plus stored graphs for every n = 30–64. The pattern graph (16224792 band patterns) is built by a new parallel program, checked against the earlier pattern graphs for k = 8, 9, 10.
+- Upper bound: periodic tubes with rings of length 12 (period 24) in 28 base graphs at T11 and 4 at T11+1, plus stored graphs for every n = 30–64 and for n = 85, 109 (vgen with a larger array bound). The pattern graph (16224792 band patterns) is built by a new parallel program, checked against the earlier pattern graphs for k = 8, 9, 10.
 
-**Checks.** Three rounds of independent AI review, each with its own code: all stored graphs and bases rechecked as sphere triangulations, the families rebuilt independently, the degree-sequence counts re-enumerated, and the pattern-graph counts confirmed. Nothing in this paper is formalized in Lean.
+**Checks.** Three rounds of independent AI review, each with its own code: all stored graphs and bases rechecked as sphere triangulations, the families rebuilt independently, the degree-sequence counts re-enumerated, and the pattern-graph counts confirmed. The graphs at n = 85 and 109 were added after the three rounds and checked separately (independent sphere and spread check). Nothing in this paper is formalized in Lean.
 
 **Contents.**
 - Paper: `problems/001-mp-spread/paper-k11/main.tex` (CI artifact `paper-001-k11`).

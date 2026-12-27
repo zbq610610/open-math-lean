@@ -60,7 +60,7 @@
   combination is admissible at all ("wanted pairs 0 0"), so this construction gives no T11 base for these residues.
 - Status (computer-assisted, unreviewed): MP(n,5,11) = T11+1 for 24 <= n <= 29 and n in {37, 48}; = T11 for all other
   n with n mod 24 not in {0, 13} or n <= 71; for n ≡ 0 (mod 24), n >= 72: T11 iff a {5,17}-triangulation with
-  p = (n-12)/12 (odd) exists, else T11+1; for n ≡ 13 (mod 24), n >= 85: T11 iff a triangulation with degree sequence
+  p = (n-12)/12 (odd) exists, else T11+1; for n ≡ 13 (mod 24), n >= 85 (now n >= 133, see below): T11 iff a triangulation with degree sequence
   5^(11r+12) 6 17^r or 5^(11r+13) 17^(r-1) 18 exists, r = (n-13)/12, else T11+1.
 
 - Larger orders (same day): vgen64.c with MAXN 120 (/tmp/k1/vg/vgen120; same node counts as vgen64 at n=37, 61).

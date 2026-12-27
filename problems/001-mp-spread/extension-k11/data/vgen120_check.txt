@@ -1,0 +1,5 @@
+# vgen120 = extension-k5/vgen64.c with '#define MAXN 120' (sed 's/#define MAXN 64/#define MAXN 120/', gcc -O2); valid for MAXN <= 127 (used[][] is signed char); option -c not used
+37 5:34 6:1 17:2 | vgen120: RESULT n=37 labelled_solutions=0 nodes=1391839 (stop at first) | vgen64: RESULT n=37 labelled_solutions=0 nodes=1391839 (stop at first)
+37 5:35 17:1 18:1 | vgen120: RESULT n=37 labelled_solutions=0 nodes=77426 (stop at first) | vgen64: RESULT n=37 labelled_solutions=0 nodes=77426 (stop at first)
+61 5:56 6:1 17:4 | vgen120: RESULT n=61 labelled_solutions=1 nodes=2508607 (stop at first) | vgen64: RESULT n=61 labelled_solutions=1 nodes=2508607 (stop at first)
+runs used: vgen120 85 5:78 6:1 17:6 -1 -f ; vgen120 109 5:100 6:1 17:8 -1 -f ; vgen120 77 5:72 18:5 -1 -f (k=12)

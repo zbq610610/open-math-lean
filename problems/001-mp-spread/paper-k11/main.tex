@@ -82,7 +82,8 @@ Is there a $\{5,17\}$-triangulation with an odd number $p\ge5$ of vertices of de
 is there for every even $r\ge10$ a triangulation with degree sequence $5^{11r+12}\,6\,17^{r}$ or
 $5^{11r+13}\,17^{r-1}\,18$? (For $r=2$, that is $n=37$, there is none; for $r=4,6,8$, that is $n=61,85,109$, there is.) The first open orders
 are $72$ and $133$; a run of \texttt{vgen} of about an hour at order $72$ did not finish, and $133$ is beyond the
-version of \texttt{vgen} we use for large orders (orders up to $120$).
+version of \texttt{vgen} we use for large orders (orders up to $120$). The graphs at $85$ and $109$ contain no band of
+$\Gamma$ (\texttt{extension-k9/tools/find\_band.py}), so they give no families.
 \end{question}
 
 For $k=6$, $p\in\{1,3\}$ are exactly the excluded values \cite{K6paper}; here $p\in\{1,3\}$ are excluded and
@@ -287,8 +288,8 @@ $n\bmod24$ & order & degrees & $n\bmod24$ & order & degrees\\
 \bottomrule
 \end{tabular}
 \caption{For each residue $\rho$ modulo $24$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_{11}$
-(${}^*$: $T_{11}+1$) at every order $n\equiv\rho\pmod{24}$ from the given order on. (At $n=61$ itself a stored graph
-attains $T_{11}$.) Files
+(${}^*$: $T_{11}+1$) at every order $n\equiv\rho\pmod{24}$ from the given order on. (At $n=61$, $85$ and $109$ stored graphs
+attain $T_{11}$.) Files
 \texttt{extension-k11/bases/capbase11\_n*.json} and (${}^*$) \texttt{extension-k11/bases\_plus1/}.}
 \label{tab:families}
 \end{table}
@@ -345,7 +346,9 @@ path is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}
 \texttt{\$VGEN} $n$ \textit{sequence} \texttt{-1} for the sequences at $n=37,48$ (\texttt{data/n37\_n48\_nogenus.txt});
 the standard runs for these are \texttt{data/wit/vgen\_37\_*.txt} and \texttt{data/wit/vgen\_48\_5-45\_17-3.txt}.
 \item Orders above $64$: \texttt{extension-k5/vgen64.c} with \texttt{\#define MAXN 120} in place of \texttt{64} (only
-array bounds change; on the sequences at $n=37$ and $n=61$ it visits exactly the same number of nodes), outputs
+array bounds change; the code is valid for array bounds up to $127$, since it stores vertex labels in signed
+bytes, and its option \texttt{-c} is not used; on the sequences at $n=37$ and $n=61$ it visits exactly the same
+number of nodes, \texttt{data/vgen120\_check.txt}), outputs
 \texttt{data/wit/vgen\_85\_*.txt}, \texttt{vgen\_109\_*.txt}.
 \item \texttt{build\_pg\_par.py 11} \textit{out} (\texttt{data/build\_pg\_par\_11.txt}); its output is installed as
 \texttt{extension-k6/pg11.pkl} (not stored in the repository).
