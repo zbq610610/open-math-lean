@@ -1,0 +1,20 @@
+# build_pg_par3.py k out.pkl 4, then comparison with extension-k6/pg<k>.pkl (built by the original lib_k):
+# 'same' = (same set of patterns on cycles, same set of arcs between them).  Run 2026-12-27.
+k=9:
+patterns 923680 candidate classes 469780
+trim 469780 -> 2900
+trim 2900 -> 1600
+trim 1600 -> 1600
+class arcs 16000 classes on cycles 1600 with a loop 0
+patterns kept 1600 edges 16000
+real	0m49.430s
+same True True
+k=10:
+patterns 3879755 candidate classes 1585585
+trim 1585585 -> 3993
+trim 3993 -> 2178
+trim 2178 -> 2178
+class arcs 23958 classes on cycles 2178 with a loop 22
+patterns kept 2178 edges 23958
+real	4m31.312s
+same True True
