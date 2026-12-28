@@ -18,3 +18,9 @@
 - Pure {5,18} p = 4 (n = 64, 5^60 18^4) EXISTS (wit/, found after about 10 min).
 - So far: MP(n,5,12) = T12 + [25 <= n <= 30 or n in {39, 51, 52}] for 12 <= n <= 64, n != 13.
 - Pure {5,18} p = 5 (n = 77, 5^72 18^5) EXISTS (vgen64.c with MAXN 120, wit/w12_n77_*.json), unlike p = 3.
+- Pattern graph, ring length 13 (2026-12-27, extension-k9/tools/build_pg_par3.py 12, 4 workers, 88 min, peak
+  about 0.5 GB per process): 67603731 patterns, 16945462 candidate classes, after trimming 3718 classes = 3718
+  patterns on cycles, 48334 arcs, 26 with a loop. Log data/build_pg_par_12.txt; pkl installed as
+  extension-k6/pg12.pkl (not stored). build_pg_par3 reproduces pg9 and pg10 exactly
+  (extension-k9/data/build_pg_par3_check.txt).
+- find_band.py on the stored graphs wit/w12_n32..50: no band (run going on for the rest).
