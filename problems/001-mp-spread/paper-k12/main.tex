@@ -33,7 +33,7 @@ with $n\not\equiv0,12\pmod{13}$. For $n\equiv12\pmod{13}$ the value is $T_{12}(n
 triangulation whose degrees are all $5$ or $18$ with $(n-12)/13$ vertices of degree $18$; such triangulations exist
 for $p\in\{0,2,5\}$ and every even $p\ge4$ vertices of degree $18$, and not for $p\in\{1,3\}$. For
 $n\equiv0\pmod{13}$ the question reduces to two degree sequences; at least one of them is realisable for
-$n=65,78$, and neither for $n=26,39,52$. The proofs are computer-assisted.
+$n=65,78,91$, and neither for $n=26,39,52$. The proofs are computer-assisted.
 \end{abstract}
 
 \maketitle
@@ -65,7 +65,7 @@ Let $n\ge12$, $n\ne13$. Then $T_{12}(n)\le\MP(n,5,12)\le T_{12}(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le 30$ and for $n\in\{39,51,52\}$;
 \item $\MP(n,5,12)=T_{12}(n)$ for every other $n$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$,
-and for $n\in\{65,77,78\}$;
+and for $n\in\{65,77,78,91\}$;
 \item if $n\equiv12\pmod{13}$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a $\{5,18\}$-triangulation with
 $p=(n-12)/13$ vertices of degree $18$;
 \item if $n\equiv0\pmod{13}$, $n=13+13r$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a triangulation with
@@ -80,10 +80,10 @@ and there is none for $p\in\{1,3\}$.
 
 \begin{question}\label{q:open}
 Is there a $\{5,18\}$-triangulation with an odd number $p\ge7$ of vertices of degree $18$? Is there for every
-$r\ge6$ a triangulation with degree sequence $5^{12r+12}\,6\,18^{r}$ or $5^{12r+13}\,18^{r-1}\,19$? (For $r=1,2,3$,
-that is $n=26,39,52$, there is none; for $r=4$, that is $n=65$, both sequences are realisable, and for $r=5$,
-that is $n=78$, the second one is; we did not decide $5^{72}\,6\,18^5$.) The first open
-orders are $91$ ($r=6$) and $103$ ($p=7$).
+$r\ge7$ a triangulation with degree sequence $5^{12r+12}\,6\,18^{r}$ or $5^{12r+13}\,18^{r-1}\,19$? (For $r=1,2,3$,
+that is $n=26,39,52$, there is none; for $r=4$ and $r=6$, that is $n=65$ and $n=91$, both sequences are
+realisable, and for $r=5$, that is $n=78$, the second one is; we did not decide $5^{72}\,6\,18^5$.) The first open
+orders are $103$ ($p=7$) and $104$ ($r=7$).
 \end{question}
 
 For $k=11$ the analogous questions are open for an odd number $p\ge5$ of vertices of degree $17$ and for an
@@ -289,7 +289,8 @@ $3$.
 $\spr=T_{12}+1$, of orders $51,52,64,65,77,78,90,91,103,104,116,117,130$ (\texttt{extension-k12/bases\_plus1/});
 again $\Gamma$ has closed walks of length $2$ and $3$ through each first band.
 \item Run e, as run d with $\texttt{TMAX}=2$ and $\texttt{TARGET}=0,12$ (so with $\spr=T_{12}$), found no pair of
-caps whose sizes and degree excesses give an admissible order; this concerns only this construction.
+caps whose sizes and degree excesses give an admissible order; this concerns only this construction. The same holds
+for run g, as run e with $\texttt{TMAX}=1$ and the stored graphs of orders $65$, $78$ and $91$ among the sources.
 \end{itemize}
 Table~\ref{tab:families} lists the smallest base of runs d and f in each residue class modulo $13$.
 
@@ -318,7 +319,7 @@ Files \texttt{extension-k12/bases\_loop/capbase12\_n*.json} and (${}^*$) \texttt
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
 $\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\ge12$, $n\ne13$,
 $n\notin\{25,\dots,30\}$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$, and for
-$n\in\{65,77,78\}$.
+$n\in\{65,77,78,91\}$.
 \end{proposition}
 
 \begin{proof}
@@ -332,7 +333,8 @@ degree sequences $5^{12e+12}6^{\,n-12-13e}18^{e}$ with $e=\lfloor(n-12)/13\rfloo
 $n=39$, $5^{36}6^{13}18^2$ at $n=51$ and $5^{36}6^{14}18^2$ at $n=52$. The same generator, compiled with a larger
 array bound (Section~\ref{sec:verify}), gives triangulations with $\spr=T_{12}$ and the sequences
 $5^{60}\,6\,18^4$ and $5^{61}\,18^3\,19$ at $n=65$, $5^{72}18^5$ at $n=77$, $5^{73}\,18^4\,19$ at $n=78$ and
-$5^{72}6^{\,n-77}18^5$ at $n=79,80,81$ (also in \texttt{extension-k12/wit/}). For $66\le n\le76$ the bases of
+$5^{72}6^{\,n-77}18^5$ at $n=79,80,81$, and $5^{84}\,6\,18^6$ and $5^{85}\,18^5\,19$ at $n=91$ (also in
+\texttt{extension-k12/wit/}). For $66\le n\le76$ the bases of
 run a have order $n$ and $\spr=T_{12}$.
 
 Let $n\ge82$ with $n\not\equiv0,12\pmod{13}$, and let $n_0$ be the order in Table~\ref{tab:families} of its residue
@@ -381,7 +383,7 @@ path is passed in the variable \texttt{VGEN}.
 \texttt{vgen\_51\_5-48\_18-3.txt} and \texttt{vgen\_52\_*.txt}.
 \item Orders above $64$: \texttt{extension-k5/vgen64.c} with \texttt{\#define MAXN 120} in place of \texttt{64}
 (only array bounds change; see \cite{K11paper}), outputs \texttt{data/wit/vgen\_65\_*.txt}, \dots,
-\texttt{vgen\_81\_*.txt}.
+\texttt{vgen\_91\_*.txt}.
 \item \texttt{build\_pg\_par3.py 12} \textit{out} \texttt{4} (\texttt{data/build\_pg\_par\_12.txt}); its output is
 installed as \texttt{extension-k6/pg12.pkl} (not stored in the repository).
 \texttt{KWIN=12 python3 scc\_k.py bases/*.json} (\texttt{data/scc12.txt}) lists the strongly connected components.

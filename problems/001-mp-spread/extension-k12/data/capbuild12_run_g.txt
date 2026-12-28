@@ -1,0 +1,4 @@
+# run g: LOOPCOMP=1 KWIN=12 MODT=13 TARGET=0,12 python3 extension-k9/tools/capbuild_np.py 1 wit/w12_n*.json src/*.json, with the stored graphs of n=65,78,91 among the sources; no admissible pair (stopped after the pair count)
+caps 98362
+LOOPCOMP patterns 338
+wanted pairs 0 0
