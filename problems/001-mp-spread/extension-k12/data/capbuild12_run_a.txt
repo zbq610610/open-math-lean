@@ -1,0 +1,22 @@
+# KWIN=12 MODT=13 python3 extension-k9/tools/capbuild_np.py 1 wit/w12_n*.json  (run from a scratch directory with a link wit -> extension-k12/wit; 2026-12-28, about 9 min)
+caps 27404
+wanted pairs 27040 27040
+bottom-compatible 135538 top-compatible 135538
+BASE n 74 n%13 9 5^68 6^2 18^2 22^2 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 75 n%13 10 5^69 6^1 11^1 18^3 22^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 76 n%13 11 5^70 11^2 18^4 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 59 n%13 7 5^48 6^8 18^3 t 1 caps from wit/w12_n49_5-36_6-11_18-2.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 61 n%13 9 5^49 6^9 18^2 19^1 t 1 caps from wit/w12_n49_5-36_6-11_18-2.json wit/w12_n53_5-48_6-2_18-3.json
+BASE n 62 n%13 10 5^50 6^9 18^2 20^1 t 1 caps from wit/w12_n49_5-36_6-11_18-2.json wit/w12_n53_5-48_6-2_18-3.json
+BASE n 63 n%13 11 5^49 6^11 18^2 19^1 t 1 caps from wit/w12_n49_5-36_6-11_18-2.json wit/w12_n45_5-36_6-7_18-2.json
+BASE n 60 n%13 8 5^49 6^8 18^2 19^1 t 1 caps from wit/w12_n37_5-24_6-12_18-1.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 64 n%13 12 5^60 18^4 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n55_5-48_6-4_18-3.json
+BASE n 66 n%13 1 5^61 6^1 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n53_5-48_6-2_18-3.json
+BASE n 67 n%13 2 5^62 6^1 18^3 20^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n53_5-48_6-2_18-3.json
+BASE n 68 n%13 3 5^61 6^3 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n45_5-36_6-7_18-2.json
+BASE n 69 n%13 4 5^61 6^4 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n46_5-36_6-8_18-2.json
+BASE n 70 n%13 5 5^61 6^5 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n47_5-36_6-9_18-2.json
+BASE n 71 n%13 6 5^63 6^4 18^3 21^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n53_5-48_6-2_18-3.json
+BASE n 72 n%13 7 5^61 6^7 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n49_5-36_6-11_18-2.json
+BASE n 73 n%13 8 5^61 6^8 18^3 19^1 t 1 caps from wit/w12_n55_5-48_6-4_18-3.json wit/w12_n50_5-36_6-12_18-2.json
+found n: [59, 60, 61, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]

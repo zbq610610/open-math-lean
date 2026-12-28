@@ -1,0 +1,19 @@
+components 12 sizes [338, 338, 338, 338, 338, 338, 338, 338, 338, 338] components with loops 2
+periods Counter({2: 3380, 1: 338})
+59 comp 2 size 338 period 2 loops in comp 0
+60 comp 2 size 338 period 2 loops in comp 0
+61 comp 2 size 338 period 2 loops in comp 0
+62 comp 2 size 338 period 2 loops in comp 0
+63 comp 2 size 338 period 2 loops in comp 0
+64 comp 2 size 338 period 2 loops in comp 0
+66 comp 2 size 338 period 2 loops in comp 0
+67 comp 2 size 338 period 2 loops in comp 0
+68 comp 2 size 338 period 2 loops in comp 0
+69 comp 2 size 338 period 2 loops in comp 0
+70 comp 2 size 338 period 2 loops in comp 0
+71 comp 2 size 338 period 2 loops in comp 0
+72 comp 2 size 338 period 2 loops in comp 0
+73 comp 2 size 338 period 2 loops in comp 0
+74 comp 0 size 338 period 2 loops in comp 0
+75 comp 0 size 338 period 2 loops in comp 0
+76 comp 0 size 338 period 2 loops in comp 0
