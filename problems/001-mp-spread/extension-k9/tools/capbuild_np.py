@@ -4,7 +4,8 @@ capbuild_np: as capbuild_lean2, with the scan over patterns vectorised by numpy.
 capbuild_lean2: in addition, a first pass records only which (cap size, excess) pairs occur on each side of each
 pattern; the tables then keep only the caps whose pair can be completed to an admissible order (TARGET, NMIN,
 NMAX, spread condition) for some walk of length <= TMAX.
-Run with the same arguments and environment as capbuild_k.py.
+Run with the same arguments and environment as capbuild_k.py; LOOPCOMP=1 restricts the walks to the strongly
+connected components of the pattern graph that contain a loop.
 
 Bases for general k (lib_k.py, KWIN=k) from caps cut out of known triangulations.
 A cap is one side of a chordless separating m-cycle (m = k+1) of a triangulation.  A base is
@@ -43,6 +44,25 @@ def _rings():
         for d, cd in vals:
             if cs + cd <= k: rec(i + 1, acc + [d], cs + cd)
     rec(0, [], 0); return out
+if os.environ.get('LOOPCOMP'):
+    # LOOPCOMP=1: use only the patterns in strongly connected components that contain a loop (period 1)
+    _rev = {}
+    for _a in L.ON:
+        for _b in L.E.get(_a, ()):
+            if _b in L.ON: _rev.setdefault(_b, set()).add(_a)
+    def _reach(start, adj):
+        seen = {start}; st = [start]
+        while st:
+            x = st.pop()
+            for y in adj.get(x, ()):
+                if y in L.ON and y not in seen: seen.add(y); st.append(y)
+        return seen
+    _keep = set()
+    for _a in L.ON:
+        if _a in L.E.get(_a, ()) and _a not in _keep:
+            _keep |= _reach(_a, L.E) & _reach(_a, _rev)
+    L.ON = _keep if isinstance(L.ON, set) else type(L.ON)(_keep)
+    print('LOOPCOMP patterns', len(_keep), flush=True)
 UDu = {K: L.UD[K][0] for K in L.ON}; UDd = {K: L.UD[K][1] for K in L.ON}
 import numpy as np
 _side = []
