@@ -64,8 +64,8 @@ $p$ vertices of degree $18$ has order $12+13p$ and $12+12p$ vertices of degree $
 Let $n\ge12$, $n\ne13$. Then $T_{12}(n)\le\MP(n,5,12)\le T_{12}(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le 30$ and for $n\in\{39,51,52\}$;
-\item $\MP(n,5,12)=T_{12}(n)$ for every other $n$ with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and
-for every $n\equiv12\pmod{26}$ with $n\ge64$;
+\item $\MP(n,5,12)=T_{12}(n)$ for every other $n$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$,
+and for $n\in\{65,77,78\}$;
 \item if $n\equiv12\pmod{13}$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a $\{5,18\}$-triangulation with
 $p=(n-12)/13$ vertices of degree $18$;
 \item if $n\equiv0\pmod{13}$, $n=13+13r$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a triangulation with
@@ -89,9 +89,10 @@ orders are $91$ ($r=6$) and $103$ ($p=7$).
 For $k=11$ the analogous questions are open for an odd number $p\ge5$ of vertices of degree $17$ and for an
 even number $r\ge10$ \cite{K11paper}; questions of the same kind are open for $k=5$ and $k=7$ \cite{K5paper,K7paper}, and for
 $k=8,9,10$ every $p\ne1$ occurs \cite{K8paper,K9paper,K10paper}. Here $p=5$ occurs while $p=3$ does not. For the upper bound we use
-that two strongly connected components of the pattern graph of Section~\ref{sec:upper} contain loops: through the
-first band of each base we use there, the pattern graph has closed walks of lengths $2$ and $3$, so that one base of
-order $n_0$ covers its residue class modulo $13$ at $n_0$ and from $n_0+26$ on.
+the two strongly connected components of the pattern graph of Section~\ref{sec:upper} that contain loops. Through
+the first band of each base that we found there, the pattern graph has closed walks of lengths $2$ and $3$ (a fact
+checked for each base), so that one base of order $n_0$ covers its residue class modulo $13$ at $n_0$ and from
+$n_0+26$ on.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -142,12 +143,16 @@ A $\{5,18\}$-triangulation with $p=1$ has exactly one vertex whose degree is not
 impossible (\cite[Theorem~7]{Izm2015}; see \cite{K9paper} for a short proof). For $p=3$ we know no such argument:
 the dual of a $\{5,18\}$-triangulation with $p=3$ is a trivalent spherical map whose faces are pentagons and three
 $18$-gons, and $18\equiv8\pmod{10}$ is one of the residues for which Dutour Sikiri\'c, Deza and Shtogrin
-\cite[Theorem~3]{DDS2011} do not exclude such maps. The condition of Mondello and Panov \cite[Theorem~A]{MP2016} on
-the cone angles of the icosahedral cone metric (see \cite{K11paper}) excludes only $p=1$ here: the cone points have
-$\vartheta-1=13/5$, the integer vector $(3,\dots,3)$ is at $\ell^1$-distance $2p/5$ and has coordinate sum of the
+\cite[Theorem~3]{DDS2011} do not exclude such maps. In the icosahedral cone metric of a triangulation, in which every face is a face of
+the regular icosahedron projected to the unit sphere, a vertex of degree $d$ is a cone point of angle
+$2\pi\vartheta$ with $\vartheta=d/5$ \cite{Izm2015,K11paper}. Mondello and Panov \cite[Theorem~A]{MP2016} showed
+that the cone angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
+$\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors
+with odd coordinate sum), with equality only if the holonomy is coaxial. This excludes only $p=1$ here: the cone
+points have $\vartheta-1=13/5$, the integer vector $(3,\dots,3)$ is at $\ell^1$-distance $2p/5$ and has coordinate sum of the
 parity of $p$, and changing one coordinate to $2$ costs $1/5$ more, so the distance to the integer vectors with odd
 coordinate sum is $2p/5$ for odd $p$ and $(2p+1)/5$ for even $p\ge2$, which is less than $1$ only for $p=1$
-(for $p=0$ there are no cone points). The case
+(for $p=0$ there are no cone points, and for $p=2$ the distance is exactly $1$). The case
 $p=3$ is excluded by computer (Proposition~\ref{prop:small}).
 \end{remark}
 
@@ -215,7 +220,7 @@ $3718$ of them lie in non-trivial strongly connected components of $\Gamma$, tha
 $26$ of these carry a loop $K\to K$ (\texttt{extension-k12/data/build\_pg\_par\_12.txt}). They form $12$ strongly connected
 components of $\Gamma$: ten of $338$ patterns, in which every closed walk has even length, and two of $169$ patterns,
 which contain the $26$ loops (\texttt{extension-k12/data/scc12.txt}, program \texttt{extension-k9/tools/scc\_k.py}). These numbers are
-computed by \texttt{build\_pg\_par3.py}, a parallel low-memory version of the program of \cite{K9paper}: it reads
+computed by \texttt{build\_pg\_par3.py}, a parallel version of the low-memory program of \cite{K9paper}: it reads
 only the words that start with $A$ (every pattern has exactly one reading that starts with the triangle on the ring
 edge $a_0a_1$); it keeps only patterns with at most one $i$ with $d_K(i)>3$ and at most one $i$ with $u_K(i)>3$,
 since an arc out of $K$ forces the first and an arc into $K$ the second; and it then repeatedly discards the
@@ -257,20 +262,23 @@ Corollary~\ref{cor:res} (by its proof, which uses only these two facts), and the
 converse part; so $W=T_{12}(n)+1=\spr(G,12)$ and again $[5,17]$ attains the spread.
 
 If $\Gamma$ has closed walks of length $2$ and of length $3$ through the first band $K_1$ of a base of order $n_0$,
-then concatenating $j$ copies of the first and $i\in\{0,1\}$ copies of the second gives closed walks of every length
-$t\in\{0,2,3,4,\dots\}$, and Lemma~\ref{lem:insert} gives triangulations of every order $n_0+13t$ with the same
-difference $\spr-T_{12}$ as the base. If only closed walks of even length are used, the orders are $n_0+26j$.
+then concatenating $j$ copies of the first and $i\in\{0,1\}$ copies of the second gives a single closed walk through
+$K_1$ of length $t=2j+3i$, so of every length $t\in\{2,3,4,\dots\}$, and Lemma~\ref{lem:insert} with this walk
+and $q=1$ (and $G$ itself for $t=0$) gives triangulations of every order $n_0+13t$, $t\in\{0,2,3,4,\dots\}$, with
+the same difference $\spr-T_{12}$ as the base. If only a closed walk of length $2$ is used, Lemma~\ref{lem:insert}
+with $L=2$ and $q=j$ gives the orders $n_0+26j$.
 
 We found bases as for $k=6,\dots,11$ (see \cite{K6paper} for the method and the parameters \texttt{TMAX},
 \texttt{SLACK}, \texttt{MODT}, \texttt{TARGET}): \emph{caps}, the two sides of a chordless separating $13$-cycle,
 are cut out of known triangulations and glued to the ends of a tube of at most \texttt{TMAX} bands whose patterns
 form a walk in $\Gamma$ on cycles (\texttt{capbuild\_np.py}, a lower-memory version of \texttt{capbuild\_k.py},
-Section~\ref{sec:verify}; with \texttt{LOOPCOMP=1} it uses only the two components of $\Gamma$ with loops). All
-runs use $\texttt{TMAX}=1$ and $\texttt{MODT}=13$.
+Section~\ref{sec:verify}; with \texttt{LOOPCOMP=1} it uses only the two components of $\Gamma$ with loops). Runs a, d
+and f use $\texttt{TMAX}=1$; all runs use $\texttt{MODT}=13$.
 \begin{itemize}
 \item Run a, with the stored graphs of Proposition~\ref{prop:upper} as sources, found $17$ bases with
 $\spr=T_{12}$, of orders $59$--$64$ and $66$--$76$ (\texttt{extension-k12/bases/}). Their first bands lie in
-components of $\Gamma$ of period $2$. The base of order $64$ is a $\{5,18\}$-triangulation with $p=4$.
+components of $\Gamma$ of period $2$; through each of them $\Gamma$ has a closed walk of length $2$
+(\texttt{data/verifybase12\_out.txt}). The base of order $64$ is a $\{5,18\}$-triangulation with $p=4$.
 \item Run d, with \texttt{LOOPCOMP=1} and the stored graphs and the bases of run a as sources, found $38$ bases
 with $\spr=T_{12}$, of orders $50$, $58$--$63$, $66$--$76$, $82$--$89$, $96$--$102$, $112$--$115$ and $126$
 (\texttt{extension-k12/bases\_loop/}); through the first band of each, $\Gamma$ has closed walks of length $2$ and
@@ -307,7 +315,8 @@ Files \texttt{extension-k12/bases\_loop/capbase12\_n*.json} and (${}^*$) \texttt
 \begin{proposition}[computer-assisted]\label{prop:upper}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
 $\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\ge12$, $n\ne13$,
-$n\notin\{25,\dots,30,39,51,52\}$ with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and for every $n\equiv12\pmod{26}$ with $n\ge64$.
+$n\notin\{27,28,29,30\}$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$, and for
+$n\in\{65,77,78\}$.
 \end{proposition}
 
 \begin{proof}
@@ -326,10 +335,12 @@ run a have order $n$ and $\spr=T_{12}$.
 
 Let $n\ge82$ with $n\not\equiv0,12\pmod{13}$, and let $n_0$ be the order in Table~\ref{tab:families} of its residue
 class; $n_0\le70$. If $n\ge n_0+26$, the family of that base contains $n$. Otherwise $n=n_0+13$, and since
-$n\ge82$ this means $n_0\in\{69,70\}$ and $n\in\{82,83\}$, which are orders of bases of run d. The program \texttt{tools/cover12.py} checks the coverage at $T_{12}$ for $31\le n\le399$
+$n\ge82$ this means $n_0\in\{69,70\}$ and $n\in\{82,83\}$, which are orders of bases of run d. As an independent check, not needed for the
+argument, the program \texttt{tools/cover12.py} checks the coverage at $T_{12}$ for $31\le n\le399$
 from the stored graphs and the families of runs a and d (\texttt{data/cover12\_out.txt}): the orders it does not
-cover are $31$, which is covered by Table~\ref{tab:small}, and orders $n\equiv0,12\pmod{13}$ only. For $n\equiv12\pmod{26}$ with
-$n\ge64$ the family of the base of order $64$ of run a gives $\spr=T_{12}$.
+cover are $31$, which is covered by Table~\ref{tab:small}, and orders $n\equiv0,12\pmod{13}$ only. For $n\equiv12\pmod{26}$ the
+orders $12$ (icosahedron) and $38$ are covered above, and for $n\ge64$ the family of the base of order $64$ of run a
+gives $\spr=T_{12}$.
 
 Finally, let $n\equiv0,12\pmod{13}$. The bases of orders $51$ and $52$ in Table~\ref{tab:families} give
 $\spr=T_{12}+1$ at $n=51,52$ and at every $n\ge77$ of these classes. The remaining orders of these classes,
