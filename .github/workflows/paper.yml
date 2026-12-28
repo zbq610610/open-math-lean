@@ -214,7 +214,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile LaTeX (k=11 paper)
+      - name: Compile LaTeX (k=12 paper)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
