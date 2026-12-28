@@ -1,4 +1,4 @@
-# KWIN=12 python3 extension-k6/verifybase_k.py 3 bases_loop/*.json (shortest cycle only)
+# KWIN=12 python3 extension-k6/verifybase_k.py 3 bases_loop/*.json (shortest cycle only) (run in a scratch directory where these bases were in bases/)
 bases/capbase12_n100.json n0 100 cycle length 2 checked j<=3
 bases/capbase12_n101.json n0 101 cycle length 2 checked j<=3
 bases/capbase12_n102.json n0 102 cycle length 2 checked j<=3

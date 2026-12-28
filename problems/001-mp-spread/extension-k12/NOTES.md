@@ -25,9 +25,19 @@
   (extension-k9/data/build_pg_par3_check.txt).
 - find_band.py on the stored graphs wit/w12_n32..50: no band (run going on for the rest).
 - find_band.py (KWIN=12, pg12.pkl) on all stored graphs wit/w12_n32..64: no band and n = 77: no band either.
-- capbuild_np.py, KWIN=12 MODT=13 TMAX=1, all 34 stored graphs as sources (2026-12-28, timeout 45 min, about
-  3 GB): did not finish cutting caps (no output at all). Next: restrict the sources (for example one or two
-  graphs per residue class mod 13, or the smallest orders), or speed up caps_of for 13-cycles.
-- Plan for paper-k12: with loops in the pattern graph a base in each residue class mod 13 gives all larger n;
-  the draft paper-k12/main.tex states the expected full answer (Theorem main) and must be revised to what the
-  bases actually give.
+- 2026-12-28 (first try): capbuild_np did not finish cutting caps in 45 min. Cause: lib_k.caps_of enumerated all
+  simple 13-cycles and dropped those with chords afterwards. Fixed the same day (chords pruned in the DFS; same
+  output on ring lengths 6..11, extension-k9/data/caps_of_check.txt); now under 1 s per graph.
+- 2026-12-28 base search (capbuild_np, TMAX=1, MODT=13; logs data/capbuild12_run_*.txt):
+  run a (all components): 17 bases n=59-64, 66-76 (bases/), first bands in period-2 components; verifybase_k j<=3:
+  68 graphs OK. Base 64 is pure {5,18} p=4 -> every even p >= 4.
+  SCC of the pattern graph (data/scc12.txt): 10 components of 338 (period 2), 2 of 169 with the 26 loops.
+  run d (LOOPCOMP=1): 38 bases (bases_loop/), closed walks of length 2 and 3 through each first band;
+  verifybase_odd J=2: 228 graphs OK. Covers residues 1..11 mod 13 at n0 and n0+13t, t>=2.
+  run e (LOOPCOMP, TMAX=2, TARGET=0,12): no admissible pair. run c (MODT=26) stopped, no base.
+  run f (SLACK=1, LOOPCOMP, TARGET=0,12): 13 bases at T12+1 (bases_plus1/), 78 graphs OK.
+- Direct vgen120 runs: n=65 both s=1 sequences realised; n=78 5^73 18^4 19 realised (5^72 6 18^5 not decided,
+  stopped after about 15 min); n=79,80,81 5^72 6^(n-77) 18^5 realised.
+- Result (paper-k12 draft): T12 <= MP <= T12+1 for all n; MP = T12+1 at 25-30, 39, 51, 52; MP = T12 for every
+  other n not 0, 12 mod 13 (tools/cover12.py); n = 12 mod 13: pure {5,18} exists for p in {0,2,5} and even p>=4,
+  not p=1,3, odd p>=7 open; n = 0 mod 13: realised r=4,5, not r=1,2,3, r>=6 open (first open n=91, 103).

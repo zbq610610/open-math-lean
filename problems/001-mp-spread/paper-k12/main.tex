@@ -32,8 +32,8 @@ $\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le30$ and $n\in\{39,51,52\}$, and $\MP(n,
 with $n\not\equiv0,12\pmod{13}$. For $n\equiv12\pmod{13}$ the value is $T_{12}(n)$ if and only if there is a
 triangulation whose degrees are all $5$ or $18$ with $(n-12)/13$ vertices of degree $18$; such triangulations exist
 for $p\in\{0,2,5\}$ and every even $p\ge4$ vertices of degree $18$, and not for $p\in\{1,3\}$. For
-$n\equiv0\pmod{13}$ the question reduces to two degree sequences, which are realisable for $n=65,78$ and not for
-$n=26,39,52$. The proofs are computer-assisted.
+$n\equiv0\pmod{13}$ the question reduces to two degree sequences; at least one of them is realisable for
+$n=65,78$, and neither for $n=26,39,52$. The proofs are computer-assisted.
 \end{abstract}
 
 \maketitle
@@ -81,16 +81,17 @@ and there is none for $p\in\{1,3\}$.
 \begin{question}\label{q:open}
 Is there a $\{5,18\}$-triangulation with an odd number $p\ge7$ of vertices of degree $18$? Is there for every
 $r\ge6$ a triangulation with degree sequence $5^{12r+12}\,6\,18^{r}$ or $5^{12r+13}\,18^{r-1}\,19$? (For $r=1,2,3$,
-that is $n=26,39,52$, there is none; for $r=4,5$, that is $n=65,78$, both sequences are realisable.) The first open
+that is $n=26,39,52$, there is none; for $r=4$, that is $n=65$, both sequences are realisable, and for $r=5$,
+that is $n=78$, the second one is; we did not decide $5^{72}\,6\,18^5$.) The first open
 orders are $91$ ($r=6$) and $103$ ($p=7$).
 \end{question}
 
 For $k=11$ the analogous questions are open for an odd number $p\ge5$ of vertices of degree $17$ and for an
 even number $r\ge10$ \cite{K11paper}; questions of the same kind are open for $k=5$ and $k=7$ \cite{K5paper,K7paper}, and for
-$k=8,9,10$ every $p\ne1$ occurs \cite{K8paper,K9paper,K10paper}. Here $p=5$ occurs while $p=3$ does not. A new
-feature for $k=12$ is that the pattern graph of Section~\ref{sec:upper} has loops, and the tubes we use in two of its
-strongly connected components can be lengthened one ring at a time, so that one base covers a whole residue class
-modulo $13$ from some order on.
+$k=8,9,10$ every $p\ne1$ occurs \cite{K8paper,K9paper,K10paper}. Here $p=5$ occurs while $p=3$ does not. For the upper bound we use
+that two strongly connected components of the pattern graph of Section~\ref{sec:upper} contain loops: through the
+first band of each base we use there, the pattern graph has closed walks of lengths $2$ and $3$, so that one base of
+order $n_0$ covers its residue class modulo $13$ at $n_0$ and from $n_0+26$ on.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -145,7 +146,8 @@ $18$-gons, and $18\equiv8\pmod{10}$ is one of the residues for which Dutour Siki
 the cone angles of the icosahedral cone metric (see \cite{K11paper}) excludes only $p=1$ here: the cone points have
 $\vartheta-1=13/5$, the integer vector $(3,\dots,3)$ is at $\ell^1$-distance $2p/5$ and has coordinate sum of the
 parity of $p$, and changing one coordinate to $2$ costs $1/5$ more, so the distance to the integer vectors with odd
-coordinate sum is $2p/5$ for odd $p$ and $(2p+1)/5$ for even $p$, which is less than $1$ only for $p=1$. The case
+coordinate sum is $2p/5$ for odd $p$ and $(2p+1)/5$ for even $p\ge2$, which is less than $1$ only for $p=1$
+(for $p=0$ there are no cone points). The case
 $p=3$ is excluded by computer (Proposition~\ref{prop:small}).
 \end{remark}
 
@@ -304,8 +306,8 @@ Files \texttt{extension-k12/bases\_loop/capbase12\_n*.json} and (${}^*$) \texttt
 
 \begin{proposition}[computer-assisted]\label{prop:upper}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
-$\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\notin\{25,\dots,30,39,51,52\}$
-with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and for every $n\equiv12\pmod{26}$ with $n\ge64$.
+$\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\ge12$, $n\ne13$,
+$n\notin\{25,\dots,30,39,51,52\}$ with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and for every $n\equiv12\pmod{26}$ with $n\ge64$.
 \end{proposition}
 
 \begin{proof}
@@ -324,8 +326,9 @@ run a have order $n$ and $\spr=T_{12}$.
 
 Let $n\ge82$ with $n\not\equiv0,12\pmod{13}$, and let $n_0$ be the order in Table~\ref{tab:families} of its residue
 class; $n_0\le70$. If $n\ge n_0+26$, the family of that base contains $n$. Otherwise $n=n_0+13$, and since
-$n\ge82$ this means $n_0\in\{69,70\}$ and $n\in\{82,83\}$, which are orders of bases of run d. The program \texttt{tools/cover12.py} checks this
-case analysis for $31\le n\le399$ from the files (\texttt{data/cover12\_out.txt}). For $n\equiv12\pmod{26}$ with
+$n\ge82$ this means $n_0\in\{69,70\}$ and $n\in\{82,83\}$, which are orders of bases of run d. The program \texttt{tools/cover12.py} checks the coverage at $T_{12}$ for $31\le n\le399$
+from the stored graphs and the families of runs a and d (\texttt{data/cover12\_out.txt}): the orders it does not
+cover are $31$, which is covered by Table~\ref{tab:small}, and orders $n\equiv0,12\pmod{13}$ only. For $n\equiv12\pmod{26}$ with
 $n\ge64$ the family of the base of order $64$ of run a gives $\spr=T_{12}$.
 
 Finally, let $n\equiv0,12\pmod{13}$. The bases of orders $51$ and $52$ in Table~\ref{tab:families} give
@@ -381,7 +384,8 @@ chord; on ring lengths $6$--$11$ it gives exactly the same caps as the earlier v
 run a with $q=0,\dots,3$ inserted closed walks of length $2$ and checks with a separate sphere test (simple, every
 edge in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum degree and
 $\spr(G,12)=T_{12}(n)$: $68$ graphs, no failure (\texttt{data/verifybase12\_out.txt}).
-\texttt{verifybase\_odd.py 2} does the same with $j=0,1,2$ closed walks of length $2$ followed by $i=0,1$ closed
+\texttt{extension-k9/tools/verifybase\_odd.py 2}, run from \texttt{extension-k12} as
+\texttt{python3 ../extension-k9/tools/verifybase\_odd.py 2 bases\_loop/capbase12\_n*.json}, does the same with $j=0,1,2$ closed walks of length $2$ followed by $i=0,1$ closed
 walks of length $3$: on \texttt{bases\_loop/} $228$ graphs with $\spr=T_{12}$, and with \texttt{SLACK=1} on
 \texttt{bases\_plus1/} $78$ graphs with $\spr=T_{12}+1$, no failure (\texttt{data/verifybase12\_loop\_out.txt},
 \texttt{data/verifybase12\_plus1\_out.txt}).

@@ -27,7 +27,7 @@ for v0 in nodes:
             c += 1
 from collections import Counter, defaultdict
 size = Counter(comp.values()); loops = Counter(comp[v] for v in E if v in E[v])
-print('components', c, 'sizes', sorted(size.values(), reverse=True)[:10], 'components with loops', len(loops))
+print('components', c, 'sizes', sorted(size.values(), reverse=True), 'components with loops', len(loops), 'their sizes', sorted(size[x] for x in loops), 'loops', sum(loops.values()))
 # period of each component (gcd of cycle lengths) via BFS levels
 from math import gcd
 per = {}
