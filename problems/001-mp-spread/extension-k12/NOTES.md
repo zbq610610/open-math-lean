@@ -24,3 +24,10 @@
   extension-k6/pg12.pkl (not stored). build_pg_par3 reproduces pg9 and pg10 exactly
   (extension-k9/data/build_pg_par3_check.txt).
 - find_band.py on the stored graphs wit/w12_n32..50: no band (run going on for the rest).
+- find_band.py (KWIN=12, pg12.pkl) on all stored graphs wit/w12_n32..64: no band and n = 77: no band either.
+- capbuild_np.py, KWIN=12 MODT=13 TMAX=1, all 34 stored graphs as sources (2026-12-28, timeout 45 min, about
+  3 GB): did not finish cutting caps (no output at all). Next: restrict the sources (for example one or two
+  graphs per residue class mod 13, or the smallest orders), or speed up caps_of for 13-cycles.
+- Plan for paper-k12: with loops in the pattern graph a base in each residue class mod 13 gives all larger n;
+  the draft paper-k12/main.tex states the expected full answer (Theorem main) and must be revised to what the
+  bases actually give.
