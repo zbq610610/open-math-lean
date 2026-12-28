@@ -148,7 +148,8 @@ the regular icosahedron projected to the unit sphere, a vertex of degree $d$ is 
 $2\pi\vartheta$ with $\vartheta=d/5$ \cite{Izm2015,K11paper}. Mondello and Panov \cite[Theorem~A]{MP2016} showed
 that the cone angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
 $\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$ ($\ell^1$-distance to the integer vectors
-with odd coordinate sum), with equality only if the holonomy is coaxial. This excludes only $p=1$ here: the cone
+with odd coordinate sum), with equality only if the holonomy is coaxial; the inequality needs no hypothesis on the holonomy (see \cite{K4paper}, where
+this is discussed). This excludes only $p=1$ here: the cone
 points have $\vartheta-1=13/5$, the integer vector $(3,\dots,3)$ is at $\ell^1$-distance $2p/5$ and has coordinate sum of the
 parity of $p$, and changing one coordinate to $2$ costs $1/5$ more, so the distance to the integer vectors with odd
 coordinate sum is $2p/5$ for odd $p$ and $(2p+1)/5$ for even $p\ge2$, which is less than $1$ only for $p=1$
@@ -223,7 +224,8 @@ which contain the $26$ loops (\texttt{extension-k12/data/scc12.txt}, program \te
 computed by \texttt{build\_pg\_par3.py}, a parallel version of the low-memory program of \cite{K9paper}: it reads
 only the words that start with $A$ (every pattern has exactly one reading that starts with the triangle on the ring
 edge $a_0a_1$); it keeps only patterns with at most one $i$ with $d_K(i)>3$ and at most one $i$ with $u_K(i)>3$,
-since an arc out of $K$ forces the first and an arc into $K$ the second; and it then repeatedly discards the
+since an arc out of $K$ forces the first and an arc into $K$ the second (a deliberately weak filter: as
+$u_{K'}(i),d_K(i)\ge1$, an arc out of $K$ even forces $d_K(i)\le2$ at twelve indices); and it then repeatedly discards the
 classes of patterns (patterns with the same vectors $u_K$, $d_K$) without an arc out or without an arc in among the
 remaining classes, which does not change the strongly connected components. For ring lengths $10$ and $11$ it
 reproduces the patterns and arcs on cycles found in \cite{K9paper,K10paper} exactly
@@ -273,7 +275,7 @@ We found bases as for $k=6,\dots,11$ (see \cite{K6paper} for the method and the 
 are cut out of known triangulations and glued to the ends of a tube of at most \texttt{TMAX} bands whose patterns
 form a walk in $\Gamma$ on cycles (\texttt{capbuild\_np.py}, a lower-memory version of \texttt{capbuild\_k.py},
 Section~\ref{sec:verify}; with \texttt{LOOPCOMP=1} it uses only the two components of $\Gamma$ with loops). Runs a, d
-and f use $\texttt{TMAX}=1$; all runs use $\texttt{MODT}=13$.
+and f use $\texttt{TMAX}=1$; runs a, d, e and f use $\texttt{MODT}=13$.
 \begin{itemize}
 \item Run a, with the stored graphs of Proposition~\ref{prop:upper} as sources, found $17$ bases with
 $\spr=T_{12}$, of orders $59$--$64$ and $66$--$76$ (\texttt{extension-k12/bases/}). Their first bands lie in
@@ -315,7 +317,7 @@ Files \texttt{extension-k12/bases\_loop/capbase12\_n*.json} and (${}^*$) \texttt
 \begin{proposition}[computer-assisted]\label{prop:upper}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
 $\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\ge12$, $n\ne13$,
-$n\notin\{27,28,29,30\}$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$, and for
+$n\notin\{25,\dots,30\}$ with $n\not\equiv0,12\pmod{13}$, for every $n\equiv12\pmod{26}$, and for
 $n\in\{65,77,78\}$.
 \end{proposition}
 
@@ -356,7 +358,7 @@ every even $p\ge4$. The cases $p=1$ and $p=3$ are Remark~\ref{rem:mp} and Propos
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The lower bound $T_{12}(n)$ is \eqref{eq:window}, and the upper bound $T_{12}(n)+1$ is Proposition~\ref{prop:upper}.
-Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper}, and parts
+Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper} with the lower bound, and parts
 (3) and (4) are Corollary~\ref{cor:res} together with the upper bound.
 \end{proof}
 
@@ -385,7 +387,7 @@ installed as \texttt{extension-k6/pg12.pkl} (not stored in the repository).
 \texttt{KWIN=12 python3 scc\_k.py bases/*.json} (\texttt{data/scc12.txt}) lists the strongly connected components.
 \item Base search, run from scratch directories with a link \texttt{wit} to \texttt{extension-k12/wit} and a
 directory \texttt{src} with the bases of run a (so the logs and the fields \texttt{capA}, \texttt{capB} of the bases
-name the sources as \texttt{wit/...} and \texttt{src/...}), with \texttt{KWIN=12 MODT=13} and \textit{TMAX sources}
+name the sources as \texttt{wit/...} and \texttt{src/...}), with \texttt{KWIN=12 MODT=13} (run c: \texttt{MODT=26}) and \textit{TMAX sources}
 as arguments: runs a, d, e, f with \texttt{capbuild\_np.py} (parameters and logs in
 \texttt{data/capbuild12\_run\_*.txt}; run c, with \texttt{MODT=26}, was stopped and wrote no base). The function
 \texttt{caps\_of} of \texttt{extension-k6/lib\_k.py} that cuts out the caps rejects a path as soon as it has a
