@@ -1,0 +1,19 @@
+# SLACK=1 LOOPCOMP=1 KWIN=12 MODT=13 TARGET=0,12 python3 extension-k9/tools/capbuild_np.py 1 wit/w12_n*.json src/*.json  (src = the 17 bases of run a; 2026-12-28; bases in bases_plus1/)
+caps 79268
+LOOPCOMP patterns 338
+wanted pairs 11830 11830
+bottom-compatible 226798 top-compatible 226798
+BASE n 51 n%13 12 5^36 6^13 18^2 t 1 caps from src/capbase12_n72.json src/capbase12_n60.json
+BASE n 52 n%13 0 5^37 6^13 18^1 19^1 t 1 caps from src/capbase12_n72.json wit/w12_n37_5-24_6-12_18-1.json
+BASE n 64 n%13 12 5^49 6^12 18^2 19^1 t 1 caps from src/capbase12_n72.json wit/w12_n49_5-36_6-11_18-2.json
+BASE n 65 n%13 0 5^49 6^13 18^2 19^1 t 1 caps from src/capbase12_n72.json wit/w12_n50_5-36_6-12_18-2.json
+BASE n 77 n%13 12 5^62 6^11 18^3 20^1 t 1 caps from src/capbase12_n72.json src/capbase12_n68.json
+BASE n 78 n%13 0 5^62 6^12 18^3 20^1 t 1 caps from src/capbase12_n72.json src/capbase12_n69.json
+BASE n 90 n%13 12 5^76 6^9 18^3 19^1 21^1 t 1 caps from wit/w12_n37_5-24_6-12_18-1.json src/capbase12_n71.json
+BASE n 91 n%13 0 5^79 6^6 7^1 18^3 21^2 t 1 caps from wit/w12_n54_5-48_6-3_18-3.json src/capbase12_n71.json
+BASE n 103 n%13 12 5^92 6^4 11^1 18^5 21^1 t 1 caps from wit/w12_n54_5-48_6-3_18-3.json src/capbase12_n75.json
+BASE n 104 n%13 0 5^93 6^4 12^1 18^5 21^1 t 1 caps from wit/w12_n54_5-48_6-3_18-3.json src/capbase12_n75.json
+BASE n 116 n%13 12 5^104 6^4 11^1 18^5 19^1 20^1 t 1 caps from src/capbase12_n68.json src/capbase12_n75.json
+BASE n 117 n%13 0 5^105 6^4 11^1 18^5 20^2 t 1 caps from src/capbase12_n66.json src/capbase12_n75.json
+BASE n 130 n%13 0 5^118 6^3 11^1 18^6 20^1 21^1 t 1 caps from src/capbase12_n71.json src/capbase12_n75.json
+found n: [51, 52, 64, 65, 77, 78, 90, 91, 103, 104, 116, 117, 130]

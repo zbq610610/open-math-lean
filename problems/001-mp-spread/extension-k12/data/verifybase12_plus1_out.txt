@@ -1,0 +1,15 @@
+# SLACK=1 KWIN=12 python3 ../extension-k9/tools/verifybase_odd.py 2 bases_plus1/capbase12_n*.json
+capbase12_n103.json n0 103 even 2 odd 3 orders [103, 129, 142, 155, 168, 194]
+capbase12_n104.json n0 104 even 2 odd 3 orders [104, 130, 143, 156, 169, 195]
+capbase12_n116.json n0 116 even 2 odd 3 orders [116, 142, 155, 168, 181, 207]
+capbase12_n117.json n0 117 even 2 odd 3 orders [117, 143, 156, 169, 182, 208]
+capbase12_n130.json n0 130 even 2 odd 3 orders [130, 156, 169, 182, 195, 221]
+capbase12_n51.json n0 51 even 2 odd 3 orders [51, 77, 90, 103, 116, 142]
+capbase12_n52.json n0 52 even 2 odd 3 orders [52, 78, 91, 104, 117, 143]
+capbase12_n64.json n0 64 even 2 odd 3 orders [64, 90, 103, 116, 129, 155]
+capbase12_n65.json n0 65 even 2 odd 3 orders [65, 91, 104, 117, 130, 156]
+capbase12_n77.json n0 77 even 2 odd 3 orders [77, 103, 116, 129, 142, 168]
+capbase12_n78.json n0 78 even 2 odd 3 orders [78, 104, 117, 130, 143, 169]
+capbase12_n90.json n0 90 even 2 odd 3 orders [90, 116, 129, 142, 155, 181]
+capbase12_n91.json n0 91 even 2 odd 3 orders [91, 117, 130, 143, 156, 182]
+checked 78 bad 0
