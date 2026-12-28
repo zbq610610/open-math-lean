@@ -27,9 +27,13 @@
 For a graph $G$ let $\spr(G,12)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
 $\{d,\dots,d+12\}$, and let $\MP(n,5,12)$ be the minimum of $\spr(G,12)$ over all maximal planar graphs of order $n$
 and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,12)\ge T_{12}(n):=\lceil(12n+12)/13\rceil$.
-We show that $\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le30$ and $n\in\{39,51,52\}$, and $\MP(n,5,12)=T_{12}(n)$ for
-every other $n\ge12$, $n\ne13$. Along the way we find that a triangulation whose degrees are all $5$ or $18$ with
-$p$ vertices of degree $18$ exists if and only if $p\notin\{1,3\}$. The proofs are computer-assisted.
+We show that $T_{12}(n)\le\MP(n,5,12)\le T_{12}(n)+1$ for every $n\ge12$, $n\ne13$, with
+$\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le30$ and $n\in\{39,51,52\}$, and $\MP(n,5,12)=T_{12}(n)$ for every other $n$
+with $n\not\equiv0,12\pmod{13}$. For $n\equiv12\pmod{13}$ the value is $T_{12}(n)$ if and only if there is a
+triangulation whose degrees are all $5$ or $18$ with $(n-12)/13$ vertices of degree $18$; such triangulations exist
+for $p\in\{0,2,5\}$ and every even $p\ge4$ vertices of degree $18$, and not for $p\in\{1,3\}$. For
+$n\equiv0\pmod{13}$ the question reduces to two degree sequences, which are realisable for $n=65,78$ and not for
+$n=26,39,52$. The proofs are computer-assisted.
 \end{abstract}
 
 \maketitle
@@ -57,19 +61,36 @@ A \emph{$\{5,18\}$-triangulation} is a triangulation whose degrees are all $5$ o
 $p$ vertices of degree $18$ has order $12+13p$ and $12+12p$ vertices of degree $5$.
 
 \begin{theorem}[computer-assisted]\label{thm:main}
-Let $n\ge12$, $n\ne13$. Then $\MP(n,5,12)=T_{12}(n)+1$ if $25\le n\le30$ or $n\in\{39,51,52\}$, and
-$\MP(n,5,12)=T_{12}(n)$ otherwise.
+Let $n\ge12$, $n\ne13$. Then $T_{12}(n)\le\MP(n,5,12)\le T_{12}(n)+1$, and
+\begin{enumerate}
+\item $\MP(n,5,12)=T_{12}(n)+1$ for $25\le n\le 30$ and for $n\in\{39,51,52\}$;
+\item $\MP(n,5,12)=T_{12}(n)$ for every other $n$ with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and
+for every $n\equiv12\pmod{26}$ with $n\ge64$;
+\item if $n\equiv12\pmod{13}$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a $\{5,18\}$-triangulation with
+$p=(n-12)/13$ vertices of degree $18$;
+\item if $n\equiv0\pmod{13}$, $n=13+13r$, then $\MP(n,5,12)=T_{12}(n)$ if and only if there is a triangulation with
+degree sequence $5^{12r+12}\,6\,18^{r}$ or $5^{12r+13}\,18^{r-1}\,19$.
+\end{enumerate}
 \end{theorem}
 
 \begin{theorem}[computer-assisted]\label{thm:518}
-There is a $\{5,18\}$-triangulation with $p$ vertices of degree $18$ if and only if $p\notin\{1,3\}$.
+There is a $\{5,18\}$-triangulation with $p$ vertices of degree $18$ for $p\in\{0,2,5\}$ and for every even $p\ge4$,
+and there is none for $p\in\{1,3\}$.
 \end{theorem}
 
-For $k=11$ the existence of $\{5,17\}$-triangulations with an odd number $p\ge5$ of vertices of degree $17$ is open
-\cite{K11paper}, and the same kind of question is open for $k=5$ and $k=7$ \cite{K5paper,K7paper}; for $k=6$ the
-excluded values are $p\in\{1,3\}$ as here \cite{K6paper}, and for $k=8,9,10$ every $p\ne1$ occurs
-\cite{K8paper,K9paper,K10paper}. The new feature for $k=12$ is that the pattern graph of Section~\ref{sec:upper}
-has loops, so a single band can be repeated and every residue class modulo $13$ is reached by one family.
+\begin{question}\label{q:open}
+Is there a $\{5,18\}$-triangulation with an odd number $p\ge7$ of vertices of degree $18$? Is there for every
+$r\ge6$ a triangulation with degree sequence $5^{12r+12}\,6\,18^{r}$ or $5^{12r+13}\,18^{r-1}\,19$? (For $r=1,2,3$,
+that is $n=26,39,52$, there is none; for $r=4,5$, that is $n=65,78$, both sequences are realisable.) The first open
+orders are $91$ ($r=6$) and $103$ ($p=7$).
+\end{question}
+
+For $k=11$ the analogous questions are open for an odd number $p\ge5$ of vertices of degree $17$ and for an
+even number $r\ge10$ \cite{K11paper}; questions of the same kind are open for $k=5$ and $k=7$ \cite{K5paper,K7paper}, and for
+$k=8,9,10$ every $p\ne1$ occurs \cite{K8paper,K9paper,K10paper}. Here $p=5$ occurs while $p=3$ does not. A new
+feature for $k=12$ is that the pattern graph of Section~\ref{sec:upper} has loops, and the tubes we use in two of its
+strongly connected components can be lengthened one ring at a time, so that one base covers a whole residue class
+modulo $13$ from some order on.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -189,7 +210,9 @@ $2+d_{K_\ell}(i)+u_{K_{\ell+1}}(i)$, provided the triangles of the two bands at 
 graph} $\Gamma$ has the band patterns as vertices and an arc $K\to K'$ when the multiset
 $\{2+d_K(i)+u_{K'}(i)\}$ is $\{5^{12},18\}$. There are $67603731$ band patterns of ring length $13$. Exactly
 $3718$ of them lie in non-trivial strongly connected components of $\Gamma$, that is, on directed cycles, and
-$26$ of these carry a loop $K\to K$ (\texttt{extension-k12/data/build\_pg\_par\_12.txt}). These numbers are
+$26$ of these carry a loop $K\to K$ (\texttt{extension-k12/data/build\_pg\_par\_12.txt}). They form $12$ strongly connected
+components of $\Gamma$: ten of $338$ patterns, in which every closed walk has even length, and two of $169$ patterns,
+which contain the $26$ loops (\texttt{extension-k12/data/scc12.txt}, program \texttt{extension-k9/tools/scc\_k.py}). These numbers are
 computed by \texttt{build\_pg\_par3.py}, a parallel low-memory version of the program of \cite{K9paper}: it reads
 only the words that start with $A$ (every pattern has exactly one reading that starts with the triangle on the ring
 edge $a_0a_1$); it keeps only patterns with at most one $i$ with $d_K(i)>3$ and at most one $i$ with $u_K(i)>3$,
@@ -225,85 +248,102 @@ attains $\spr(G,12)$ then it attains $\spr(G_q,12)=\spr(G,12)+12Lq$.
 
 \subsection{Bases}
 A \emph{base} is a triangulation as in Lemma~\ref{lem:insert} with $\spr(G,12)=T_{12}(n)$, or with
-$\spr(G,12)=T_{12}(n)+1$ and $n\equiv0,1\pmod{12}$. In the first case $W\le\spr(G,12)=T_{12}(n)\le W$ by
-\eqref{eq:window}, so the window $[5,16]$ attains the spread. In the second case $W\ge T_{12}(n)$, and $W=T_{12}(n)$
-would give $\sum_v c(\deg v)=s(n)\le1$ by \eqref{eq:window}, so the degree sequence is one of those of
+$\spr(G,12)=T_{12}(n)+1$ and $n\equiv0,12\pmod{13}$. In the first case $W\le\spr(G,12)=T_{12}(n)\le W$ by
+\eqref{eq:window}, so the window $[5,17]$ attains the spread. In the second case $W\ge T_{12}(n)$, and $W=T_{12}(n)$
+would give $\sum_v c(\deg v)=s(n)\le1$ by \eqref{eq:window}, so the degree sequence would be one of those of
 Corollary~\ref{cor:res} (by its proof, which uses only these two facts), and then $\spr(G,12)=T_{12}(n)$ by its
-converse part; so
-$W=T_{12}(n)+1=\spr(G,12)$ and again $[5,16]$ attains the spread.
+converse part; so $W=T_{12}(n)+1=\spr(G,12)$ and again $[5,17]$ attains the spread.
 
-We found bases as for $k=6,\dots,10$ (see \cite{K6paper} for the method and the parameters \texttt{TMAX},
-\texttt{SLACK}, \texttt{MODT}, \texttt{TARGET}): \emph{caps}, the two sides of a chordless separating $12$-cycle, are
-cut out of the graphs
-stored in \texttt{extension-k12/wit/} (Proposition~\ref{prop:upper}) and glued to the ends of a tube of at most \texttt{TMAX} bands whose patterns form a walk in $\Gamma$ on cycles
-(\texttt{capbuild\_k.py} and its lower-memory versions, Section~\ref{sec:verify}). We found $28$ bases with
-$\spr=T_{12}$, of orders $46$, $47$, $53$--$60$, $62$--$71$, $73$--$79$ and $83$, and $4$ bases with
-$\spr=T_{12}+1$, of orders $48$, $72$ ($n\equiv0\pmod{24}$) and $61$, $85$ ($n\equiv13\pmod{24}$).
-Table~\ref{tab:families} lists the smallest base in each residue class modulo $24$. The base of order $60$ is a
-$\{5,17\}$-triangulation with $p=4$. For the residues $0$ and $13$ the search with $\spr=T_{12}$, with walks of length at most $2$ and the stored graphs
-of orders $30$--$64$ as sources, found no pair of caps whose sizes and degree excesses give an order of these residues up to $140$ with
-$\spr=T_{12}$; this concerns only this construction, and the pre-filter of \texttt{capbuild\_np.py} that decides
-this was compared with \texttt{capbuild\_k.py} only on a run that finds bases.
+If $\Gamma$ has closed walks of length $2$ and of length $3$ through the first band $K_1$ of a base of order $n_0$,
+then concatenating $j$ copies of the first and $i\in\{0,1\}$ copies of the second gives closed walks of every length
+$t\in\{0,2,3,4,\dots\}$, and Lemma~\ref{lem:insert} gives triangulations of every order $n_0+13t$ with the same
+difference $\spr-T_{12}$ as the base. If only closed walks of even length are used, the orders are $n_0+26j$.
+
+We found bases as for $k=6,\dots,11$ (see \cite{K6paper} for the method and the parameters \texttt{TMAX},
+\texttt{SLACK}, \texttt{MODT}, \texttt{TARGET}): \emph{caps}, the two sides of a chordless separating $13$-cycle,
+are cut out of known triangulations and glued to the ends of a tube of at most \texttt{TMAX} bands whose patterns
+form a walk in $\Gamma$ on cycles (\texttt{capbuild\_np.py}, a lower-memory version of \texttt{capbuild\_k.py},
+Section~\ref{sec:verify}; with \texttt{LOOPCOMP=1} it uses only the two components of $\Gamma$ with loops). All
+runs use $\texttt{TMAX}=1$ and $\texttt{MODT}=13$.
+\begin{itemize}
+\item Run a, with the stored graphs of Proposition~\ref{prop:upper} as sources, found $17$ bases with
+$\spr=T_{12}$, of orders $59$--$64$ and $66$--$76$ (\texttt{extension-k12/bases/}). Their first bands lie in
+components of $\Gamma$ of period $2$. The base of order $64$ is a $\{5,18\}$-triangulation with $p=4$.
+\item Run d, with \texttt{LOOPCOMP=1} and the stored graphs and the bases of run a as sources, found $38$ bases
+with $\spr=T_{12}$, of orders $50$, $58$--$63$, $66$--$76$, $82$--$89$, $96$--$102$, $112$--$115$ and $126$
+(\texttt{extension-k12/bases\_loop/}); through the first band of each, $\Gamma$ has closed walks of length $2$ and
+$3$.
+\item Run f, as run d with $\texttt{SLACK}=1$ and $\texttt{TARGET}=0,12$, found $13$ bases with
+$\spr=T_{12}+1$, of orders $51,52,64,65,77,78,90,91,103,104,116,117,130$ (\texttt{extension-k12/bases\_plus1/});
+again $\Gamma$ has closed walks of length $2$ and $3$ through each first band.
+\item Run e, as run d with $\texttt{TMAX}=2$ and $\texttt{TARGET}=0,12$ (so with $\spr=T_{12}$), found no pair of
+caps whose sizes and degree excesses give an admissible order; this concerns only this construction.
+\end{itemize}
+Table~\ref{tab:families} lists the smallest base of runs d and f in each residue class modulo $13$.
 
 \begin{table}[ht]
 \centering
 \begin{tabular}{rrl@{\qquad}rrl}
 \toprule
-$n\bmod24$ & order & degrees & $n\bmod24$ & order & degrees\\
+$n\bmod13$ & order & degrees & $n\bmod13$ & order & degrees\\
 \midrule
-0 & 48${}^*$ & $5^{35}6^{11}\,17\,18$ & 12 & 60 & $5^{56}\,17^4$\\
-1 & 73 & $5^{67}6\,17^5$ & 13 & 61${}^*$ & $5^{51}6^7\,17\,19\,21$\\
-2 & 74 & $5^{67}6^2\,17^5$ & 14 & 62 & $5^{57}6\,17^3\,18$\\
-3 & 75 & $5^{67}6^3\,17^5$ & 15 & 63 & $5^{57}6^2\,17^3\,18$\\
-4 & 76 & $5^{67}6^4\,17^5$ & 16 & 64 & $5^{57}6^3\,17^3\,18$\\
-5 & 53 & $5^{45}6^5\,17^3$ & 17 & 65 & $5^{57}6^4\,17^3\,18$\\
-6 & 54 & $5^{45}6^6\,17^3$ & 18 & 66 & $5^{60}6^2\,17^2\,19^2$\\
-7 & 55 & $5^{46}6^6\,17^2\,18$ & 19 & 67 & $5^{61}6^2\,17^2\,19\,20$\\
-8 & 56 & $5^{50}6^2\,7\,17^2\,21$ & 20 & 68 & $5^{61}6^3\,17^2\,19\,20$\\
-9 & 57 & $5^{51}7^2\,8\,17^2\,19$ & 21 & 69 & $5^{62}6^3\,17^2\,19\,21$\\
-10 & 58 & $5^{51}6^3\,8\,17^2\,21$ & 22 & 46 & $5^{34}6^{10}\,17^2$\\
-11 & 59 & $5^{53}6^2\,7\,17\,19\,22$ & 23 & 47 & $5^{34}6^{11}\,17^2$\\
+0 & 52${}^*$ & $5^{37}6^{13}\,18\,19$ & 7 & 59 & $5^{48}6^{8}\,18^3$\\
+1 & 66 & $5^{60}6^{2}\,18^4$ & 8 & 60 & $5^{48}6^{9}\,18^3$\\
+2 & 67 & $5^{60}6^{3}\,18^4$ & 9 & 61 & $5^{48}6^{10}\,18^3$\\
+3 & 68 & $5^{60}6^{4}\,18^4$ & 10 & 62 & $5^{48}6^{11}\,18^3$\\
+4 & 69 & $5^{60}6^{5}\,18^4$ & 11 & 50 & $5^{36}6^{12}\,18^2$\\
+5 & 70 & $5^{60}6^{6}\,18^4$ & 12 & 51${}^*$ & $5^{36}6^{13}\,18^2$\\
+6 & 58 & $5^{48}6^{7}\,18^3$ & & & \\
 \bottomrule
 \end{tabular}
-\caption{For each residue $\rho$ modulo $24$ the smallest base; its family (Lemma~\ref{lem:insert}) attains $T_{12}$
-(${}^*$: $T_{12}+1$) at every order $n\equiv\rho\pmod{24}$ from the given order on. (At $n=61$, $85$ and $109$ stored graphs
-attain $T_{12}$.) Files
-\texttt{extension-k12/bases/capbase12\_n*.json} and (${}^*$) \texttt{extension-k12/bases\_plus1/}.}
+\caption{For each residue $\rho$ modulo $13$ the smallest base of runs d and f; its family (Lemma~\ref{lem:insert})
+attains $T_{12}$ (${}^*$: $T_{12}+1$) at the orders $n_0$ and $n_0+13t$, $t\ge2$, where $n_0$ is the given order.
+Files \texttt{extension-k12/bases\_loop/capbase12\_n*.json} and (${}^*$) \texttt{extension-k12/bases\_plus1/}.}
 \label{tab:families}
 \end{table}
 
 \begin{proposition}[computer-assisted]\label{prop:upper}
 For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
-$\spr(G,12)\le T_{12}(n)+1$; for every $n$ not in $\{24,\dots,29,37,48\}$ and not of the form $n\equiv0,13\pmod{24}$
-with $n\ge72$ (other than $n=85,109$) there is one with $\spr(G,12)=T_{12}(n)$.
+$\spr(G,12)\le T_{12}(n)+1$. There is one with $\spr(G,12)=T_{12}(n)$ for every $n\notin\{25,\dots,30,39,51,52\}$
+with $n\not\equiv0,12\pmod{13}$, for $n\in\{12,38,65,77,78\}$, and for every $n\equiv12\pmod{26}$ with $n\ge64$.
 \end{proposition}
 
 \begin{proof}
 Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
-$n\le23$ every one has $\spr(G,12)\le n=T_{12}(n)$, and for $24\le n\le29$ every one has
-$\spr(G,12)\le n=T_{12}(n)+1$. For $30\le n\le64$ runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the option \texttt{-f} prints the
-faces; outputs
-in \texttt{extension-k12/data/wit/}) give graphs with $\spr=T_{12}$, stored in \texttt{extension-k12/wit/}, except
-at $n=37$ and $n=48$, where the stored graphs have $\spr=T_{12}+1$. They have the degree sequences
-$5^{11e+12}6^{\,n-12-12e}17^{e}$ with $e=\lfloor(n-12)/12\rfloor$, except $5^{23}6^{13}17$ at $n=37$ and
-$5^{34}6^{12}17^2$ at $n=48$. For $n=85$ and $n=109$ the same generator, compiled with a larger array bound (Section~\ref{sec:verify}), gives
-triangulations with the sequences $5^{78}\,6\,17^6$ and $5^{100}\,6\,17^8$ and $\spr=T_{12}$ (also in
-\texttt{extension-k12/wit/}). Every other $n\ge65$ is covered by Table~\ref{tab:families}: in each residue class modulo
-$24$ the smallest base is at most the first order $\ge65$ of that class; for the residues $0$ and $13$ the bases
-give $T_{12}+1$.
+$n\le24$ every one has $\spr(G,12)\le n=T_{12}(n)$, and for $25\le n\le30$ every one has
+$\spr(G,12)\le n=T_{12}(n)+1$. For $n=31$ the search of Table~\ref{tab:small} finds triangulations with
+$\spr=T_{12}$. For $32\le n\le64$ runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f} (the option
+\texttt{-f} prints the faces; outputs in \texttt{extension-k12/data/wit/}) give graphs with $\spr=T_{12}$, stored in
+\texttt{extension-k12/wit/}, except at $n=39,51,52$, where the stored graphs have $\spr=T_{12}+1$. They have the
+degree sequences $5^{12e+12}6^{\,n-12-13e}18^{e}$ with $e=\lfloor(n-12)/13\rfloor$, except $5^{24}6^{14}18$ at
+$n=39$, $5^{36}6^{13}18^2$ at $n=51$ and $5^{36}6^{14}18^2$ at $n=52$. The same generator, compiled with a larger
+array bound (Section~\ref{sec:verify}), gives triangulations with $\spr=T_{12}$ and the sequences
+$5^{60}\,6\,18^4$ and $5^{61}\,18^3\,19$ at $n=65$, $5^{72}18^5$ at $n=77$, $5^{73}\,18^4\,19$ at $n=78$ and
+$5^{72}6^{\,n-77}18^5$ at $n=79,80,81$ (also in \texttt{extension-k12/wit/}). For $66\le n\le76$ the bases of
+run a have order $n$ and $\spr=T_{12}$.
+
+Let $n\ge82$ with $n\not\equiv0,12\pmod{13}$, and let $n_0$ be the order in Table~\ref{tab:families} of its residue
+class; $n_0\le70$. If $n\ge n_0+26$, the family of that base contains $n$. Otherwise $n=n_0+13$, and since
+$n\ge82$ this means $n_0\in\{69,70\}$ and $n\in\{82,83\}$, which are orders of bases of run d. The program \texttt{tools/cover12.py} checks this
+case analysis for $31\le n\le399$ from the files (\texttt{data/cover12\_out.txt}). For $n\equiv12\pmod{26}$ with
+$n\ge64$ the family of the base of order $64$ of run a gives $\spr=T_{12}$.
+
+Finally, let $n\equiv0,12\pmod{13}$. The bases of orders $51$ and $52$ in Table~\ref{tab:families} give
+$\spr=T_{12}+1$ at $n=51,52$ and at every $n\ge77$ of these classes. The remaining orders of these classes,
+$12,25,26,38,39,64,65$, are covered above.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:517}]
-For $p=0$ take the icosahedron. The search found $5^{34}17^2$ at order $36$ ($p=2$, file
-\texttt{extension-k12/wit/w12\_n36\_5-34\_17-2.json}). The base of order $60$ is a $\{5,17\}$-triangulation with
-$p=4$, and by Lemma~\ref{lem:insert} its family gives every even $p\ge4$. The cases $p=1$ and $p=3$ are
-Remark~\ref{rem:mp}; the searches at orders $24$ and $48$ agree.
+\begin{proof}[Proof of Theorem~\ref{thm:518}]
+For $p=0$ take the icosahedron. The stored graph of order $38$ is $5^{36}18^2$ ($p=2$) and the one of order $77$ is
+$5^{72}18^5$ ($p=5$). The base of order $64$ of run a is a $\{5,18\}$-triangulation with $p=4$, and by
+Lemma~\ref{lem:insert} its family (inserted closed walks of length $2$ add $26$ vertices, two of degree $18$) gives
+every even $p\ge4$. The cases $p=1$ and $p=3$ are Remark~\ref{rem:mp} and Proposition~\ref{prop:small}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The lower bound $T_{12}(n)$ is \eqref{eq:window}, and the upper bound $T_{12}(n)+1$ is Proposition~\ref{prop:upper}.
-Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper}, and parts (3) and (4) are
-Corollary~\ref{cor:res} together with the upper bound.
+Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper}, and parts
+(3) and (4) are Corollary~\ref{cor:res} together with the upper bound.
 \end{proof}
 
 \section{Verification}\label{sec:verify}
@@ -311,43 +351,46 @@ Corollary~\ref{cor:res} together with the upper bound.
 \begin{sloppypar}
 All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k12} of the repository
 \url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are run
-with \texttt{KWIN=12}, and the pattern-graph and lower-memory base-search programs are in
-\texttt{extension-k9/tools}.
+with \texttt{KWIN=12}, and the pattern-graph, base-search and checking programs are in \texttt{extension-k9/tools}.
 \begin{itemize}
 \item \texttt{run\_small.sh} (run from \texttt{extension-k12}), with \texttt{allseq\_k.py} and
 \texttt{vgen\_first.sh} (both in \texttt{extension-k6}; the latter reads \texttt{VGEN}): \texttt{./run\_small.sh}
-$n_1\,n_2\dots$ writes to standard output, and \texttt{data/small\_k12\_a.txt} ($n=12$--$29$) is that output
+$n_1\,n_2\dots$ writes to standard output, and \texttt{data/small\_k12\_a.txt} ($n=12$--$31$) is that output
 (Table~\ref{tab:small}). The program \texttt{vgen} is \texttt{extension-k5/vgen64.c}, compiled by the user; its
-path is passed in the variable \texttt{VGEN} (default \texttt{/tmp/k1/vg/vgen64}).
+path is passed in the variable \texttt{VGEN}.
 \item The no-genus reruns: \texttt{extension-k5/vgen64.c} compiled with \texttt{-DNOGENUS}, passed in \texttt{VGEN},
-\texttt{./run\_small.sh 24 25 26 27 28 29} (\texttt{data/small\_k12\_exc\_nogenus.txt}), and
-\texttt{\$VGEN} $n$ \textit{sequence} \texttt{-1} for the sequences at $n=37,48$ (\texttt{data/n37\_n48\_nogenus.txt});
-the standard runs for these are \texttt{data/wit/vgen\_37\_*.txt} and \texttt{data/wit/vgen\_48\_5-45\_17-3.txt}.
-\item Orders above $64$: \texttt{extension-k5/vgen64.c} with \texttt{\#define MAXN 120} in place of \texttt{64} (only
-array bounds change; the code is valid for array bounds up to $127$, since it stores vertex labels in signed
-bytes, and its option \texttt{-c} is not used; on the sequences at $n=37$ and $n=61$ it visits exactly the same
-number of nodes, \texttt{data/vgen120\_check.txt}), outputs
-\texttt{data/wit/vgen\_85\_*.txt}, \texttt{vgen\_109\_*.txt}.
-\item \texttt{build\_pg\_par.py 11} \textit{out} (\texttt{data/build\_pg\_par\_12.txt}); its output is installed as
-\texttt{extension-k6/pg11.pkl} (not stored in the repository).
-\item Base search, run from scratch directories with a link \texttt{wit} to \texttt{extension-k12/wit} (so the logs
-and the fields \texttt{capA}, \texttt{capB} of the bases name the sources as \texttt{wit/...}), with
-\texttt{KWIN=12} and \textit{TMAX sources} as arguments: runs a, b, e with \texttt{extension-k6/capbuild\_k.py}
-(\texttt{bases/}), run k with \texttt{extension-k9/tools/capbuild\_np.py}, \texttt{SLACK=1 MODT=24 TARGET=0,13}
-(\texttt{bases\_plus1/}), runs l and m with \texttt{capbuild\_np.py}, \texttt{TMAX}$=2$, \texttt{TARGET=13} and
-\texttt{TARGET=0} (no admissible pair); runs c, f and j (no bases, or stopped) are described in \texttt{NOTES.md}; parameters and logs in \texttt{data/capbuild12\_run\_*.txt} and
-\texttt{NOTES.md}. The programs \texttt{capbuild\_lean2.py} and \texttt{capbuild\_np.py} keep only the caps that
-can complete an admissible order; on a run for $k=10$ they find the same orders, degree sequences and walks as
-\texttt{capbuild\_k.py} (\texttt{extension-k9/data/capbuild\_variants\_check.txt}).
-\item \texttt{KWIN=12 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase12\_n*.json} rebuilds every base with
-$q=0,\dots,3$ inserted periods and checks with a separate sphere test (simple, every edge in two faces, connected,
-every vertex link one cycle, Euler characteristic $2$) the minimum degree and $\spr(G,12)=T_{12}(n)$: $112$ graphs,
-no failure (\texttt{data/verifybase12\_out.txt}); with \texttt{SLACK=1} on \texttt{bases\_plus1/}: $16$ graphs,
-$\spr=T_{12}+1$, no failure (\texttt{data/verifybase12\_plus1\_out.txt}).
+\texttt{./run\_small.sh 25 26 27 28 29 30} (\texttt{data/small\_k12\_exc\_nogenus.txt}), and
+\texttt{\$VGEN} $n$ \textit{sequence} \texttt{-1} for sequences at $n=39,51,52$
+(\texttt{data/n39\_n51\_n52\_nogenus.txt}); the standard runs for these are \texttt{data/wit/vgen\_39\_*.txt},
+\texttt{vgen\_51\_5-48\_18-3.txt} and \texttt{vgen\_52\_*.txt}.
+\item Orders above $64$: \texttt{extension-k5/vgen64.c} with \texttt{\#define MAXN 120} in place of \texttt{64}
+(only array bounds change; see \cite{K11paper}), outputs \texttt{data/wit/vgen\_65\_*.txt}, \dots,
+\texttt{vgen\_81\_*.txt}.
+\item \texttt{build\_pg\_par3.py 12} \textit{out} \texttt{4} (\texttt{data/build\_pg\_par\_12.txt}); its output is
+installed as \texttt{extension-k6/pg12.pkl} (not stored in the repository).
+\texttt{KWIN=12 python3 scc\_k.py bases/*.json} (\texttt{data/scc12.txt}) lists the strongly connected components.
+\item Base search, run from scratch directories with a link \texttt{wit} to \texttt{extension-k12/wit} and a
+directory \texttt{src} with the bases of run a (so the logs and the fields \texttt{capA}, \texttt{capB} of the bases
+name the sources as \texttt{wit/...} and \texttt{src/...}), with \texttt{KWIN=12 MODT=13} and \textit{TMAX sources}
+as arguments: runs a, d, e, f with \texttt{capbuild\_np.py} (parameters and logs in
+\texttt{data/capbuild12\_run\_*.txt}; run c, with \texttt{MODT=26}, was stopped and wrote no base). The function
+\texttt{caps\_of} of \texttt{extension-k6/lib\_k.py} that cuts out the caps rejects a path as soon as it has a
+chord; on ring lengths $6$--$11$ it gives exactly the same caps as the earlier version
+(\texttt{extension-k9/data/caps\_of\_check.txt}).
+\item \texttt{KWIN=12 python3 ../extension-k6/verifybase\_k.py 3 bases/capbase12\_n*.json} rebuilds every base of
+run a with $q=0,\dots,3$ inserted closed walks of length $2$ and checks with a separate sphere test (simple, every
+edge in two faces, connected, every vertex link one cycle, Euler characteristic $2$) the minimum degree and
+$\spr(G,12)=T_{12}(n)$: $68$ graphs, no failure (\texttt{data/verifybase12\_out.txt}).
+\texttt{verifybase\_odd.py 2} does the same with $j=0,1,2$ closed walks of length $2$ followed by $i=0,1$ closed
+walks of length $3$: on \texttt{bases\_loop/} $228$ graphs with $\spr=T_{12}$, and with \texttt{SLACK=1} on
+\texttt{bases\_plus1/} $78$ graphs with $\spr=T_{12}+1$, no failure (\texttt{data/verifybase12\_loop\_out.txt},
+\texttt{data/verifybase12\_plus1\_out.txt}).
 \item \texttt{python3 ../tools/chk12.py ../data/wit/vgen\_*.txt}, run from \texttt{extension-k12/wit/} (on the
 outputs that contain a line \texttt{FACES}): converts a \texttt{vgen} output into the stored graph
 \texttt{wit/w12\_n*.json} and checks it independently (connected, every edge in two faces, Euler characteristic
 $2$, every link one cycle, minimum degree, $\spr(G,12)-T_{12}(n)$).
+\item \texttt{python3 tools/cover12.py} (from \texttt{extension-k12}): the coverage check in the proof of
+Proposition~\ref{prop:upper} (\texttt{data/cover12\_out.txt}).
 \end{itemize}
 \end{sloppypar}
 
