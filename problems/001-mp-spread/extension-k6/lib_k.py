@@ -113,8 +113,12 @@ def caps_of(F, L=None):
         if len(p) == L:
             if s in G[p[-1]]: yield list(p)
             return
+        last = len(p) + 1 == L
         for w in G[p[-1]]:
-            if w > s and w not in p: yield from dfs(s, p + [w])
+            if w > s and w not in p:
+                # chordless: w may not be adjacent to p[0..-2], except to p[0] when w closes the cycle
+                if any(p[j] in G[w] for j in range(1 if last else 0, len(p) - 1)): continue
+                yield from dfs(s, p + [w])
     for s in V:
         for cyc in dfs(s, [s]):
             kk = frozenset(cyc)
