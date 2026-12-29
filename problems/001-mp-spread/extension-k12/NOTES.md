@@ -41,3 +41,7 @@
 - Result (paper-k12 draft): T12 <= MP <= T12+1 for all n; MP = T12+1 at 25-30, 39, 51, 52; MP = T12 for every
   other n not 0, 12 mod 13 (tools/cover12.py); n = 12 mod 13: pure {5,18} exists for p in {0,2,5} and even p>=4,
   not p=1,3, odd p>=7 open; n = 0 mod 13: realised r=4,5, not r=1,2,3, r>=6 open (first open n=91, 103).
+- 2026-12-28/29 later: n=91 both s=1 sequences realised (vgen120); pure p=7 (n=103, 5^96 18^7) realised;
+  no band in the n=91, 103 graphs. run g (LOOPCOMP, TARGET=0,12 at T, sources incl. 65/78/91): no pair. run h (all
+  components, TARGET=0,12 at T): only n=64, 90 (pure, even p). n=104 (5^96 6 18^7): vgen120 run of 50 min did not
+  finish. n=78 5^72 6 18^5 not decided. First open orders now 104 (r=7) and 129 (p=9).
