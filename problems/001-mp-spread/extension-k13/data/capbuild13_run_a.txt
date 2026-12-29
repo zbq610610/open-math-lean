@@ -1,0 +1,15 @@
+# run a: KWIN=13 MODT=28 python3 extension-k9/tools/capbuild_np.py 1 wit/w13_n*.json (sources n=34..53 only; 2026-12-29); bases not stored (orders contained in run c); verifybase j<=2: 30 graphs, no failure
+caps 11888
+wanted pairs 10976 10976
+bottom-compatible 96040 top-compatible 96040
+BASE n 76 n%14 6 5^64 6^8 19^4 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n51_5-38_6-11_19-2.json
+BASE n 77 n%14 7 5^64 6^9 19^4 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n52_5-38_6-12_19-2.json
+BASE n 78 n%14 8 5^64 6^10 19^4 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n53_5-38_6-13_19-2.json
+BASE n 79 n%14 9 5^64 6^11 19^4 t 1 caps from wit/w13_n52_5-38_6-12_19-2.json wit/w13_n53_5-38_6-13_19-2.json
+BASE n 80 n%14 10 5^64 6^12 19^4 t 1 caps from wit/w13_n53_5-38_6-13_19-2.json wit/w13_n53_5-38_6-13_19-2.json
+BASE n 81 n%14 11 5^65 6^12 19^3 20^1 t 1 caps from wit/w13_n50_5-38_6-10_19-2.json wit/w13_n53_5-38_6-13_19-2.json
+BASE n 66 n%14 10 5^51 6^12 19^3 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n47_5-38_6-7_19-2.json
+BASE n 67 n%14 11 5^51 6^13 19^3 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n48_5-38_6-8_19-2.json
+BASE n 74 n%14 4 5^64 6^6 19^4 t 1 caps from wit/w13_n47_5-38_6-7_19-2.json wit/w13_n47_5-38_6-7_19-2.json
+BASE n 75 n%14 5 5^64 6^7 19^4 t 1 caps from wit/w13_n47_5-38_6-7_19-2.json wit/w13_n48_5-38_6-8_19-2.json
+found n: [66, 67, 74, 75, 76, 77, 78, 79, 80, 81]

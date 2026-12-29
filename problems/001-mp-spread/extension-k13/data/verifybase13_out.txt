@@ -1,0 +1,17 @@
+# KWIN=13 python3 extension-k6/verifybase_k.py 2 bases/capbase13_n*.json
+bases/capbase13_n65.json n0 65 cycle length 2 checked j<=2
+bases/capbase13_n66.json n0 66 cycle length 2 checked j<=2
+bases/capbase13_n67.json n0 67 cycle length 2 checked j<=2
+bases/capbase13_n70.json n0 70 cycle length 2 checked j<=2
+bases/capbase13_n71.json n0 71 cycle length 2 checked j<=2
+bases/capbase13_n72.json n0 72 cycle length 2 checked j<=2
+bases/capbase13_n73.json n0 73 cycle length 2 checked j<=2
+bases/capbase13_n74.json n0 74 cycle length 2 checked j<=2
+bases/capbase13_n75.json n0 75 cycle length 2 checked j<=2
+bases/capbase13_n76.json n0 76 cycle length 2 checked j<=2
+bases/capbase13_n77.json n0 77 cycle length 2 checked j<=2
+bases/capbase13_n78.json n0 78 cycle length 2 checked j<=2
+bases/capbase13_n79.json n0 79 cycle length 2 checked j<=2
+bases/capbase13_n80.json n0 80 cycle length 2 checked j<=2
+bases/capbase13_n81.json n0 81 cycle length 2 checked j<=2
+checked 45 bad 0

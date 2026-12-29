@@ -1,0 +1,2 @@
+# run b: as run a with the 10 bases of run a also as sources; 133022 caps, stopped by hand after about 30 min in the pair count
+caps 133022
