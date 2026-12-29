@@ -18,3 +18,12 @@ class arcs 23958 classes on cycles 2178 with a loop 22
 patterns kept 2178 edges 23958
 real	4m31.312s
 same True True
+k=11 (2026-12-28; compared with extension-k6/pg11.pkl, which was built by build_pg_par.py, not by lib_k):
+patterns 16224792 candidate classes 5231483
+trim 5231483 -> 5328
+trim 5328 -> 2880
+trim 2880 -> 2880
+class arcs 34560 classes on cycles 2880 with a loop 0
+patterns kept 2880 edges 34560
+real	33m36.594s
+same True True
