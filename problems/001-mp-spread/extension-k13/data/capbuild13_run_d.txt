@@ -1,0 +1,12 @@
+# run d: KWIN=13 MODT=28 TARGET=0,1,2,3,4,5,6,7,8 python3 extension-k9/tools/capbuild_np.py 2 wit/w13_n*.json (2026-12-29); bases in bases/
+caps 15432
+wanted pairs 8624 8624
+bottom-compatible 25872 top-compatible 25872
+BASE n 90 n%14 6 5^77 6^8 19^5 t 2 caps from wit/w13_n59_5-51_6-5_19-3.json wit/w13_n51_5-38_6-11_19-2.json
+BASE n 91 n%14 7 5^79 6^6 7^1 19^4 20^1 t 2 caps from wit/w13_n59_5-51_6-5_19-3.json wit/w13_n51_5-38_6-11_19-2.json
+BASE n 92 n%14 8 5^77 6^10 19^5 t 2 caps from wit/w13_n59_5-51_6-5_19-3.json wit/w13_n49_5-38_6-9_19-2.json
+BASE n 86 n%14 2 5^77 6^4 19^5 t 2 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n58_5-51_6-4_19-3.json
+BASE n 87 n%14 3 5^79 6^2 7^1 19^4 20^1 t 2 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n59_5-51_6-5_19-3.json
+BASE n 88 n%14 4 5^77 6^6 19^5 t 2 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n50_5-38_6-10_19-2.json
+BASE n 89 n%14 5 5^77 6^7 19^5 t 2 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n51_5-38_6-11_19-2.json
+found n: [86, 87, 88, 89, 90, 91, 92]
