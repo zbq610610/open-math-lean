@@ -1,0 +1,5 @@
+# run e: KWIN=13 MODT=28 TARGET=0,1 python3 extension-k9/tools/capbuild_np.py 3 wit/w13_n*.json (2026-12-29): no admissible pair
+caps 15432
+wanted pairs 0 0
+bottom-compatible 0 top-compatible 0
+found n: []
