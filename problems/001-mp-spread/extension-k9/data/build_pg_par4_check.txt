@@ -1,0 +1,30 @@
+# build_pg_par4.py k out.pkl 4, compared with extension-k6/pg<k>.pkl ('same' = same patterns on cycles, same arcs). 2026-12-29.
+# pg9, pg10 were built by lib_k, pg11 by build_pg_par.py, pg12 by build_pg_par3.py (all checked against each other before).
+patterns 4410 candidate classes 4401
+trim 4401 -> 1600
+trim 1600 -> 1600
+class arcs 16000 classes on cycles 1600 with a loop 0
+patterns kept 1600 edges 16000
+real	0m1.637s
+k=9 same True True
+patterns 6545 candidate classes 6535
+trim 6535 -> 2178
+trim 2178 -> 2178
+class arcs 23958 classes on cycles 2178 with a loop 22
+patterns kept 2178 edges 23958
+real	0m3.955s
+k=10 same True True
+patterns 9372 candidate classes 9361
+trim 9361 -> 2880
+trim 2880 -> 2880
+class arcs 34560 classes on cycles 2880 with a loop 0
+patterns kept 2880 edges 34560
+real	0m17.180s
+k=11 same True True
+patterns 13026 candidate classes 13014
+trim 13014 -> 3718
+trim 3718 -> 3718
+class arcs 48334 classes on cycles 3718 with a loop 26
+patterns kept 3718 edges 48334
+real	0m45.412s
+k=12 same True True

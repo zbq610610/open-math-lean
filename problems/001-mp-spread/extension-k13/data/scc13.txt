@@ -1,0 +1,2 @@
+components 12 sizes [392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392] components with loops 0 their sizes [] loops 0
+periods Counter({2: 4704})
