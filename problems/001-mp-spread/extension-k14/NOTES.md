@@ -12,3 +12,13 @@
   Confirmed by extension-k9/tools/mp_filter.py for n = 27..160 (all sequences excluded exactly at these n).
   Pure {5,20} (s=0): odd p impossible; even p: distance exactly 1 (equality, coaxial holonomy only).
   (Compare k=9, big degree 15, theta = 3: the n = 3 (mod 10) exceptions of paper-k9 are of the same kind.)
+- 2026-12-30: pattern graph ring 15 (build_pg_par4.py 14, 9 s): 5850 on cycles, 87750 arcs, 14 components
+  (12 x 450 period 2, 2 x 225 with the 30 loops). Witnesses at T14 (family 5^(14e+12) 6^(n-12-15e) 20^e):
+  n = 33-42, 44-56, 63-72, 74, 75 (42 = pure p=2, 72 = pure p=4). n = 32: all 19 sequences at T have no
+  realisation (data/small_k14_n32.txt) -> exception. n = 62 (s=5, b=3, all 33 sequences at Mondello-Panov
+  distance exactly 1, like n=32): run_small started. n = 2 (mod 30) in general: all sequences at distance 1.
+- Bases: run b (all comps, TMAX 1): 82-86; run c (LOOPCOMP, TMAX 2): 82-84, 97-99, first band on a LOOP
+  (verifybase_odd: even 2, odd 1, 36 graphs OK) -> residues 7, 8, 9 mod 15 from 82, 83, 84 on, every order.
+  bases/ (run b, 85, 86 period 2; 15 graphs OK). runs e, f (TMAX 2): nothing new. Base search finds only residues
+  7-11 mod 15 (s = 10..14): caps from the witnesses have large excess. Next: caps with small excess (from the
+  s <= 4 witnesses 42, 44-46, 72, 74, 75), or T+1 bases.
