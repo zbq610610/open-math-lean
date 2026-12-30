@@ -1,0 +1,9 @@
+# run d: LOOPCOMP=1 KWIN=14 MODT=15 capbuild_np.py 1 wit (n=33-75)
+caps 18512
+LOOPCOMP patterns 450
+wanted pairs 900 900
+bottom-compatible 1800 top-compatible 1800
+BASE n 82 n%15 7 5^68 6^10 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 83 n%15 8 5^68 6^11 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 84 n%15 9 5^68 6^12 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+found n: [82, 83, 84]

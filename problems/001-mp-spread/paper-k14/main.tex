@@ -1,0 +1,129 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+
+\title[The 14-spread of maximal planar graphs]{The 14-spread of maximal planar graphs with minimum degree five}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+\begin{abstract}
+[Draft in progress, partial results; not yet reviewed.] For a graph $G$ let $\spr(G,14)$ be the largest number of
+vertices of $G$ whose degrees lie in a set of the form $\{d,\dots,d+14\}$, and let $\MP(n,5,14)$ be the minimum of
+$\spr(G,14)$ over all maximal planar graphs of order $n$ and minimum degree $5$. Caro, \v{S}krekovski and Zarb
+showed $\MP(n,5,14)\ge T_{14}(n):=\lceil(14n+12)/15\rceil$. We show by hand that $\MP(n,5,14)\ge T_{14}(n)+1$ for
+infinitely many $n$, namely for $n\equiv27,28,29,30,31\pmod{30}$ and for $n\equiv13\pmod{30}$, $n\ge43$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$; it has $3n-6$
+edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of vertices
+whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over
+triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. For $\delta=5$ and $k\ge2$,
+Caro, \v{S}krekovski and Zarb \cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,13$
+\cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper,K7paper,K8paper,K9paper,K10paper,K11paper,K12paper,K13paper}.
+Here we treat $k=14$. Put
+\[
+T_{14}(n)=\Bigl\lceil\frac{14n+12}{15}\Bigr\rceil .
+\]
+For $k=14$ the large degree in the extremal configurations is $20=5+15$, and a vertex of degree $20$ has the integer
+cone angle $8\pi$ in the icosahedral cone metric. This makes the angle condition of Mondello and Panov decisive for
+two residue classes modulo $15$ and a parity condition (Theorem~\ref{thm:mp}).
+
+\section{The lower bound}\label{sec:lower}
+
+Let $G$ be a triangulation with minimum degree $5$. Put $c(d)=d-5$ for $d\le 19$ and $c(d)=d-20$ for $d\ge20$, and
+$W=n_5+\dots+n_{19}$. Since $\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge20}15n_d=15(n-W)$,
+\begin{equation}\label{eq:window}
+15W-14n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+The right side is non-negative, so $\spr(G,14)\ge W\ge(14n+12)/15$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,14)\le T_{14}(n)$. Then
+$\spr(G,14)=W=T_{14}(n)$, all degrees lie in $\{5,\dots,34\}$, exactly $b(n):=n-T_{14}(n)$ vertices have degree at
+least $20$, and
+\[
+\sum_v c(\deg v)=s(n):=15T_{14}(n)-14n-12\in\{0,1,\dots,14\},\qquad s(n)\equiv n+3\pmod{15} .
+\]
+Moreover $b(n)=(n-12-s(n))/15$.
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,14)\le T_{14}(n)$ and \eqref{eq:window} give $W=\spr(G,14)=T_{14}(n)$ and
+$\sum_v c(\deg v)=s(n)\le14$, so no vertex has $c\ge15$, that is, degree at least $35$; and
+$s(n)\equiv-14n-12\equiv n+3\pmod{15}$. Finally $15b(n)=15n-15T_{14}(n)=n-12-s(n)$.
+\end{proof}
+
+\begin{theorem}\label{thm:mp}
+Let $n\ge12$. If $b(n)$ is odd and $s(n)\le4$, or if $b(n)$ is even and $s(n)=1$, then every triangulation of order
+$n$ with minimum degree $5$ has $\spr(G,14)\ge T_{14}(n)+1$. These are exactly the orders
+$n\equiv27,28,29,30,31\pmod{30}$ and $n\equiv13\pmod{30}$, $n\ge43$.
+\end{theorem}
+
+\begin{proof}
+In the icosahedral cone metric of a triangulation, in which every face is a face of the regular icosahedron
+projected to the unit sphere, a vertex of degree $d$ is a cone point of angle $2\pi\vartheta$ with $\vartheta=d/5$,
+and vertices of degree $5$ are regular points \cite{Izm2015,K11paper}. Mondello and Panov \cite[Theorem~A]{MP2016}
+showed that the cone angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$ of a spherical metric on the sphere satisfy
+$\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$, the $\ell^1$-distance to the integer vectors
+with odd coordinate sum; their Theorem~A has no hypothesis on the holonomy (see also \cite{K4paper,K13paper}).
+
+Suppose $\spr(G,14)\le T_{14}(n)$. By Lemma~\ref{lem:window} the cone points are the vertices with $1\le c\le14$ and
+degree at most $19$, with $\vartheta-1=c/5$, and the $b(n)$ vertices of degree $20+c$, $0\le c\le14$, with
+$\vartheta-1=3+c/5$; the values of $c$ add up to $s(n)$. Let $v$ be the integer vector with $0$ at the first kind and
+$3$ at the second kind of cone points. Then $\lVert(\vartheta-\mathbf1)-v\rVert_1=s(n)/5$, and the coordinate sum of
+$v$ is $3b(n)$. If $b(n)$ is odd and $s(n)\le4$, $v$ has odd coordinate sum and distance less than $1$, a
+contradiction. If $b(n)$ is even and $s(n)=1$, exactly one cone point has $c=1$; changing its coordinate of $v$ by
+$1$ towards $\vartheta-1$ (to $1$ or to $4$) gives an integer vector with odd coordinate sum at distance $4/5$, again a
+contradiction.
+
+For the second statement, $s(n)\le4$ means $n\equiv12+s(n)\pmod{15}$, and then $b(n)=(n-12-s(n))/15$ is odd if and
+only if $n\equiv27+s(n)\pmod{30}$. And $s(n)=1$ means $n\equiv13\pmod{15}$, with $b(n)$ even if and only if
+$n\equiv13\pmod{30}$; $n=13$ itself has no triangulation with minimum degree $5$.
+\end{proof}
+
+The program \texttt{extension-k9/tools/mp\_filter.py}, which enumerates the degree sequences allowed by
+Lemma~\ref{lem:window} and computes their distances, confirms for $27\le n\le160$ that these are exactly the orders
+at which every allowed sequence has distance less than $1$ (\texttt{extension-k14/data/mp\_filter14.txt}).
+
+\subsection{Small orders}
+For $n\le26$ every triangulation has $\spr(G,14)\le n=T_{14}(n)$. For $27\le n\le31$, Theorem~\ref{thm:mp} applies.
+For $n=32$ ($s=5$, $b=1$; the distance of every allowed sequence is exactly $1$), a complete search with \texttt{vgen}
+over the $19$ allowed sequences finds no triangulation (\texttt{extension-k14/data/small\_k14\_n32.txt}), so
+$\MP(32,5,14)=T_{14}(32)+1=32$.
+
+\section*{Status of this draft}
+Not finished; see \texttt{extension-k14/NOTES.md}. Pattern graph of ring length $15$: $5850$ patterns on cycles,
+$30$ loops. Stored graphs with $\spr=T_{14}$ for $33\le n\le42$, $44\le n\le56$, $63\le n\le72$, $74,75$.
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

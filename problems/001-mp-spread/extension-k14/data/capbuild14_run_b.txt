@@ -1,0 +1,10 @@
+# run b: KWIN=14 MODT=30 capbuild_np.py 1 wit (n=33-56)
+caps 16220
+wanted pairs 3150 3150
+bottom-compatible 12600 top-compatible 12600
+BASE n 82 n%15 7 5^68 6^10 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 83 n%15 8 5^68 6^11 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 84 n%15 9 5^68 6^12 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 86 n%15 11 5^68 6^14 20^4 t 1 caps from wit/w14_n55_5-40_6-13_20-2.json wit/w14_n55_5-40_6-13_20-2.json
+BASE n 85 n%15 10 5^71 6^7 7^3 20^4 t 1 caps from wit/w14_n49_5-40_6-7_20-2.json wit/w14_n50_5-40_6-8_20-2.json
+found n: [82, 83, 84, 85, 86]
