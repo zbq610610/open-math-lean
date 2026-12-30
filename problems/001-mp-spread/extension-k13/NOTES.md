@@ -29,3 +29,8 @@
   n - T13 (the number of vertices of degree >= 19) is odd with s = 2, 3. Mondello-Panov for 5^a 6^2 19^3 (n=56):
   distance (q+2)/5 = 1 for q = 3, equality (only coaxial holonomy possible); same for 5^a 7 19^3. Worth checking
   whether a parity obstruction holds for all n = 0, 1 mod 28.
+- Mondello-Panov at n = 56 (s=2, three vertices of degree >= 19), all five sequences allowed by the window lemma:
+  5^51 6^2 19^3 and 5^52 7 19^3 give distance exactly 1 (only coaxial holonomy possible); 5^52 6 19^2 20,
+  5^53 19^2 21 and 5^53 19 20^2 give 0.6, 0.6, 0.2 < 1, so they do not exist. At n = 84 (five such vertices)
+  5^77 6^2 19^5 gives 1.4 > 1: no obstruction from this. Next: coaxial case (Eremenko's condition) for n = 56,
+  longer vgen runs for 55, 56, 57, 84, 85.
