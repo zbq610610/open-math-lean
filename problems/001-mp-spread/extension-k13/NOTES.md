@@ -19,3 +19,13 @@
   Mondello-Panov: theta-1 = 14/5; distance to Z_odd is p/5 for odd p and (p+3)/5 for even p >= 2, so p = 1, 3
   are excluded by hand (p = 5 and p = 2 give exactly 1, equality case). Also DDS2011: 19 = 9 mod 10 not in
   {2,4,5,6,8}, so p = 3 excluded by DDS too.
+- 2026-12-29 later: run d (TMAX=2, TARGET=0..8): 7 bases n=86-92 (bases/), 21 graphs checked. Residues mod 28 now
+  covered by bases: 2-11, 14-25. run e (TMAX=3, TARGET=0,1, wit only): no admissible pair. Runs f/g with bases as
+  sources too: too many caps (318k / 82k), stopped or unfinished.
+- n = 55: 5^52 19^2 20 complete run, no realisation; 5^51 6 19^3 no answer in 45 min. n = 56 (5^51 6^2 19^3)
+  and n = 84, 85 (vgen120, 5^77 6^2 19^5, 5^77 6^3 19^5): no answer in 40-45 min. n = 57: no answer (several
+  sequences, 10-15 min).
+- Observation (to check): the residues 0, 1 mod 28 (n = 28, 29 exceptions; 56, 57, 84, 85 open) are those where
+  n - T13 (the number of vertices of degree >= 19) is odd with s = 2, 3. Mondello-Panov for 5^a 6^2 19^3 (n=56):
+  distance (q+2)/5 = 1 for q = 3, equality (only coaxial holonomy possible); same for 5^a 7 19^3. Worth checking
+  whether a parity obstruction holds for all n = 0, 1 mod 28.
