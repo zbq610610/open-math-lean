@@ -29,7 +29,8 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,13)\ge T_{
 We show that $T_{13}(n)\le\MP(n,5,13)\le T_{13}(n)+1$ for every $n\ge12$, $n\ne13$, with $\MP(n,5,13)=T_{13}(n)+1$
 for $26\le n\le31$ and $n\in\{54,55\}$, and $\MP(n,5,13)=T_{13}(n)$ for every $n\ge32$ outside the six residue
 classes $0,1,12,13,26,27$ modulo $28$. Two of these classes reduce to the existence of triangulations whose degrees are
-all $5$ or $19$, and two to two degree sequences each. The proofs are computer-assisted.
+all $5$ or $19$, and two to two degree sequences each; the classes $0,1$ remain open. We also show
+$\MP(n,5,13)=T_{13}(n)$ for $n\in\{12,40,41,68\}$. The proofs are computer-assisted.
 \end{abstract}
 
 \maketitle
@@ -74,16 +75,17 @@ $p\in\{1,3\}$.
 
 \begin{question}\label{q:open}
 Determine $\MP(n,5,13)$ for $n\equiv0,1,12,13,26,27\pmod{28}$, $n\ge56$, $n\ne68$. The smallest open orders are
-$56$, $57$, $69$ and $82$. By Remark~\ref{rem:mp} and the program \texttt{mp\_filter.py}
+$56$, $57$, $69$, $82$ and $83$. By Remark~\ref{rem:mp} and the program \texttt{mp\_filter.py}
 (\texttt{extension-k13/data/mp\_filter13.txt}), at these orders only the sequences $5^{51}6^219^3$ and
 $5^{52}\,7\,19^3$ ($n=56$), $5^{51}6^319^3$, $5^{52}\,6\,7\,19^3$ and $5^{53}\,8\,19^3$ ($n=57$),
-$5^{65}19^3\,20$ and $5^{64}\,6\,19^4$ ($n=69$) and $5^{77}19^5$ ($n=82$) remain.
+$5^{65}19^3\,20$ and $5^{64}\,6\,19^4$ ($n=69$), $5^{77}19^5$ ($n=82$) and $5^{77}\,6\,19^5$ ($n=83$) remain.
 \end{question}
 
 Unlike for $k=12$ \cite{K12paper}, the pattern graph of Section~\ref{sec:upper} has no loop, and all its strongly
-connected components have period $2$, so families advance by $28$ vertices, as for $k=11$ \cite{K11paper}. The two
-classes $0,1\pmod{28}$ are new: there $s(n)\in\{2,3\}$, while in the other open classes $s(n)\in\{0,1\}$. The
-condition of Mondello and Panov on the cone angles of a spherical metric (Remark~\ref{rem:mp}) decides several
+connected components have period $2$, so families advance by $28$ vertices, as for $k=11$ \cite{K11paper}. Unlike
+for $k=11$ and $k=12$, where every open class reduces to $s(n)\in\{0,1\}$, the classes $0,1\pmod{28}$ have
+$s(n)\in\{2,3\}$, and we know no reduction to a few degree sequences there. The
+condition of Mondello and Panov on the cone angles of a spherical metric (Remark~\ref{rem:mp}), with a short computation, decides several
 small cases by hand: it excludes every degree sequence allowed by Lemma~\ref{lem:window} for $26\le n\le29$,
 $n=54$ and $n=55$, three of the five at $n=56$, seven of the ten at $n=57$ and one of the two at $n=83$.
 
@@ -140,8 +142,11 @@ $2\pi\vartheta$ with $\vartheta=d/5$, and vertices of degree $5$ are regular poi
 Mondello and Panov \cite[Theorem~A]{MP2016} showed that the cone angles $2\pi\vartheta_1,\dots,2\pi\vartheta_m$
 of a spherical metric on the sphere satisfy $\operatorname{d}_1(\vartheta-\mathbf1,\mathbb Z^m_{\mathrm{odd}})\ge1$
 ($\ell^1$-distance to the integer vectors with odd coordinate sum), with equality only if the holonomy is coaxial;
-Theorem~A assumes only that the metric exists, so the inequality holds for every spherical cone metric, whatever
-its holonomy (see also \cite{K4paper}). For a $\{5,19\}$-triangulation the cone
+Theorem~A begins ``Suppose there exists a sphere $S$ with a spherical metric with conical singularities of
+angles $2\pi\vartheta_1,\dots,2\pi\vartheta_n$'' and has no hypothesis on the holonomy, so the inequality holds for
+every spherical cone metric (see also \cite{K4paper}). (For coaxial holonomy it can also be seen directly: then
+$df/f$, for the developing map $f$, is a meromorphic $1$-form with real residues summing to $0$, and the cone angles
+are the absolute values of the residues at its poles and one more than the orders of its zeros.) For a $\{5,19\}$-triangulation the cone
 points have $\vartheta-1=14/5$, and the $\ell^1$-distance to the integer vectors with odd coordinate sum is $p/5$ for
 odd $p$ and $(p+3)/5$ for even $p\ge2$, which is less than $1$ exactly for $p\in\{1,3\}$.
 
@@ -221,7 +226,10 @@ $\spr(G_q,13)-T_{13}(n+28q)=\spr(G,13)-T_{13}(n)$.
 \end{lemma}
 
 \begin{proof}
-This is the argument of \cite[Lemma~7]{K6paper} with rings of length $14$, as in \cite{K12paper}. The new rings
+This is the argument of \cite[Lemma~7]{K6paper} with rings of length $14$, as in \cite{K12paper}: the band region
+is an annulus between $R^0$ and $R^1$, which is replaced by an annulus made of $2q+1$ bands on fresh rings, so the
+result is a triangulated sphere without multiple edges, and the vertices of $R^0$ and $R^1$ keep their degrees
+because the first and the last band is $K_1$. The new rings
 have degrees $5^{13}\,19$, and $T_{13}(n+28q)=T_{13}(n)+26q$. A window $[a,a+13]$ gains $26q$ vertices if
 $-8\le a\le5$, gains $2q$ if $6\le a\le19$, and nothing otherwise; windows with $a<5$ count at most as many vertices
 as $[5,18]$, and windows with $a\ge6$ gain at most $2q$. Hence if $[5,18]$ attains $\spr(G,13)$ then it attains
@@ -243,9 +251,12 @@ and $86$--$92$ (\texttt{extension-k13/bases/}); in each residue class modulo $28
 base is the first order $\ge65$ of the class (Table~\ref{tab:families});
 \item run h ($\texttt{SLACK}=1$, $\texttt{TARGET}=0,1,12,13,26,27$) found $10$ bases with $\spr=T_{13}+1$, of
 orders $54$--$57$, $68$, $69$ and $82$--$85$ (\texttt{extension-k13/bases\_plus1/});
-\item run e ($\texttt{TMAX}=3$, $\texttt{TARGET}=0,1$, with $\spr=T_{13}$) found no pair of caps whose sizes and
-degree excesses give an admissible order; this concerns only this construction.
+\item runs e, i and j ($\texttt{TMAX}=3$ with $\texttt{TARGET}=0,1$, and $\texttt{TMAX}=1$, $2$ with
+$\texttt{TARGET}=12,13,26,27$, all with $\spr=T_{13}$) found no pair of caps whose sizes and degree excesses give an
+admissible order; this concerns only this construction. Runs a and b were earlier runs with fewer or more sources
+(the orders of the bases of run a are among those of run c; run b was stopped).
 \end{itemize}
+(\texttt{TMAX} is the first argument of \texttt{capbuild\_np.py}.)
 Through the first band of each base, $\Gamma$ has a closed walk of length $2$, and \texttt{verifybase\_k.py} checks
 the family for $q=0,1,2$ (\texttt{data/verifybase13\_out.txt}, \texttt{data/verifybase13\_plus1\_out.txt}: $66$ and
 $30$ graphs, no failure).
@@ -274,7 +285,8 @@ $n\bmod28$ & order & degrees & $n\bmod28$ & order & degrees\\
 \bottomrule
 \end{tabular}
 \caption{For each residue modulo $28$ the base used; its family (Lemma~\ref{lem:insert}) attains $T_{13}$
-(${}^*$: $T_{13}+1$) at every order of the class from the given order on.}
+(${}^*$: $T_{13}+1$) at every order of the class from the given order on. In the classes $12$ and $13$ the
+orders $12$, $40$, $68$ and $41$ reach $T_{13}$ through stored graphs (Proposition~\ref{prop:upper}).}
 \label{tab:families}
 \end{table}
 
@@ -335,7 +347,8 @@ All data and programs are in the directory \texttt{problems/001-mp-spread/extens
 \url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are run
 with \texttt{KWIN=13}, and the pattern-graph, base-search and checking programs are in \texttt{extension-k9/tools}.
 \begin{itemize}
-\item \texttt{run\_small.sh} (run from \texttt{extension-k13}, with \texttt{VGEN} the compiled
+\item \texttt{run\_small.sh} (run from \texttt{extension-k13}; it calls \texttt{allseq\_k.py}, which lists the
+degree sequences with $\spr\le T_{13}$, and \texttt{extension-k6/vgen\_first.sh}, with \texttt{VGEN} the compiled
 \texttt{extension-k5/vgen64.c}): \texttt{data/small\_k13\_a.txt} ($n=12$--$33$; the first run was stopped during
 $n=33$ after its list of sequences was complete, and $n=33$ was then run again on its own, with the same result) (Table~\ref{tab:small}).
 \item Stored graphs: \texttt{data/wit/vgen\_*.txt}, converted and checked by \texttt{python3 ../tools/chk13.py}
@@ -345,8 +358,8 @@ $n=33$ after its list of sequences was complete, and $n=33$ was then run again o
 installed as \texttt{extension-k6/pg13.pkl}; \texttt{scc\_k.py} gives \texttt{data/scc13.txt}.
 \item Base search with \texttt{capbuild\_np.py} from scratch directories with a link \texttt{wit} to
 \texttt{extension-k13/wit}, \texttt{KWIN=13 MODT=28} (logs and parameters \texttt{data/capbuild13\_run\_*.txt}).
-\item \texttt{KWIN=13 python3 ../extension-k6/verifybase\_k.py 2 bases/capbase13\_n*.json} ($66$ graphs, no failure,
-\texttt{data/verifybase13\_out.txt}) and with \texttt{SLACK=1} on \texttt{bases\_plus1/} ($30$ graphs,
+\item \texttt{KWIN=13 python3 ../extension-k6/verifybase\_k.py 2} on the bases of run c and, separately, of run d
+($45$ and $21$ graphs, no failure, \texttt{data/verifybase13\_out.txt}) and with \texttt{SLACK=1} on \texttt{bases\_plus1/} ($30$ graphs,
 \texttt{data/verifybase13\_plus1\_out.txt}); \texttt{tools/window13.py} (\texttt{data/window13\_plus1.txt}).
 \item \texttt{python3 tools/cover13.py}: the coverage check (\texttt{data/cover13\_out.txt}).
 \end{itemize}
