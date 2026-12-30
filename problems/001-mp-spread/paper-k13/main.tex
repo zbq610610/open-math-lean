@@ -23,10 +23,13 @@
 
 \begin{document}
 \begin{abstract}
-[Draft in progress, partial results; not yet reviewed.] For a graph $G$ let $\spr(G,13)$ be the largest number of
-vertices of $G$ whose degrees lie in a set of the form $\{d,\dots,d+13\}$, and let $\MP(n,5,13)$ be the minimum of
-$\spr(G,13)$ over all maximal planar graphs of order $n$ and minimum degree $5$. Caro, \v{S}krekovski and Zarb
-showed $\MP(n,5,13)\ge T_{13}(n):=\lceil(13n+12)/14\rceil$.
+For a graph $G$ let $\spr(G,13)$ be the largest number of vertices of $G$ whose degrees lie in a set of the form
+$\{d,\dots,d+13\}$, and let $\MP(n,5,13)$ be the minimum of $\spr(G,13)$ over all maximal planar graphs of order $n$
+and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,13)\ge T_{13}(n):=\lceil(13n+12)/14\rceil$.
+We show that $T_{13}(n)\le\MP(n,5,13)\le T_{13}(n)+1$ for every $n\ge12$, $n\ne13$, with $\MP(n,5,13)=T_{13}(n)+1$
+for $26\le n\le31$ and $n=54$, and $\MP(n,5,13)=T_{13}(n)$ for every $n\ge32$, $n\ne54$, outside the six residue
+classes $0,1,12,13,26,27$ modulo $28$. Two of these classes reduce to the existence of triangulations whose degrees are
+all $5$ or $19$, and two to two degree sequences each. The proofs are computer-assisted.
 \end{abstract}
 
 \maketitle
@@ -50,6 +53,35 @@ T_{13}(n)=\Bigl\lceil\frac{13n+12}{14}\Bigr\rceil .
 \]
 A \emph{$\{5,19\}$-triangulation} is a triangulation whose degrees are all $5$ or $19$; by \eqref{eq:euler} one with
 $p$ vertices of degree $19$ has order $12+14p$ and $12+13p$ vertices of degree $5$.
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $n\ge12$, $n\ne13$. Then $T_{13}(n)\le\MP(n,5,13)\le T_{13}(n)+1$, and
+\begin{enumerate}
+\item $\MP(n,5,13)=T_{13}(n)+1$ for $26\le n\le 31$ and for $n=54$;
+\item $\MP(n,5,13)=T_{13}(n)$ for every other $n$ with $n\not\equiv0,1,12,13,26,27\pmod{28}$, and for
+$n\in\{12,40,41,68\}$;
+\item if $n\equiv12\pmod{14}$, then $\MP(n,5,13)=T_{13}(n)$ if and only if there is a $\{5,19\}$-triangulation with
+$p=(n-12)/14$ vertices of degree $19$;
+\item if $n\equiv13\pmod{14}$, $n=13+14r$, then $\MP(n,5,13)=T_{13}(n)$ if and only if there is a triangulation
+with degree sequence $5^{13r+12}\,6\,19^{r}$ or $5^{13r+13}\,19^{r-1}\,20$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:519}
+There is a $\{5,19\}$-triangulation with $p$ vertices of degree $19$ for $p\in\{0,2,4\}$, and there is none for
+$p\in\{1,3\}$.
+\end{theorem}
+
+\begin{question}\label{q:open}
+Determine $\MP(n,5,13)$ for $n\equiv0,1,12,13,26,27\pmod{28}$, $n\ge55$, $n\ne68$. The smallest open orders are
+$55$, $56$, $57$ and $69$.
+\end{question}
+
+Unlike for $k=12$ \cite{K12paper}, the pattern graph of Section~\ref{sec:upper} has no loop, and all its strongly
+connected components have period $2$, so families advance by $28$ vertices, as for $k=11$ \cite{K11paper}. The two
+classes $0,1\pmod{28}$ are new: there $s(n)\in\{2,3\}$, and the number $n-T_{13}(n)$ of vertices of degree at
+least $19$ is odd. At $n=56$ the condition of Mondello and Panov (Remark~\ref{rem:mp}) excludes three of the five
+degree sequences allowed by Lemma~\ref{lem:window} and holds with equality for the other two.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -101,6 +133,13 @@ are pentagons and three $19$-gons, and $19\equiv9\pmod{10}$ is excluded by \cite
 follow from the condition of Mondello and Panov \cite[Theorem~A]{MP2016} on the icosahedral cone metric: the cone
 points have $\vartheta-1=14/5$, and the $\ell^1$-distance to the integer vectors with odd coordinate sum is $p/5$ for
 odd $p$ and $(p+3)/5$ for even $p\ge2$, which is less than $1$ exactly for $p\in\{1,3\}$.
+
+The same condition applies to the five degree sequences allowed by Lemma~\ref{lem:window} at $n=56$, where
+$s(56)=2$ and three vertices have degree at least $19$: $5^{51}6^219^3$, $5^{52}\,7\,19^3$,
+$5^{52}\,6\,19^2\,20$, $5^{53}19^2\,21$ and $5^{53}\,19\,20^2$. Here $\vartheta-1$ is $1/5$, $2/5$, $14/5$, $3$,
+$16/5$ for degrees $6$, $7$, $19$, $20$, $21$, and the distances to the integer vectors with odd coordinate sum are
+$1$, $1$, $3/5$, $3/5$ and $1/5$. So the last three sequences are not realisable, and the first two only with coaxial
+holonomy.
 \end{remark}
 
 \subsection{Small orders}\label{sec:small}
@@ -224,10 +263,76 @@ $n\bmod28$ & order & degrees & $n\bmod28$ & order & degrees\\
 \label{tab:families}
 \end{table}
 
-\section*{Status of this draft}
-Not finished. See \texttt{extension-k13/NOTES.md}: witnesses at $T_{13}$ for $34\le n\le53$ and $58\le n\le64$,
-none for $n=54$ ($p=3$); bases for the residues $2$--$11$ and $14$--$25$ modulo $28$; open: $n=55,56,57$ and the
-residues $0,1,12,13,26,27$ modulo $28$.
+
+\begin{proposition}[computer-assisted]\label{prop:small}
+For $26\le n\le31$ and for $n=54$ every triangulation of order $n$ with minimum degree $5$ has
+$\spr(G,13)\ge T_{13}(n)+1$.
+\end{proposition}
+
+\begin{proof}
+For $26\le n\le31$ this is the exhaustive search of Table~\ref{tab:small}. For $n=54$ it is
+Corollary~\ref{cor:res}(1) with Remark~\ref{rem:mp} ($p=3$); a complete \texttt{vgen} run for $5^{51}19^3$ also finds
+no triangulation (\texttt{extension-k13/data/wit/vgen\_54\_5-51\_19-3.txt}).
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:upper}
+For every $n\ge12$, $n\ne13$, there is a triangulation of order $n$ with minimum degree $5$ and
+$\spr(G,13)\le T_{13}(n)+1$. There is one with $\spr(G,13)=T_{13}(n)$ for every $n\ge12$, $n\ne13$,
+$n\notin\{26,\dots,31\}$ with $n\not\equiv0,1,12,13,26,27\pmod{28}$, and for $n\in\{12,40,41,68\}$.
+\end{proposition}
+
+\begin{proof}
+Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$ \cite{BM2005,OEIS_A081621}. For
+$n\le25$ every one has $\spr(G,13)\le n=T_{13}(n)$, and for $26\le n\le31$ every one has
+$\spr(G,13)\le n=T_{13}(n)+1$. For $n=32,33$ the search of Table~\ref{tab:small} finds triangulations with
+$\spr=T_{13}$. For $34\le n\le53$ and $58\le n\le64$ runs \texttt{vgen64} $n$ \textit{sequence} \texttt{-1 -f}
+(outputs in \texttt{extension-k13/data/wit/}) give graphs with $\spr=T_{13}$ and the degree sequences
+$5^{13e+12}6^{\,n-12-14e}19^{e}$, $e=\lfloor(n-12)/14\rfloor$, stored in \texttt{extension-k13/wit/}; this includes
+$n=40$ ($5^{38}19^2$) and $n=41$ ($5^{38}\,6\,19^2$). The generator with a larger array bound gives $5^{64}19^4$ at
+$n=68$.
+
+Let $n\ge65$ with $n\not\equiv0,1,12,13,26,27\pmod{28}$. The base of Table~\ref{tab:families} of its class is the
+first order $\ge65$ of the class, so its family contains $n$. The program \texttt{tools/cover13.py} checks this
+coverage at $T_{13}$ for $32\le n\le399$ (\texttt{data/cover13\_out.txt}).
+
+Finally let $n\equiv0,1,12,13,26,27\pmod{28}$. For $n\ge54$ the bases marked ${}^*$ in Table~\ref{tab:families} give
+$\spr=T_{13}+1$; the smaller orders of these classes, $12,26,27,28,29,40,41$, are covered above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:519}]
+For $p=0$ take the icosahedron; the stored graphs of orders $40$ and $68$ are $5^{38}19^2$ ($p=2$) and $5^{64}19^4$
+($p=4$). The cases $p=1,3$ are Remark~\ref{rem:mp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound $T_{13}(n)$ is \eqref{eq:window}, and the upper bound $T_{13}(n)+1$ is Proposition~\ref{prop:upper}.
+Part (1) is Proposition~\ref{prop:small} with the upper bound, part (2) is Proposition~\ref{prop:upper} with the
+lower bound, and parts (3) and (4) are Corollary~\ref{cor:res} together with the upper bound.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+\begin{sloppypar}
+All data and programs are in the directory \texttt{problems/001-mp-spread/extension-k13} of the repository
+\url{https://github.com/zbq610610/open-math-lean}; the general-$k$ programs are in \texttt{extension-k6} and are run
+with \texttt{KWIN=13}, and the pattern-graph, base-search and checking programs are in \texttt{extension-k9/tools}.
+\begin{itemize}
+\item \texttt{run\_small.sh} (run from \texttt{extension-k13}, with \texttt{VGEN} the compiled
+\texttt{extension-k5/vgen64.c}): \texttt{data/small\_k13\_a.txt} ($n=12$--$33$; the first run was stopped during
+$n=33$, which was then run on its own) (Table~\ref{tab:small}).
+\item Stored graphs: \texttt{data/wit/vgen\_*.txt}, converted and checked by \texttt{python3 ../tools/chk13.py}
+(run from \texttt{wit/}) into \texttt{wit/w13\_n*.json}; order $68$ with \texttt{vgen64.c} compiled with
+\texttt{\#define MAXN 120} (see \cite{K11paper}).
+\item \texttt{build\_pg\_par4.py 13} \textit{out} \texttt{4} (\texttt{data/build\_pg\_par4\_13.txt}); its output is
+installed as \texttt{extension-k6/pg13.pkl}; \texttt{scc\_k.py} gives \texttt{data/scc13.txt}.
+\item Base search with \texttt{capbuild\_np.py} from scratch directories with a link \texttt{wit} to
+\texttt{extension-k13/wit}, \texttt{KWIN=13 MODT=28} (logs and parameters \texttt{data/capbuild13\_run\_*.txt}).
+\item \texttt{KWIN=13 python3 ../extension-k6/verifybase\_k.py 2 bases/capbase13\_n*.json} ($66$ graphs, no failure,
+\texttt{data/verifybase13\_out.txt}) and with \texttt{SLACK=1} on \texttt{bases\_plus1/} ($30$ graphs,
+\texttt{data/verifybase13\_plus1\_out.txt}); \texttt{tools/window13.py} (\texttt{data/window13\_plus1.txt}).
+\item \texttt{python3 tools/cover13.py}: the coverage check (\texttt{data/cover13\_out.txt}).
+\end{itemize}
+\end{sloppypar}
 
 \section*{Statement on the use of AI}
 AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
