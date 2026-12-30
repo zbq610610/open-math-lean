@@ -1,0 +1,15 @@
+# run h: SLACK=1 KWIN=13 MODT=28 TARGET=0,1,12,13,26,27 python3 extension-k9/tools/capbuild_np.py 1 wit/w13_n*.json (2026-12-30); bases in bases_plus1/
+caps 15432
+wanted pairs 36456 36456
+bottom-compatible 900816 top-compatible 900816
+BASE n 68 n%14 12 5^55 6^10 19^1 21^2 t 1 caps from wit/w13_n51_5-38_6-11_19-2.json wit/w13_n59_5-51_6-5_19-3.json
+BASE n 69 n%14 13 5^56 6^10 19^1 21^1 22^1 t 1 caps from wit/w13_n49_5-38_6-9_19-2.json wit/w13_n59_5-51_6-5_19-3.json
+BASE n 57 n%14 1 5^49 6^4 11^1 12^1 19^2 t 1 caps from wit/w13_n45_5-38_6-5_19-2.json wit/w13_n58_5-51_6-4_19-3.json
+BASE n 85 n%14 1 5^74 6^5 10^1 12^1 19^4 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n60_5-51_6-6_19-3.json
+BASE n 82 n%14 12 5^69 6^9 19^3 24^1 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n51_5-38_6-11_19-2.json
+BASE n 83 n%14 13 5^69 6^10 19^3 24^1 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n52_5-38_6-12_19-2.json
+BASE n 84 n%14 0 5^69 6^11 19^3 24^1 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n53_5-38_6-13_19-2.json
+BASE n 54 n%14 12 5^46 6^2 8^4 19^2 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n58_5-51_6-4_19-3.json
+BASE n 55 n%14 13 5^47 6^2 8^3 9^1 19^2 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n58_5-51_6-4_19-3.json
+BASE n 56 n%14 0 5^47 6^3 8^3 9^1 19^2 t 1 caps from wit/w13_n58_5-51_6-4_19-3.json wit/w13_n58_5-51_6-4_19-3.json
+found n: [54, 55, 56, 57, 68, 69, 82, 83, 84, 85]

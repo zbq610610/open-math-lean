@@ -86,7 +86,12 @@ $\spr(G,13)=T_{13}(n)$ if and only if its degree sequence is $5^{13r+12}\,6\,19^
 \end{corollary}
 
 \begin{proof}
-As for the corresponding corollary of \cite{K12paper}, with $13$, $18$, $19$ replaced by $14$, $19$, $20$. [To be written out.]
+(1) Here $s(n)=0$, so every vertex has degree $5$ or $19$. Conversely a $\{5,19\}$-triangulation has
+$12+13p=(13n+12)/14=T_{13}(n)$ vertices of degree $5$ and $p<T_{13}(n)$ of degree $19$, and no window $[d,d+13]$
+contains both degrees. (2) Here $s(n)=1$: exactly one vertex has $c=1$, that is degree $6$ or $20$, all others have
+degree $5$ or $19$, and $n-T_{13}(n)=r$ vertices have degree at least $19$; \eqref{eq:euler} then gives the two
+sequences. Conversely each of them has $W=T_{13}(n)$; a window $[a,a+13]$ with $a\le4$ counts only vertices that
+$[5,18]$ counts too, and one with $a\ge6$ contains at most $r+1<T_{13}(n)$ vertices.
 \end{proof}
 
 \begin{remark}\label{rem:mp}
