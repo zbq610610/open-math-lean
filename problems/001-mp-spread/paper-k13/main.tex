@@ -1,0 +1,132 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\spr}{\operatorname{sp}}
+
+\title[The 13-spread of maximal planar graphs]{The 13-spread of maximal planar graphs with minimum degree five}
+\author{[Author name]}
+\date{Draft, \today}
+
+\begin{document}
+\begin{abstract}
+[Draft in progress, partial results; not yet reviewed.] For a graph $G$ let $\spr(G,13)$ be the largest number of
+vertices of $G$ whose degrees lie in a set of the form $\{d,\dots,d+13\}$, and let $\MP(n,5,13)$ be the minimum of
+$\spr(G,13)$ over all maximal planar graphs of order $n$ and minimum degree $5$. Caro, \v{S}krekovski and Zarb
+showed $\MP(n,5,13)\ge T_{13}(n):=\lceil(13n+12)/14\rceil$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. A \emph{triangulation} is a maximal planar graph of order $n\ge4$; it has $3n-6$
+edges, so
+\begin{equation}\label{eq:euler}
+\sum_v \deg v = 6n-12 .
+\end{equation}
+Write $n_d$ for the number of vertices of degree $d$. For $k\ge0$ let $\spr(G,k)$ be the largest number of vertices
+whose degrees lie in an integer interval $[d,d+k]$, and let $\MP(n,\delta,k)$ be the minimum of $\spr(G,k)$ over
+triangulations of order $n$ and minimum degree $\delta$ \cite{CLZ2019,CSZ2026planar}. For $\delta=5$ and $k\ge2$,
+Caro, \v{S}krekovski and Zarb \cite[Theorem~12(i) and the inequality displayed after it]{CSZ2026planar} proved
+$\MP(n,5,k)\ge\lceil (kn+12)/(k+1)\rceil$. Companion papers treat $k=1,\dots,12$
+\cite{K1paper,K2paper,K3paper,K4paper,K5paper,K6paper,K7paper,K8paper,K9paper,K10paper,K11paper,K12paper}. Here we
+treat $k=13$. Put
+\[
+T_{13}(n)=\Bigl\lceil\frac{13n+12}{14}\Bigr\rceil .
+\]
+A \emph{$\{5,19\}$-triangulation} is a triangulation whose degrees are all $5$ or $19$; by \eqref{eq:euler} one with
+$p$ vertices of degree $19$ has order $12+14p$ and $12+13p$ vertices of degree $5$.
+
+\section{The lower bound}\label{sec:lower}
+
+Let $G$ be a triangulation with minimum degree $5$. Put $c(d)=d-5$ for $d\le 18$ and $c(d)=d-19$ for $d\ge19$, and
+$W=n_5+\dots+n_{18}$. Since $\sum_d(d-5)n_d=n-12$ by \eqref{eq:euler} and $\sum_{d\ge19}14n_d=14(n-W)$,
+\begin{equation}\label{eq:window}
+14W-13n-12=\sum_{d\ge5}c(d)\,n_d .
+\end{equation}
+The right side is non-negative, so $\spr(G,13)\ge W\ge(13n+12)/14$.
+
+\begin{lemma}\label{lem:window}
+Let $G$ be a triangulation of order $n$ with minimum degree $5$ and $\spr(G,13)\le T_{13}(n)$. Then
+$\spr(G,13)=W=T_{13}(n)$, all degrees lie in $\{5,\dots,32\}$, exactly $n-T_{13}(n)$ vertices have degree at least
+$19$, and
+\[
+\sum_v c(\deg v)=s(n):=14T_{13}(n)-13n-12\in\{0,1,\dots,13\},\qquad s(n)\equiv n+2\pmod{14} .
+\]
+\end{lemma}
+
+\begin{proof}
+$W\le\spr(G,13)\le T_{13}(n)$ and \eqref{eq:window} give $W=\spr(G,13)=T_{13}(n)$ and
+$\sum_v c(\deg v)=s(n)\le13$, so no vertex has $c\ge14$, that is, degree at least $33$; and
+$s(n)\equiv-13n-12\equiv n+2\pmod{14}$.
+\end{proof}
+
+\begin{corollary}\label{cor:res}
+Let $n\ge12$.
+\begin{enumerate}
+\item If $n\equiv12\pmod{14}$, a triangulation of order $n$ with minimum degree $5$ has $\spr(G,13)=T_{13}(n)$ if and
+only if it is a $\{5,19\}$-triangulation.
+\item If $n\equiv13\pmod{14}$, $n=13+14r$ with $r\ge1$, a triangulation of order $n$ with minimum degree $5$ has
+$\spr(G,13)=T_{13}(n)$ if and only if its degree sequence is $5^{13r+12}\,6\,19^{r}$ or $5^{13r+13}\,19^{r-1}\,20$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+As for the corresponding corollary of \cite{K12paper}, with $13$, $18$, $19$ replaced by $14$, $19$, $20$. [To be written out.]
+\end{proof}
+
+\begin{remark}\label{rem:mp}
+A $\{5,19\}$-triangulation with $p\in\{1,3\}$ does not exist. For $p=1$ it would have exactly one vertex whose degree
+is not divisible by $5$ (\cite[Theorem~7]{Izm2015}). For $p=3$ its dual would be a trivalent spherical map whose faces
+are pentagons and three $19$-gons, and $19\equiv9\pmod{10}$ is excluded by \cite[Theorem~3]{DDS2011}. Both cases also
+follow from the condition of Mondello and Panov \cite[Theorem~A]{MP2016} on the icosahedral cone metric: the cone
+points have $\vartheta-1=14/5$, and the $\ell^1$-distance to the integer vectors with odd coordinate sum is $p/5$ for
+odd $p$ and $(p+3)/5$ for even $p\ge2$, which is less than $1$ exactly for $p\in\{1,3\}$.
+\end{remark}
+
+\subsection{Small orders}\label{sec:small}
+As in \cite{K12paper}, the program \texttt{allseq\_k.py} lists every degree sequence allowed by
+Lemma~\ref{lem:window}, and \texttt{vgen} decides each (Table~\ref{tab:small}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $T_{13}(n)$ & sequences & realisable\\
+\midrule
+12, 14--25 & 12, 14--25 & 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101 & 1, 1, 1, 2, 2, 4, 7, 9, 15, 19, 29, 44, 63\\
+26--31 & 25--30 & 1, 2, 4, 7, 12, 19 & none\\
+32, 33 & 31, 32 & 30, 45 & 3, 8\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive search over the degree sequences allowed by Lemma~\ref{lem:window} (file
+\texttt{extension-k13/data/small\_k13\_a.txt}).}
+\label{tab:small}
+\end{table}
+
+\section*{Status of this draft}
+Not finished. See \texttt{extension-k13/NOTES.md}: witnesses at $T_{13}$ for $34\le n\le53$ and $58\le n\le64$,
+none for $n=54$ ($p=3$); bases for the residues $2$--$11$ and $14$--$25$ modulo $28$; open: $n=55,56,57$ and the
+residues $0,1,12,13,26,27$ modulo $28$.
+
+\section*{Statement on the use of AI}
+AI-generated research preprint (Claude, Anthropic). Not peer reviewed. The human account owner has not yet verified the proofs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
