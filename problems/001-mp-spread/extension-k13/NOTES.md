@@ -34,3 +34,10 @@
   5^53 19^2 21 and 5^53 19 20^2 give 0.6, 0.6, 0.2 < 1, so they do not exist. At n = 84 (five such vertices)
   5^77 6^2 19^5 gives 1.4 > 1: no obstruction from this. Next: coaxial case (Eremenko's condition) for n = 56,
   longer vgen runs for 55, 56, 57, 84, 85.
+- 2026-12-30: T13+1 bases for residues 0,1,12,13,26,27 (run h, bases_plus1/, W = T+1 checked by tools/window13.py)
+  -> MP <= T13+1 for all n. n=68 pure p=4 found (vgen120). runs i, j (TARGET=12,13,26,27 at T, TMAX 1, 2): no pair.
+- Mondello-Panov filter (extension-k9/tools/mp_filter.py; include every vertex of degree != 5, also degree 10, 15,
+  20 with integer theta): excludes all sequences at n=26..29, 54, 55 -> n=55 is an exception (MP = T+1, upper bound
+  from bases_plus1 n55). Remaining sequences: n=56: 5^51 6^2 19^3, 5^52 7 19^3 (distance 1); n=57: 5^51 6^3 19^3,
+  5^52 6 7 19^3, 5^53 8 19^3; n=69: 5^65 19^3 20, 5^64 6 19^4; n=82: 5^77 19^5 (distance 1); n=83: 5^77 6 19^5.
+  (Found by the round-1 referee of paper-k13.)
