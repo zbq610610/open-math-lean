@@ -1,0 +1,22 @@
+# k=14, n=32: VGEN=/tmp/k1/vg/vgen64 ./run_small.sh 32 (2026-12-30); the 19 sequences at T14 were all decided (no realisation); stopped afterwards during the repeated first-solution pass (T14+1 = 32 = n is trivial)
+== n 32 T14 31
+31 5:26 6:5 20:1 labelled_solutions= 0
+31 5:30 10:1 20:1 labelled_solutions= 0
+31 5:29 6:1 9:1 20:1 labelled_solutions= 0
+31 5:28 6:2 8:1 20:1 labelled_solutions= 0
+31 5:27 6:3 7:1 20:1 labelled_solutions= 0
+31 5:29 7:1 8:1 20:1 labelled_solutions= 0
+31 5:28 6:1 7:2 20:1 labelled_solutions= 0
+31 5:27 6:4 21:1 labelled_solutions= 0
+31 5:30 9:1 21:1 labelled_solutions= 0
+31 5:29 6:1 8:1 21:1 labelled_solutions= 0
+31 5:28 6:2 7:1 21:1 labelled_solutions= 0
+31 5:29 7:2 21:1 labelled_solutions= 0
+31 5:28 6:3 22:1 labelled_solutions= 0
+31 5:30 8:1 22:1 labelled_solutions= 0
+31 5:29 6:1 7:1 22:1 labelled_solutions= 0
+31 5:29 6:2 23:1 labelled_solutions= 0
+31 5:30 7:1 23:1 labelled_solutions= 0
+31 5:30 6:1 24:1 labelled_solutions= 0
+31 5:31 25:1 labelled_solutions= 0
+-- none at T14; T14+1:

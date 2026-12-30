@@ -1,0 +1,1 @@
+RESULT n=32 labelled_solutions=0 nodes=17452465 (stop at first)
