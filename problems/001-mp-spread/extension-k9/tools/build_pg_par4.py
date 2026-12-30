@@ -20,30 +20,44 @@ def words():
     """words of length 2m with m letters A, first letter A, such that at most one cyclic run of A's and at most one
     cyclic run of B's has length >= 2.  A run of r letters B between two consecutive A's gives the vertex a_i
     exactly r+1 cross edges, so u(i) > 2 iff r >= 2 (and the same for d with the letters exchanged); hence these
-    are exactly the words whose patterns can pass candidate()."""
+    are exactly the words whose patterns can pass candidate().  The search prunes as soon as two completed runs of
+    the same letter, other than the first run of the word (which may merge cyclically with the last), are long."""
     n = 2 * m
-    def rec(w, na, nb):
+    def final_ok(w):
+        s = ''.join(w); i0 = 0
+        while i0 < n and s[i0] == s[0]: i0 += 1
+        if i0 == n: return False
+        t = s[i0:] + s[:i0]
+        runs = []; cur = t[0]; c = 0
+        for ch in t:
+            if ch == cur: c += 1
+            else: runs.append((cur, c)); cur = ch; c = 1
+        runs.append((cur, c))
+        return sum(1 for x, c in runs if x == 'A' and c >= 2) <= 1 and sum(1 for x, c in runs if x == 'B' and c >= 2) <= 1
+    def rec(w, na, nb, longA, longB, first_done):
+        # longA/longB: completed long runs that are not the first run of the word
         if len(w) == n:
-            # cyclic runs
-            s = ''.join(w); i0 = 0
-            while i0 < n and s[i0] == s[0]: i0 += 1
-            if i0 == n: return
-            t = s[i0:] + s[:i0]
-            runs = []; cur = t[0]; c = 0
-            for ch in t:
-                if ch == cur: c += 1
-                else: runs.append((cur, c)); cur = ch; c = 1
-            runs.append((cur, c))
-            if sum(1 for x, c in runs if x == 'A' and c >= 2) <= 1 and sum(1 for x, c in runs if x == 'B' and c >= 2) <= 1:
-                yield list(w)
+            if final_ok(w): yield list(w)
             return
         for ch in 'AB':
             if ch == 'A' and na == m: continue
             if ch == 'B' and nb == m: continue
+            la, lb, fd = longA, longB, first_done
+            if w and ch != w[-1]:
+                # the run of w[-1] ends here
+                L = 1; k2 = len(w) - 1
+                while k2 > 0 and w[k2 - 1] == w[-1]: k2 -= 1; L += 1
+                if fd:
+                    if L >= 2:
+                        if w[-1] == 'A': la += 1
+                        else: lb += 1
+                else:
+                    fd = True
+                if la > 1 or lb > 1: continue
             w.append(ch)
-            yield from rec(w, na + (ch == 'A'), nb + (ch == 'B'))
+            yield from rec(w, na + (ch == 'A'), nb + (ch == 'B'), la, lb, fd)
             w.pop()
-    yield from rec(['A'], 1, 0)
+    yield from rec(['A'], 1, 0, 0, 0, False)
 
 def readings(part):
     """patterns from words with a letter A at position 0, the word index taken mod W."""

@@ -1,0 +1,2 @@
+components 14 sizes [450, 450, 450, 450, 450, 450, 450, 450, 450, 450, 450, 450, 225, 225] components with loops 2 their sizes [225, 225] loops 30
+periods Counter({2: 5400, 1: 450})

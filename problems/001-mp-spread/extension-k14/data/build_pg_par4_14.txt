@@ -1,0 +1,9 @@
+patterns 23415 candidate classes 23401
+trim 23401 -> 5850
+trim 5850 -> 5850
+class arcs 87750 classes on cycles 5850 with a loop 30
+patterns kept 5850 edges 87750
+
+real	0m8.598s
+user	0m14.910s
+sys	0m0.159s

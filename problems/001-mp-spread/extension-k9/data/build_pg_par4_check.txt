@@ -28,3 +28,20 @@ class arcs 48334 classes on cycles 3718 with a loop 26
 patterns kept 3718 edges 48334
 real	0m45.412s
 k=12 same True True
+
+# 2026-12-30: words() now prunes during the search (two completed long runs of a letter, not counting the first run); same output:
+patterns kept 1600 edges 16000
+real	0m1.459s
+k=9 same True True
+patterns kept 2178 edges 23958
+real	0m1.631s
+k=10 same True True
+patterns kept 2880 edges 34560
+real	0m2.774s
+k=11 same True True
+patterns kept 3718 edges 48334
+real	0m3.961s
+k=12 same True True
+patterns kept 4704 edges 65856
+real	0m6.299s
+k=13 same True True
