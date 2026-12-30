@@ -1,0 +1,10 @@
+bases_plus1/capbase13_n54.json n 54 W-T 1 sp-T 1
+bases_plus1/capbase13_n55.json n 55 W-T 1 sp-T 1
+bases_plus1/capbase13_n56.json n 56 W-T 1 sp-T 1
+bases_plus1/capbase13_n57.json n 57 W-T 1 sp-T 1
+bases_plus1/capbase13_n68.json n 68 W-T 1 sp-T 1
+bases_plus1/capbase13_n69.json n 69 W-T 1 sp-T 1
+bases_plus1/capbase13_n82.json n 82 W-T 1 sp-T 1
+bases_plus1/capbase13_n83.json n 83 W-T 1 sp-T 1
+bases_plus1/capbase13_n84.json n 84 W-T 1 sp-T 1
+bases_plus1/capbase13_n85.json n 85 W-T 1 sp-T 1
