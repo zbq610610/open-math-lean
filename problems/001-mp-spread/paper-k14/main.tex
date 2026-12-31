@@ -29,7 +29,7 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,14)\ge T_{
 We show that $T_{14}(n)\le\MP(n,5,14)\le T_{14}(n)+1$ for every $n\ge12$, $n\ne13$. By the angle condition of
 Mondello and Panov for spherical cone metrics, $\MP(n,5,14)=T_{14}(n)+1$ for all $n\ge27$ with
 $n\equiv27,28,29,0,1\pmod{30}$ and all $n\ge43$ with $n\equiv13\pmod{30}$; by computer also for $n=32$. We show
-$\MP(n,5,14)=T_{14}(n)$ for all other $n$ with $12\le n\le106$, $n\ne13$, and for all $n\ge67$ in seventeen further
+$\MP(n,5,14)=T_{14}(n)$ for all other $n$ with $12\le n\le122$, $n\ne13$, and for all $n\ge67$ in seventeen further
 residue classes modulo $30$. A triangulation whose degrees are all $5$ or $20$ exists if and only if the number of vertices of degree
 $20$ is even. The proofs of the upper bounds are computer-assisted.
 \end{abstract}
@@ -64,7 +64,7 @@ $n\equiv13\pmod{30}$ and the order $32$.
 Let $n\ge12$, $n\ne13$. Then $T_{14}(n)\le\MP(n,5,14)\le T_{14}(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,14)=T_{14}(n)+1$ for $n\in E$;
-\item $\MP(n,5,14)=T_{14}(n)$ for every $n\notin E$ with $n\le106$, and for every $n\ge67$ with
+\item $\MP(n,5,14)=T_{14}(n)$ for every $n\notin E$ with $n\le122$, and for every $n\ge67$ with
 $n\equiv2,4,5,\dots,12,17,21,\dots,26\pmod{30}$.
 \end{enumerate}
 \end{theorem}
@@ -74,8 +74,8 @@ A triangulation whose degrees are all $5$ or $20$ with $p$ vertices of degree $2
 \end{theorem}
 
 \begin{question}\label{q:open}
-Is $\MP(n,5,14)=T_{14}(n)$ for $n\ge107$ with $n\equiv3,14,15,16,18,19,20\pmod{30}$? The smallest open
-orders are $108$, $109$, $110$ and $123$.
+Is $\MP(n,5,14)=T_{14}(n)$ for $n\ge123$ with $n\equiv3,14,15,16,18,19,20\pmod{30}$? The smallest open
+orders are $123$, $134$, $135$ and $136$.
 \end{question}
 
 \section{The lower bound}\label{sec:lower}
@@ -233,9 +233,9 @@ Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$
 $n\le26$ every one has $\spr(G,14)\le n=T_{14}(n)$, and for $27\le n\le32$ every one has
 $\spr(G,14)\le n\le T_{14}(n)+1$. Runs of \texttt{vgen} $n$ \textit{sequence} \texttt{-1 -f} (outputs in
 \texttt{extension-k14/data/wit/}; for $n>64$ the generator compiled with a larger array bound, see \cite{K11paper})
-give stored graphs with $\spr=T_{14}$ (\texttt{extension-k14/wit/}) for every $n\notin E$ with $33\le n\le106$, with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$; at $n=62$ the stored
+give stored graphs with $\spr=T_{14}$ (\texttt{extension-k14/wit/}) for every $n\notin E$ with $33\le n\le110$, $n\ne107$ (a base below), with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$; at $n=62$ the stored
 graph has the sequence $5^{58}\,10\,20^3$ instead (the sequence $5^{54}6^520^3$ is realisable too,
-\texttt{data/small\_k14\_n62.txt}), at $n=92$ it has $5^{86}\,10\,20^5$ and at $n=104$, $105$, $106$ it has $5^{97}\,6^{\,n-102}\,20^5\,21$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
+\texttt{data/small\_k14\_n62.txt}), at $n=92$ it has $5^{86}\,10\,20^5$ and for $n\in\{104,105,106,108,109,110\}$ it has $5^{97}\,6^{\,n-103}\,20^5\,21$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
 $57\le n\le61$. The families of the bases with $\spr=T_{14}$ (with step $30$, or $15$ where there is a loop) give
 $\spr=T_{14}$ at every $n\ge97$ in the residue classes $2$, $4$--$12$, $17$ and $21$--$26$ modulo $30$; the
 smaller orders $n\ge67$ of these classes are bases or stored graphs. The families of the bases with $\spr=T_{14}+1$ give
