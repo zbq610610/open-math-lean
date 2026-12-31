@@ -55,7 +55,7 @@ T_{14}(n)=\Bigl\lceil\frac{14n+12}{15}\Bigr\rceil .
 \]
 For $k=14$ the large degree in the extremal configurations is $20=5+15$, and a vertex of degree $20$ has the integer
 cone angle $8\pi$ in the icosahedral cone metric. This makes the angle condition of Mondello and Panov decisive for
-two residue classes modulo $15$ and a parity condition (Theorem~\ref{thm:mp}).
+six residue classes modulo $30$ (Theorem~\ref{thm:mp}).
 
 Let $E$ be the set of orders $n\ge27$ with $n\equiv27,28,29,0,1\pmod{30}$, together with the orders $n\ge43$ with
 $n\equiv13\pmod{30}$ and the order $32$.
@@ -105,7 +105,7 @@ $s(n)\equiv-14n-12\equiv n+3\pmod{15}$. Finally $15b(n)=15n-15T_{14}(n)=n-12-s(n
 
 \begin{theorem}\label{thm:mp}
 Let $n\ge12$. If $b(n)$ is odd and $s(n)\le4$, or if $b(n)$ is even and $s(n)=1$, then every triangulation of order
-$n$ with minimum degree $5$ has $\spr(G,14)\ge T_{14}(n)+1$. These are exactly the orders
+$n$ with minimum degree $5$ has $\spr(G,14)\ge T_{14}(n)+1$. For $n\ne13$ these are exactly the orders
 $n\equiv27,28,29,30,31\pmod{30}$ and $n\equiv13\pmod{30}$, $n\ge43$.
 \end{theorem}
 
@@ -204,8 +204,9 @@ Proposition~\ref{prop:upper}:
 \begin{itemize}
 \item $16$ bases with $\spr=T_{14}$ (\texttt{extension-k14/bases/}), of orders $67$, $68$, $70$, $71$, $72$,
 $82$--$86$, $97$--$101$ and $112$; through the first bands of those of orders $82$, $83$, $84$, $97$, $98$ and $112$
-there is a loop (copies of the first three and of a base of order $99$ with a loop, from an earlier run, are in
-\texttt{bases\_loop/}, checked in \texttt{data/verifybase14\_loop\_out.txt}). The base of order $72$ is a $\{5,20\}$-triangulation with $p=4$.
+there is a loop. Six further bases with $\spr=T_{14}$ and a loop through the first band, of orders $82$, $83$,
+$84$, $97$, $98$, $99$, from an earlier run, are in \texttt{bases\_loop/} (checked in
+\texttt{data/verifybase14\_loop\_out.txt}). The base of order $72$ is a $\{5,20\}$-triangulation with $p=4$.
 \item $37$ bases with $\spr=T_{14}+1$ (\texttt{extension-k14/bases\_plus1/}), all with a loop through the first band,
 of orders $55$, $56$, $64$--$71$, $73$--$87$ and $91$--$102$, which meet every residue class modulo $15$.
 \item Several runs aimed at the residues $2$--$6$, $14$--$21$ modulo $30$ at $T_{14}$ (with up to three bands) found
@@ -240,7 +241,8 @@ $\spr=T_{14}+1$. The program
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:520}]
-For odd $p$ the order is $12+15p$ with $s=0$ and $b=p$ odd, which Theorem~\ref{thm:mp} excludes. For $p=0$ take the
+A $\{5,20\}$-triangulation with $p$ vertices of degree $20$ has order $n=12+15p$ by \eqref{eq:euler}, and
+$\spr(G,14)=n-p=12+14p=T_{14}(n)$, with $s=0$ and $b=p$. For odd $p$ Theorem~\ref{thm:mp} excludes this. For $p=0$ take the
 icosahedron; the stored graph of order $42$ is $5^{40}20^2$ ($p=2$), and the base of order $72$ is $5^{68}20^4$
 ($p=4$), whose family adds two vertices of degree $20$ with every $30$ vertices.
 \end{proof}
@@ -258,7 +260,8 @@ All data and programs are in \texttt{problems/001-mp-spread/extension-k14} of th
 \begin{itemize}
 \item \texttt{mp\_filter.py 14 27 \dots 160} (\texttt{data/mp\_filter14.txt}); \texttt{run\_small.sh 32}
 (\texttt{data/small\_k14\_n32.txt}) and the partial run for $n=62$ (\texttt{data/small\_k14\_n62.txt}).
-\item Stored graphs: \texttt{data/wit/}, \texttt{data/wit\_plus1/}, converted and checked by \texttt{tools/chk14.py}.
+\item Stored graphs: \texttt{data/wit/}, \texttt{data/wit\_plus1/}, converted and checked by \texttt{tools/chk14.py};
+the \texttt{vgen} outputs for $n=32$ are in \texttt{data/small32/} and \texttt{data/small\_k14\_n32.txt}.
 \item \texttt{build\_pg\_par4.py 14} (\texttt{data/build\_pg\_par4\_14.txt}), \texttt{scc\_k.py} (\texttt{data/scc14.txt}).
 \item \texttt{capbuild\_np.py} runs (\texttt{data/capbuild14\_run\_*.txt}), \texttt{verifybase\_odd.py}
 (\texttt{data/verifybase14\_*out.txt}), \texttt{tools/window14.py}, \texttt{tools/cover14.py}.
