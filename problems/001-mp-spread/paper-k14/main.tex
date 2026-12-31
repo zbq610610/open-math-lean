@@ -29,8 +29,8 @@ and minimum degree $5$. Caro, \v{S}krekovski and Zarb showed $\MP(n,5,14)\ge T_{
 We show that $T_{14}(n)\le\MP(n,5,14)\le T_{14}(n)+1$ for every $n\ge12$, $n\ne13$. By the angle condition of
 Mondello and Panov for spherical cone metrics, $\MP(n,5,14)=T_{14}(n)+1$ for all $n\ge27$ with
 $n\equiv27,28,29,0,1\pmod{30}$ and all $n\ge43$ with $n\equiv13\pmod{30}$; by computer also for $n=32$. We show
-$\MP(n,5,14)=T_{14}(n)$ for all other $n\le102$ except possibly $n=92$, and for all $n\ge67$ in eleven further residue classes
-modulo $30$. A triangulation whose degrees are all $5$ or $20$ exists if and only if the number of vertices of degree
+$\MP(n,5,14)=T_{14}(n)$ for all other $n$ with $12\le n\le104$, $n\ne13$, and for all $n\ge67$ in sixteen further
+residue classes modulo $30$. A triangulation whose degrees are all $5$ or $20$ exists if and only if the number of vertices of degree
 $20$ is even. The proofs of the upper bounds are computer-assisted.
 \end{abstract}
 
@@ -64,8 +64,8 @@ $n\equiv13\pmod{30}$ and the order $32$.
 Let $n\ge12$, $n\ne13$. Then $T_{14}(n)\le\MP(n,5,14)\le T_{14}(n)+1$, and
 \begin{enumerate}
 \item $\MP(n,5,14)=T_{14}(n)+1$ for $n\in E$;
-\item $\MP(n,5,14)=T_{14}(n)$ for every $n\notin E$ with $n\le102$, $n\ne92$, and for every $n\ge67$ with
-$n\equiv7,8,9,10,11,12,22,23,24,25,26\pmod{30}$.
+\item $\MP(n,5,14)=T_{14}(n)$ for every $n\notin E$ with $n\le104$, and for every $n\ge67$ with
+$n\equiv2,4,5,\dots,12,17,22,\dots,26\pmod{30}$.
 \end{enumerate}
 \end{theorem}
 
@@ -74,8 +74,8 @@ A triangulation whose degrees are all $5$ or $20$ with $p$ vertices of degree $2
 \end{theorem}
 
 \begin{question}\label{q:open}
-Is $\MP(n,5,14)=T_{14}(n)$ for $n=92$ and for $n\ge104$ with $n\equiv2,\dots,6,14,\dots,21\pmod{30}$? The
-smallest open orders are $92$, $104$, $105$ and $106$.
+Is $\MP(n,5,14)=T_{14}(n)$ for $n\ge105$ with $n\equiv3,14,15,16,18,19,20,21\pmod{30}$? The smallest open
+orders are $105$, $106$, $108$ and $109$.
 \end{question}
 
 \section{The lower bound}\label{sec:lower}
@@ -206,19 +206,20 @@ bands whose patterns form a walk in $\Gamma$ on cycles; the \emph{first band} is
 \texttt{extension-k14/data/capbuild14\_run\_*.txt}). The sources are the stored graphs of
 Proposition~\ref{prop:upper}:
 \begin{itemize}
-\item $16$ bases with $\spr=T_{14}$ (\texttt{extension-k14/bases/}), of orders $67$, $68$, $70$, $71$, $72$,
-$82$--$86$, $97$--$101$ and $112$; through the first bands of those of orders $82$, $83$, $84$, $97$, $98$ and $112$
+\item $21$ bases with $\spr=T_{14}$ (\texttt{extension-k14/bases/}), of orders $67$, $68$, $70$, $71$, $72$,
+$82$--$86$, $92$, $94$, $95$, $96$, $97$--$101$, $107$ and $112$ (those of orders $92$, $94$--$96$ and $107$ use two
+bands, run n, and a cap of the stored graph of order $62$); through the first bands of those of orders $82$, $83$, $84$, $97$, $98$ and $112$
 there is a loop. Six further bases with $\spr=T_{14}$ and a loop through the first band, of orders $82$, $83$,
 $84$, $97$, $98$, $99$, from an earlier run, are in \texttt{bases\_loop/} (checked in
 \texttt{data/verifybase14\_loop\_out.txt}). The base of order $72$ is a $\{5,20\}$-triangulation with $p=4$.
 \item $37$ bases with $\spr=T_{14}+1$ (\texttt{extension-k14/bases\_plus1/}), all with a loop through the first band,
 of orders $55$, $56$, $64$--$71$, $73$--$87$ and $91$--$102$, which meet every residue class modulo $15$.
-\item Several runs aimed at the residues $2$--$6$, $14$--$21$ modulo $30$ at $T_{14}$ (with up to three bands) found
-no pair of caps whose sizes and degree excesses give an admissible order; this concerns only this construction.
+\item Runs aimed at the remaining residues $3$, $14$--$16$, $18$--$21$ modulo $30$ at $T_{14}$ (run m with one band,
+runs n and o with up to three bands) found no base there; this concerns only this construction.
 \end{itemize}
 The program \texttt{extension-k9/tools/verifybase\_odd.py} rebuilds each family with closed walks of length $2$ and,
 where there is one, of length $1$, and checks the results with an independent sphere test, the minimum degree and
-the spread (\texttt{data/verifybase14\_out.txt}: $66$ graphs, \texttt{data/verifybase14\_plus1\_out.txt}: $152$
+the spread (\texttt{data/verifybase14\_out.txt}: $81$ graphs, \texttt{data/verifybase14\_plus1\_out.txt}: $148$
 graphs, no failure).
 
 \begin{proposition}[computer-assisted]\label{prop:upper}
@@ -232,13 +233,12 @@ Triangulations of order $n$ with minimum degree $5$ exist for $n\ge12$, $n\ne13$
 $n\le26$ every one has $\spr(G,14)\le n=T_{14}(n)$, and for $27\le n\le32$ every one has
 $\spr(G,14)\le n\le T_{14}(n)+1$. Runs of \texttt{vgen} $n$ \textit{sequence} \texttt{-1 -f} (outputs in
 \texttt{extension-k14/data/wit/}; for $n>64$ the generator compiled with a larger array bound, see \cite{K11paper})
-give stored graphs with $\spr=T_{14}$ (\texttt{extension-k14/wit/}) for every $n\notin E$ with $33\le n\le102$,
-$n\ne92$, with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$; at $n=62$ the stored
+give stored graphs with $\spr=T_{14}$ (\texttt{extension-k14/wit/}) for every $n\notin E$ with $33\le n\le104$, with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$; at $n=62$ the stored
 graph has the sequence $5^{58}\,10\,20^3$ instead (the sequence $5^{54}6^520^3$ is realisable too,
-\texttt{data/small\_k14\_n62.txt}), and at $n=92$ it has $5^{86}\,10\,20^5$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
+\texttt{data/small\_k14\_n62.txt}), at $n=92$ it has $5^{86}\,10\,20^5$ and at $n=104$ it has $5^{97}\,6\,20^5\,21$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
 $57\le n\le61$. The families of the bases with $\spr=T_{14}$ (with step $30$, or $15$ where there is a loop) give
-$\spr=T_{14}$ at every $n\ge97$ in the residue classes $7$--$12$ and $22$--$26$ modulo $30$; the orders $67$--$86$
-of these classes are bases or stored graphs. The families of the bases with $\spr=T_{14}+1$ give
+$\spr=T_{14}$ at every $n\ge97$ in the residue classes $2$, $4$--$12$, $17$ and $22$--$26$ modulo $30$; the
+smaller orders $n\ge67$ of these classes are bases or stored graphs. The families of the bases with $\spr=T_{14}+1$ give
 $\spr\le T_{14}+1$ at every $n\ge73$. Every order $n\le72$ other than $43$ and $57$--$61$ is trivial ($n\le32$)
 or has a stored graph with $\spr=T_{14}$, and $43$, $57$--$61$ have stored graphs with $\spr=T_{14}+1$. The program
 \texttt{tools/cover14.py} checks this case analysis for $12\le n\le399$ (\texttt{data/cover14\_out.txt}).
