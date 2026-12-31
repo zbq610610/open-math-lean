@@ -22,3 +22,10 @@
   bases/ (run b, 85, 86 period 2; 15 graphs OK). runs e, f (TMAX 2): nothing new. Base search finds only residues
   7-11 mod 15 (s = 10..14): caps from the witnesses have large excess. Next: caps with small excess (from the
   s <= 4 witnesses 42, 44-46, 72, 74, 75), or T+1 bases.
+- 2026-12-31: n = 62 realised at T14 (5^58 10 20^3; several sequences realisable, data/small_k14_n62.txt), so the
+  equality class n = 2 (mod 30) is not always an exception (n = 32 is). run j (SLACK=1, LOOPCOMP, TMAX 1):
+  35 bases at T14+1 (bases_plus1/), all with a LOOP through the first band (verifybase_odd 140 graphs OK), orders
+  55, 56, 64-71, 73-86, 91-101: every residue mod 15 except 12. T14+1 witnesses for n = 43, 57-61 (wit_plus1/).
+  tools/cover14.py (data/cover14_out.txt): sp <= T+1 known for all n except n = 12 (mod 15), n >= 87. At T: only
+  stored graphs n <= 75 and the families of residues 7-11 mod 15; many orders open at T. Next: T bases for the
+  other residues (cap gluing gives only s = 10..14 so far), T+1 base for residue 12 (run k started).

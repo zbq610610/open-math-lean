@@ -1,0 +1,41 @@
+# run j: SLACK=1 LOOPCOMP=1 KWIN=14 MODT=15 capbuild_np.py 1 wit (n=33-75), 2026-12-31; bases in bases_plus1/
+caps 18512
+LOOPCOMP patterns 450
+wanted pairs 14850 14850
+bottom-compatible 1300500 top-compatible 1300500
+BASE n 55 n%15 10 5^36 6^16 10^1 12^1 20^1 t 1 caps from wit/w14_n47_5-40_6-5_20-2.json wit/w14_n51_5-40_6-9_20-2.json
+BASE n 64 n%15 4 5^50 6^10 10^1 12^1 20^2 t 1 caps from wit/w14_n47_5-40_6-5_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 65 n%15 5 5^50 6^11 10^1 12^1 20^2 t 1 caps from wit/w14_n47_5-40_6-5_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 56 n%15 11 5^38 6^15 11^1 13^1 20^1 t 1 caps from wit/w14_n46_5-40_6-4_20-2.json wit/w14_n51_5-40_6-9_20-2.json
+BASE n 66 n%15 6 5^52 6^10 11^1 13^1 20^2 t 1 caps from wit/w14_n46_5-40_6-4_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 67 n%15 7 5^55 6^8 13^1 14^1 20^2 t 1 caps from wit/w14_n44_5-40_6-2_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 68 n%15 8 5^56 6^8 13^1 15^1 20^2 t 1 caps from wit/w14_n42_5-40_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 69 n%15 9 5^57 6^7 7^1 13^1 15^1 20^2 t 1 caps from wit/w14_n44_5-40_6-2_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 70 n%15 10 5^56 6^10 13^1 15^1 20^2 t 1 caps from wit/w14_n44_5-40_6-2_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 71 n%15 11 5^56 6^11 13^1 15^1 20^2 t 1 caps from wit/w14_n45_5-40_6-3_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 73 n%15 13 5^54 6^16 20^3 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 74 n%15 14 5^54 6^17 20^3 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 82 n%15 7 5^65 6^12 11^1 12^1 20^3 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n72_5-68_20-4.json
+BASE n 84 n%15 9 5^65 6^15 10^1 20^2 27^1 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n63_5-54_6-6_20-3.json
+BASE n 85 n%15 10 5^65 6^16 10^1 20^2 27^1 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n64_5-54_6-7_20-3.json
+BASE n 86 n%15 11 5^65 6^17 10^1 20^2 27^1 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n65_5-54_6-8_20-3.json
+BASE n 75 n%15 0 5^54 6^18 20^3 t 1 caps from wit/w14_n53_5-40_6-11_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 76 n%15 1 5^54 6^19 20^3 t 1 caps from wit/w14_n53_5-40_6-11_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 77 n%15 2 5^64 6^8 10^1 12^1 20^3 t 1 caps from wit/w14_n46_5-40_6-4_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 78 n%15 3 5^65 6^8 11^1 12^1 20^3 t 1 caps from wit/w14_n46_5-40_6-4_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 79 n%15 4 5^65 6^9 11^1 12^1 20^3 t 1 caps from wit/w14_n47_5-40_6-5_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 80 n%15 5 5^66 6^9 12^2 20^3 t 1 caps from wit/w14_n47_5-40_6-5_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 81 n%15 6 5^65 6^11 11^1 12^1 20^3 t 1 caps from wit/w14_n49_5-40_6-7_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 83 n%15 8 5^67 6^11 12^1 13^1 20^3 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n51_5-40_6-9_20-2.json
+BASE n 91 n%15 1 5^79 6^6 11^1 12^1 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n72_5-68_20-4.json
+BASE n 93 n%15 3 5^79 6^9 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n63_5-54_6-6_20-3.json
+BASE n 94 n%15 4 5^79 6^10 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n64_5-54_6-7_20-3.json
+BASE n 95 n%15 5 5^79 6^11 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n65_5-54_6-8_20-3.json
+BASE n 96 n%15 6 5^79 6^12 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n66_5-54_6-9_20-3.json
+BASE n 97 n%15 7 5^79 6^13 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n67_5-54_6-10_20-3.json
+BASE n 98 n%15 8 5^79 6^14 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n68_5-54_6-11_20-3.json
+BASE n 99 n%15 9 5^79 6^15 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n69_5-54_6-12_20-3.json
+BASE n 100 n%15 10 5^79 6^16 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n70_5-54_6-13_20-3.json
+BASE n 101 n%15 11 5^79 6^17 10^1 20^3 27^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n71_5-54_6-14_20-3.json
+BASE n 92 n%15 2 5^79 6^7 11^1 12^1 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n72_5-68_20-4.json
+found n: [55, 56, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]

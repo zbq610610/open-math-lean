@@ -1,0 +1,11 @@
+# run i: SLACK=1 KWIN=14 MODT=15 capbuild_np.py 1 wit (all components): ran out of memory (ulimit 7 GB)
+caps 18512
+wanted pairs 138150 138150
+Traceback (most recent call last):
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k9/tools/capbuild_np.py", line 121, in <module>
+    scan(keep)
+    ~~~~^^^^^^
+  File "/home/user/open-math-lean/problems/001-mp-spread/extension-k9/tools/capbuild_np.py", line 87, in scan
+    R = 2 + xa[None, :] + U
+        ~~~~~~~~~~~~~~~~^~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 686. KiB for an array with shape (5850, 15) and data type int64

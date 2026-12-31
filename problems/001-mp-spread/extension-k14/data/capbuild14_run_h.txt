@@ -1,0 +1,5 @@
+# run h: KWIN=14 MODT=15 capbuild_np.py 2 on the witnesses n=33-35, 42, 44-48, 72, 74, 75 only: no admissible pair
+caps 2332
+wanted pairs 0 0
+bottom-compatible 0 top-compatible 0
+found n: []
