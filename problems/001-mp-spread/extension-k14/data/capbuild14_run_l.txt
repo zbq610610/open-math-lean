@@ -1,0 +1,21 @@
+# run l: KWIN=14 MODT=30 capbuild_np.py 1 wit (n=33-75 incl. 62; all components), 2026-12-31; new orders copied to bases/
+caps 20108
+wanted pairs 17550 17550
+bottom-compatible 87300 top-compatible 87300
+BASE n 67 n%15 7 5^56 6^8 20^2 22^1 t 1 caps from wit/w14_n53_5-40_6-11_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 68 n%15 8 5^57 6^8 20^2 23^1 t 1 caps from wit/w14_n51_5-40_6-9_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 70 n%15 10 5^57 6^10 20^2 23^1 t 1 caps from wit/w14_n53_5-40_6-11_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 71 n%15 11 5^57 6^11 20^2 23^1 t 1 caps from wit/w14_n54_5-40_6-12_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 72 n%15 12 5^68 20^4 t 1 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 82 n%15 7 5^77 10^1 20^3 25^1 t 1 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 86 n%15 11 5^76 6^4 7^1 10^1 20^3 23^1 t 1 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 83 n%15 8 5^68 6^11 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 97 n%15 7 5^85 6^7 20^4 23^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 84 n%15 9 5^68 6^12 20^4 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n56_5-40_6-14_20-2.json
+BASE n 98 n%15 8 5^85 6^8 20^4 23^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 112 n%15 7 5^102 6^4 20^4 23^2 t 1 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 99 n%15 9 5^84 6^10 20^4 22^1 t 1 caps from wit/w14_n55_5-40_6-13_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 100 n%15 10 5^84 6^11 20^4 22^1 t 1 caps from wit/w14_n56_5-40_6-14_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 101 n%15 11 5^87 6^8 10^1 20^4 21^1 t 1 caps from wit/w14_n52_5-40_6-10_20-2.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 85 n%15 10 5^73 6^6 7^1 10^1 20^4 t 1 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n55_5-40_6-13_20-2.json
+found n: [67, 68, 70, 71, 72, 82, 83, 84, 85, 86, 97, 98, 99, 100, 101, 112]

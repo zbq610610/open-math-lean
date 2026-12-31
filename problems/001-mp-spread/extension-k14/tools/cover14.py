@@ -22,3 +22,7 @@ none = [n for n in range(12, 400) if n != 13 and n not in best]
 open_ = [n for n in range(12, 400) if best.get(n) == 1 and not excl(n)]
 print('no bound <= T+1:', none)
 print('T+1 known, T not excluded:', open_)
+from collections import defaultdict
+by = defaultdict(list)
+for n in open_: by[n % 30].append(n)
+for r in sorted(by): print('  residue', r, 'mod 30:', by[r][:5], '...' if len(by[r]) > 5 else '')

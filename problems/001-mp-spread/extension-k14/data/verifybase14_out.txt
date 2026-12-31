@@ -1,7 +1,18 @@
-# bases/ = the 5 bases of run b; KWIN=14 python3 ../extension-k6/verifybase_k.py 2 bases/*.json
-bases/capbase14_n82.json n0 82 cycle length 1 checked j<=2
-bases/capbase14_n83.json n0 83 cycle length 1 checked j<=2
-bases/capbase14_n84.json n0 84 cycle length 1 checked j<=2
-bases/capbase14_n85.json n0 85 cycle length 2 checked j<=2
-bases/capbase14_n86.json n0 86 cycle length 2 checked j<=2
-checked 15 bad 0
+# bases/ (runs b, l): KWIN=14 python3 ../extension-k9/tools/verifybase_odd.py 2 bases/*.json
+capbase14_n100.json n0 100 even 2 odd None orders [100, 130, 160]
+capbase14_n101.json n0 101 even 2 odd None orders [101, 131, 161]
+capbase14_n112.json n0 112 even 2 odd 1 orders [112, 127, 142, 157, 172, 187]
+capbase14_n67.json n0 67 even 2 odd None orders [67, 97, 127]
+capbase14_n68.json n0 68 even 2 odd None orders [68, 98, 128]
+capbase14_n70.json n0 70 even 2 odd None orders [70, 100, 130]
+capbase14_n71.json n0 71 even 2 odd None orders [71, 101, 131]
+capbase14_n72.json n0 72 even 2 odd None orders [72, 102, 132]
+capbase14_n82.json n0 82 even 2 odd 1 orders [82, 97, 112, 127, 142, 157]
+capbase14_n83.json n0 83 even 2 odd 1 orders [83, 98, 113, 128, 143, 158]
+capbase14_n84.json n0 84 even 2 odd 1 orders [84, 99, 114, 129, 144, 159]
+capbase14_n85.json n0 85 even 2 odd None orders [85, 115, 145]
+capbase14_n86.json n0 86 even 2 odd None orders [86, 116, 146]
+capbase14_n97.json n0 97 even 2 odd 1 orders [97, 112, 127, 142, 157, 172]
+capbase14_n98.json n0 98 even 2 odd 1 orders [98, 113, 128, 143, 158, 173]
+capbase14_n99.json n0 99 even 2 odd None orders [99, 129, 159]
+checked 66 bad 0
