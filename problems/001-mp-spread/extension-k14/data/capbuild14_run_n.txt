@@ -1,0 +1,10 @@
+# run n: KWIN=14 MODT=30 TARGET=2-6,14-21 capbuild_np.py 3 wit (n=33-102), 2026-12-31; bases 92, 94, 95, 96, 107 copied to bases/
+caps 24126
+wanted pairs 4500 4500
+bottom-compatible 10800 top-compatible 10800
+BASE n 92 n%15 2 5^86 10^1 20^5 t 2 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 95 n%15 5 5^83 6^6 7^1 20^5 t 2 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n55_5-40_6-13_20-2.json
+BASE n 96 n%15 6 5^85 6^5 9^1 20^5 t 2 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n52_5-40_6-10_20-2.json
+BASE n 107 n%15 2 5^96 6^5 20^6 t 2 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n62_5-58_10-1_20-3.json
+BASE n 94 n%15 4 5^83 6^5 7^1 20^5 t 2 caps from wit/w14_n62_5-58_10-1_20-3.json wit/w14_n51_5-40_6-9_20-2.json
+found n: [92, 94, 95, 96, 107]

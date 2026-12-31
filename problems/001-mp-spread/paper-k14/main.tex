@@ -106,7 +106,7 @@ $s(n)\equiv-14n-12\equiv n+3\pmod{15}$. Finally $15b(n)=15n-15T_{14}(n)=n-12-s(n
 \begin{theorem}\label{thm:mp}
 Let $n\ge12$. If $b(n)$ is odd and $s(n)\le4$, or if $b(n)$ is even and $s(n)=1$, then every triangulation of order
 $n$ with minimum degree $5$ has $\spr(G,14)\ge T_{14}(n)+1$. For $n\ne13$ these are exactly the orders
-$n\equiv27,28,29,30,31\pmod{30}$ and $n\equiv13\pmod{30}$, $n\ge43$.
+$n\ge27$ with $n\equiv27,28,29,0,1\pmod{30}$ and $n\ge43$ with $n\equiv13\pmod{30}$.
 \end{theorem}
 
 \begin{proof}
@@ -137,8 +137,9 @@ at which every allowed sequence has distance less than $1$ (\texttt{extension-k1
 
 \subsection{Small orders}
 For $n\le26$ every triangulation has $\spr(G,14)\le n=T_{14}(n)$. For $27\le n\le31$, Theorem~\ref{thm:mp} applies.
-For $n=32$ ($s=5$, $b=1$; the distance of every allowed sequence is exactly $1$), a complete search with \texttt{vgen}
-over the $19$ allowed sequences finds no triangulation (\texttt{extension-k14/data/small\_k14\_n32.txt}), so
+For $n=32$ ($s=5$, $b=1$; the distance of every allowed sequence is exactly $1$), a complete search over the $19$ allowed sequences with the generator \texttt{vgen} of \cite{K2paper,K3paper}
+(\texttt{extension-k5/vgen64.c}, run through \texttt{extension-k6/vgen\_first.sh}), which generates all
+triangulations with minimum degree $5$ and a prescribed degree sequence, finds no triangulation (\texttt{extension-k14/data/small\_k14\_n32.txt}), so
 $\MP(32,5,14)=T_{14}(32)+1=32$.
 
 \section{The upper bound}\label{sec:upper}
@@ -198,8 +199,11 @@ $\spr(G,14)=T_{14}(n)$ or $T_{14}(n)+1$. If $\spr(G,14)=T_{14}(n)$, then $W\le\s
 (\texttt{extension-k14/tools/window14.py}, \texttt{data/window14\_plus1.txt}). By Lemma~\ref{lem:insert}, a base of
 order $n_0$ through whose first band $\Gamma$ has a closed walk of length $2$ gives the orders $n_0+30j$, and one
 through whose first band $\Gamma$ has a loop gives every order $n_0+15t$, $t\ge0$, with the same difference
-$\spr-T_{14}$. We found bases with \texttt{capbuild\_np.py} as in \cite{K12paper,K13paper} (\texttt{KWIN=14}; logs and
-parameters in \texttt{extension-k14/data/capbuild14\_run\_*.txt}), from the stored graphs of
+$\spr-T_{14}$. We found bases as in \cite{K6paper,K12paper,K13paper}: \emph{caps}, the two sides of a chordless
+separating $15$-cycle, are cut out of known triangulations and glued to the ends of a tube of at most \texttt{TMAX}
+bands whose patterns form a walk in $\Gamma$ on cycles; the \emph{first band} is the band next to the first cap
+(\texttt{capbuild\_np.py}, \texttt{KWIN=14}; logs and parameters, with \texttt{TMAX} the first argument, in
+\texttt{extension-k14/data/capbuild14\_run\_*.txt}). The sources are the stored graphs of
 Proposition~\ref{prop:upper}:
 \begin{itemize}
 \item $16$ bases with $\spr=T_{14}$ (\texttt{extension-k14/bases/}), of orders $67$, $68$, $70$, $71$, $72$,
@@ -229,14 +233,14 @@ $n\le26$ every one has $\spr(G,14)\le n=T_{14}(n)$, and for $27\le n\le32$ every
 $\spr(G,14)\le n\le T_{14}(n)+1$. Runs of \texttt{vgen} $n$ \textit{sequence} \texttt{-1 -f} (outputs in
 \texttt{extension-k14/data/wit/}; for $n>64$ the generator compiled with a larger array bound, see \cite{K11paper})
 give stored graphs with $\spr=T_{14}$ (\texttt{extension-k14/wit/}) for every $n\notin E$ with $33\le n\le102$,
-$n\ne92$, with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$, except
-$5^{58}\,10\,20^3$ at $n=62$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
+$n\ne92$, with the degree sequences $5^{14e+12}6^{\,n-12-15e}20^e$, $e=\lfloor(n-12)/15\rfloor$; at $n=62$ the stored
+graph has the sequence $5^{58}\,10\,20^3$ instead (the sequence $5^{54}6^520^3$ is realisable too,
+\texttt{data/small\_k14\_n62.txt}), and at $n=92$ it has $5^{86}\,10\,20^5$; and graphs with $\spr=T_{14}+1$ (\texttt{extension-k14/wit\_plus1/}) for $n=43$ and
 $57\le n\le61$. The families of the bases with $\spr=T_{14}$ (with step $30$, or $15$ where there is a loop) give
 $\spr=T_{14}$ at every $n\ge97$ in the residue classes $7$--$12$ and $22$--$26$ modulo $30$; the orders $67$--$86$
 of these classes are bases or stored graphs. The families of the bases with $\spr=T_{14}+1$ give
-$\spr\le T_{14}+1$ at every $n\ge87$, and at $n=73$. Every order $n\le86$ other than $43$, $57$--$61$ and $73$ is
-trivial ($n\le32$) or has a stored graph with $\spr=T_{14}$, and $43$, $57$--$61$ have stored graphs with
-$\spr=T_{14}+1$. The program
+$\spr\le T_{14}+1$ at every $n\ge73$. Every order $n\le72$ other than $43$ and $57$--$61$ is trivial ($n\le32$)
+or has a stored graph with $\spr=T_{14}$, and $43$, $57$--$61$ have stored graphs with $\spr=T_{14}+1$. The program
 \texttt{tools/cover14.py} checks this case analysis for $12\le n\le399$ (\texttt{data/cover14\_out.txt}).
 \end{proof}
 
@@ -248,7 +252,7 @@ icosahedron; the stored graph of order $42$ is $5^{40}20^2$ ($p=2$), and the bas
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The bounds are \eqref{eq:window} and Proposition~\ref{prop:upper}. Part (1) is Theorem~\ref{thm:mp} and, for
+The bounds are \eqref{eq:window} and Proposition~\ref{prop:upper}. Part (1) is the upper bound together with Theorem~\ref{thm:mp} and, for
 $n=32$, the search of Section~\ref{sec:lower}; part (2) is Proposition~\ref{prop:upper}.
 \end{proof}
 

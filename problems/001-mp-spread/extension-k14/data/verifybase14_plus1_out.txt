@@ -1,6 +1,7 @@
-# SLACK=1 KWIN=14 python3 ../extension-k9/tools/verifybase_odd.py 1 bases_plus1/*.json (run in the scratch directory, there bases/)
+# bases_plus1/ (runs j, k): SLACK=1 KWIN=14 python3 ../extension-k9/tools/verifybase_odd.py 1 bases_plus1/*.json
 capbase14_n100.json n0 100 even 2 odd 1 orders [100, 115, 130, 145]
 capbase14_n101.json n0 101 even 2 odd 1 orders [101, 116, 131, 146]
+capbase14_n102.json n0 102 even 2 odd 1 orders [102, 117, 132, 147]
 capbase14_n55.json n0 55 even 2 odd 1 orders [55, 70, 85, 100]
 capbase14_n56.json n0 56 even 2 odd 1 orders [56, 71, 86, 101]
 capbase14_n64.json n0 64 even 2 odd 1 orders [64, 79, 94, 109]
@@ -25,6 +26,7 @@ capbase14_n83.json n0 83 even 2 odd 1 orders [83, 98, 113, 128]
 capbase14_n84.json n0 84 even 2 odd 1 orders [84, 99, 114, 129]
 capbase14_n85.json n0 85 even 2 odd 1 orders [85, 100, 115, 130]
 capbase14_n86.json n0 86 even 2 odd 1 orders [86, 101, 116, 131]
+capbase14_n87.json n0 87 even 2 odd 1 orders [87, 102, 117, 132]
 capbase14_n91.json n0 91 even 2 odd 1 orders [91, 106, 121, 136]
 capbase14_n92.json n0 92 even 2 odd 1 orders [92, 107, 122, 137]
 capbase14_n93.json n0 93 even 2 odd 1 orders [93, 108, 123, 138]
@@ -34,11 +36,4 @@ capbase14_n96.json n0 96 even 2 odd 1 orders [96, 111, 126, 141]
 capbase14_n97.json n0 97 even 2 odd 1 orders [97, 112, 127, 142]
 capbase14_n98.json n0 98 even 2 odd 1 orders [98, 113, 128, 143]
 capbase14_n99.json n0 99 even 2 odd 1 orders [99, 114, 129, 144]
-checked 140 bad 0
-
-# run k bases: SLACK=1 KWIN=14 verifybase_odd.py 1 (87, 102 stored)
-capbase14_n102.json n0 102 even 2 odd 1 orders [102, 117, 132, 147]
-capbase14_n117.json n0 117 even 2 odd None orders [117, 147]
-capbase14_n72.json n0 72 even 2 odd None orders [72, 102]
-capbase14_n87.json n0 87 even 2 odd 1 orders [87, 102, 117, 132]
-checked 12 bad 0
+checked 148 bad 0
