@@ -1,8 +1,10 @@
-# bases/ (runs b, l, n): KWIN=14 python3 ../extension-k9/tools/verifybase_odd.py 2 bases/*.json
+# bases/ (runs b, l, n, o): KWIN=14 python3 ../extension-k9/tools/verifybase_odd.py 2 bases/*.json
 capbase14_n100.json n0 100 even 2 odd None orders [100, 130, 160]
 capbase14_n101.json n0 101 even 2 odd None orders [101, 131, 161]
 capbase14_n107.json n0 107 even 2 odd None orders [107, 137, 167]
+capbase14_n111.json n0 111 even 2 odd None orders [111, 141, 171]
 capbase14_n112.json n0 112 even 2 odd 1 orders [112, 127, 142, 157, 172, 187]
+capbase14_n141.json n0 141 even 2 odd None orders [141, 171, 201]
 capbase14_n67.json n0 67 even 2 odd None orders [67, 97, 127]
 capbase14_n68.json n0 68 even 2 odd None orders [68, 98, 128]
 capbase14_n70.json n0 70 even 2 odd None orders [70, 100, 130]
@@ -20,4 +22,4 @@ capbase14_n96.json n0 96 even 2 odd None orders [96, 126, 156]
 capbase14_n97.json n0 97 even 2 odd 1 orders [97, 112, 127, 142, 157, 172]
 capbase14_n98.json n0 98 even 2 odd 1 orders [98, 113, 128, 143, 158, 173]
 capbase14_n99.json n0 99 even 2 odd None orders [99, 129, 159]
-checked 81 bad 0
+checked 87 bad 0
