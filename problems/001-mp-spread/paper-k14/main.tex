@@ -75,7 +75,7 @@ A triangulation whose degrees are all $5$ or $20$ with $p$ vertices of degree $2
 
 \begin{question}\label{q:open}
 Is $\MP(n,5,14)=T_{14}(n)$ for $n\ge105$ with $n\equiv3,14,15,16,18,19,20,21\pmod{30}$? The smallest open
-orders are $105$, $106$, $108$ and $109$.
+orders are $105$, $106$ and $108$--$111$.
 \end{question}
 
 \section{The lower bound}\label{sec:lower}
@@ -207,7 +207,7 @@ bands whose patterns form a walk in $\Gamma$ on cycles; the \emph{first band} is
 Proposition~\ref{prop:upper}:
 \begin{itemize}
 \item $21$ bases with $\spr=T_{14}$ (\texttt{extension-k14/bases/}), of orders $67$, $68$, $70$, $71$, $72$,
-$82$--$86$, $92$, $94$, $95$, $96$, $97$--$101$, $107$ and $112$ (those of orders $92$, $94$--$96$ and $107$ use two
+$82$--$86$, $92$, $94$--$101$, $107$ and $112$ (those of orders $92$, $94$--$96$ and $107$ use two
 bands, run n, and a cap of the stored graph of order $62$); through the first bands of those of orders $82$, $83$, $84$, $97$, $98$ and $112$
 there is a loop. Six further bases with $\spr=T_{14}$ and a loop through the first band, of orders $82$, $83$,
 $84$, $97$, $98$, $99$, from an earlier run, are in \texttt{bases\_loop/} (checked in
@@ -239,8 +239,8 @@ graph has the sequence $5^{58}\,10\,20^3$ instead (the sequence $5^{54}6^520^3$ 
 $57\le n\le61$. The families of the bases with $\spr=T_{14}$ (with step $30$, or $15$ where there is a loop) give
 $\spr=T_{14}$ at every $n\ge97$ in the residue classes $2$, $4$--$12$, $17$ and $22$--$26$ modulo $30$; the
 smaller orders $n\ge67$ of these classes are bases or stored graphs. The families of the bases with $\spr=T_{14}+1$ give
-$\spr\le T_{14}+1$ at every $n\ge73$. Every order $n\le72$ other than $43$ and $57$--$61$ is trivial ($n\le32$)
-or has a stored graph with $\spr=T_{14}$, and $43$, $57$--$61$ have stored graphs with $\spr=T_{14}+1$. The program
+$\spr\le T_{14}+1$ at every $n\ge73$. Every order $n\le72$ other than $43$ and $57$--$61$ is trivial ($\spr\le T_{14}$ for $n\le26$,
+$\spr\le T_{14}+1$ for $27\le n\le32$) or has a stored graph with $\spr=T_{14}$, and $43$, $57$--$61$ have stored graphs with $\spr=T_{14}+1$. The program
 \texttt{tools/cover14.py} checks this case analysis for $12\le n\le399$ (\texttt{data/cover14\_out.txt}).
 \end{proof}
 
@@ -264,7 +264,8 @@ All data and programs are in \texttt{problems/001-mp-spread/extension-k14} of th
 \begin{itemize}
 \item \texttt{mp\_filter.py 14 27 \dots 160} (\texttt{data/mp\_filter14.txt}); \texttt{run\_small.sh 32}
 (\texttt{data/small\_k14\_n32.txt}) and the partial run for $n=62$ (\texttt{data/small\_k14\_n62.txt}).
-\item Stored graphs: \texttt{data/wit/}, \texttt{data/wit\_plus1/}, converted and checked by \texttt{tools/chk14.py};
+\item Stored graphs: \texttt{data/wit/}, \texttt{data/wit\_plus1/}, converted and checked by \texttt{tools/chk14.py}
+(\texttt{data/chk14\_out.txt});
 the \texttt{vgen} outputs for $n=32$ are in \texttt{data/small32/} and \texttt{data/small\_k14\_n32.txt}.
 \item \texttt{build\_pg\_par4.py 14} (\texttt{data/build\_pg\_par4\_14.txt}), \texttt{scc\_k.py} (\texttt{data/scc14.txt}).
 \item \texttt{capbuild\_np.py} runs (\texttt{data/capbuild14\_run\_*.txt}), \texttt{verifybase\_odd.py}

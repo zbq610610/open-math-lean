@@ -34,3 +34,11 @@
   data/window14_plus1.txt). cover14.py: every n >= 12, n != 13, has sp <= T14+1 -> T14 <= MP <= T14+1 for all n.
   Open at T: everything not covered by the stored graphs (n <= 75) and the T-families of residues 7-11 mod 15,
   except the exception classes of Theorem mp (paper-k14) and n = 32.
+
+## 2026-12-31 (second window)
+- Witnesses at T for n = 76-86, 93-102 (default sequences), 92 (5^86 10 20^5), 104 (5^97 6 20^5 21); checked in data/chk14_out.txt.
+- Bases at T: run l (one band, all components) 67, 68, 70, 71, 72, 85, 86, 100, 101, 112 (72 = 5^68 20^4, so every even p >= 4);
+  run m (one band, targets 2-6, 14-21 mod 30) nothing; run n (up to three bands, same targets) 92, 94, 95, 96, 107, all with a
+  cap of the n=62 graph (degree-10 vertex); run o (up to three bands, targets 3, 14-16, 18-21, sources incl. 92, 104): see log.
+- Status (supersedes the lines above): T for all n <= 104 outside E; T for n >= 67 in residues 2, 4-12, 17, 22-26 mod 30;
+  open n >= 105 in residues 3, 14, 15, 16, 18-21 mod 30. paper-k14 complete, three reviews.
