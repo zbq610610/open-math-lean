@@ -35,3 +35,10 @@ capbase14_n97.json n0 97 even 2 odd 1 orders [97, 112, 127, 142]
 capbase14_n98.json n0 98 even 2 odd 1 orders [98, 113, 128, 143]
 capbase14_n99.json n0 99 even 2 odd 1 orders [99, 114, 129, 144]
 checked 140 bad 0
+
+# run k bases: SLACK=1 KWIN=14 verifybase_odd.py 1 (87, 102 stored)
+capbase14_n102.json n0 102 even 2 odd 1 orders [102, 117, 132, 147]
+capbase14_n117.json n0 117 even 2 odd None orders [117, 147]
+capbase14_n72.json n0 72 even 2 odd None orders [72, 102]
+capbase14_n87.json n0 87 even 2 odd 1 orders [87, 102, 117, 132]
+checked 12 bad 0

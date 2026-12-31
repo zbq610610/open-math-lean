@@ -29,3 +29,8 @@
   tools/cover14.py (data/cover14_out.txt): sp <= T+1 known for all n except n = 12 (mod 15), n >= 87. At T: only
   stored graphs n <= 75 and the families of residues 7-11 mod 15; many orders open at T. Next: T bases for the
   other residues (cap gluing gives only s = 10..14 so far), T+1 base for residue 12 (run k started).
+- run k (SLACK=1, TARGET=12): bases 72, 87, 102, 117 at T14+1; 87 and 102 have a loop through the first band
+  (stored in bases_plus1/). All 37 bases of bases_plus1/ have W = sp = T14+1 (tools/window14.py,
+  data/window14_plus1.txt). cover14.py: every n >= 12, n != 13, has sp <= T14+1 -> T14 <= MP <= T14+1 for all n.
+  Open at T: everything not covered by the stored graphs (n <= 75) and the T-families of residues 7-11 mod 15,
+  except the exception classes of Theorem mp (paper-k14) and n = 32.

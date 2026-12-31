@@ -1,0 +1,12 @@
+"""For each graph given (JSON with 'faces'), print n, W - T14(n) (W = vertices of degree 5..19) and sp_14 - T14(n).
+Usage: python3 window14.py bases_plus1/*.json"""
+import json, sys
+from collections import Counter
+T = lambda n: -(-(14 * n + 12) // 15)
+for f in sys.argv[1:]:
+    E = set()
+    for a, b, c in json.load(open(f))['faces']:
+        for x, y in ((a, b), (b, c), (a, c)): E.add(frozenset((x, y)))
+    deg = Counter(v for e in E for v in e); cnt = Counter(deg.values()); n = len(deg)
+    W = sum(cnt[d] for d in range(5, 20)); sp = max(sum(cnt.get(a + j, 0) for j in range(15)) for a in range(5, 40))
+    print(f, 'n', n, 'W-T', W - T(n), 'sp-T', sp - T(n))
