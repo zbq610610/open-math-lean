@@ -1,0 +1,2 @@
+# run q: KWIN=14 MODT=30 TARGET=3,14,15,16,18,19,20 capbuild_np.py 2 with sources wit/ (n=33-110) plus the 23 bases of bases/, 2026-01-01: 1675650 caps, stopped at the end of the window before pairing
+caps 1675650

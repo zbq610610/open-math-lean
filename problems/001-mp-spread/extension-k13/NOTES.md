@@ -41,3 +41,4 @@
   from bases_plus1 n55). Remaining sequences: n=56: 5^51 6^2 19^3, 5^52 7 19^3 (distance 1); n=57: 5^51 6^3 19^3,
   5^52 6 7 19^3, 5^53 8 19^3; n=69: 5^65 19^3 20, 5^64 6 19^4; n=82: 5^77 19^5 (distance 1); n=83: 5^77 6 19^5.
   (Found by the round-1 referee of paper-k13.)
+- 2027-01-01: vgen64 57 5:53 8:1 19:3 and 57 5:52 6:1 7:1 19:3 (-1 -f), 30 min each: no answer (timeout).

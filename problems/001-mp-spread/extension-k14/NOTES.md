@@ -42,3 +42,8 @@
   cap of the n=62 graph (degree-10 vertex); run o (up to three bands, targets 3, 14-16, 18-21, sources incl. 92, 104): see log.
 - Status (supersedes the lines above): T for all n <= 104 outside E; T for n >= 67 in residues 2, 4-12, 17, 22-26 mod 30;
   open n >= 105 in residues 3, 14, 15, 16, 18-21 mod 30. paper-k14 complete, three reviews.
+- Later the same window: witnesses n = 105, 106, 108, 109, 110 (5^97 6^(n-103) 20^5 21); run o (TARGET 3,14-16,18-21, TMAX 3)
+  bases 111, 141 (residue 21); run p (TARGET 3,14-16,18-20, TMAX 3, sources up to 110): no admissible pair.
+  vgen at 105 (5^98 6 20^4 21^2) and 106 (5^99 7 20^5 22, 5^98 6 7 20^5 21) ran out of time (20-25 min).
+  Status: T for all n <= 122 outside E; open n >= 123 in residues 3, 14, 15, 16, 18, 19, 20 mod 30.
+- run q (sources incl. the bases, TMAX 2): 1.68M caps, stopped before pairing (too large for the window).
